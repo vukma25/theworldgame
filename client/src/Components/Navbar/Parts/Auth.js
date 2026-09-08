@@ -26,7 +26,6 @@ export default function Auth() {
     if (user) {
         return (
             <div className="auth">
-                <p className='greeting'><span>Welcome,</span> {user.username}</p>
                 <AccountMenu />
             </div>
         )

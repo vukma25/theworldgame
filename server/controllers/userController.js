@@ -46,14 +46,6 @@ const userController = {
             return res.status(500).json({ message: "Get other's information failed" });
         }
     },
-    getAllUser: async (req, res) => {
-        try {
-            const users = await User.find().select('username _id avatar');
-            return res.status(200).json({ users });
-        } catch (err) {
-            return res.status(500).json({ message: "Server error" });
-        }
-    },
     sendFriendRequest: async (req, res) => {
         const { userId } = req.params;
         const { id } = req.body;

@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import Icon from '@mui/material/Icon'
+import { Backspace } from '@mui/icons-material';
 
 function VirtualKeyBoard({ handlePressKey }) {
     const { keyboardStatus, gameStatus } = useSelector((state) => state.wordle)
@@ -36,7 +36,7 @@ function VirtualKeyBoard({ handlePressKey }) {
                                 disabled={gameStatus !== 'playing'}
                                 className={`${getKeyClass(key)} ${key === 'ENTER' || key === 'DELETE' ? 'special-key' : ''}`}
                             >
-                                {key === 'DELETE' ? <Icon>backspace</Icon> : key}
+                                {key === 'DELETE' ? <Backspace /> : key}
                             </button>
                         ))}
                     </div>

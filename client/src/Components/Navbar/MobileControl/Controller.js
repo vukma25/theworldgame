@@ -43,14 +43,6 @@ export default function Controller() {
 
     return (
         <div className="md-only gap-2">
-            <button
-                id="searchToggle" className="icon-btn" aria-label="Tìm kiếm"
-                onClick={toggleSearch}
-            >
-                <svg className="ico-lg" viewBox="0 0 24 24" fill="none">
-                    <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-            </button>
             {!user && <button
                 id="menuToggle" className="icon-btn" aria-label="Menu"
                 onClick={toggleMenu}

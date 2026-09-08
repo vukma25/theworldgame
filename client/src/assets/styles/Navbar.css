@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* Layout helpers */
 .container {
   width: 100%;
@@ -225,16 +226,71 @@ nav .bar {
 
 /* Search (desktop) */
 .search-wrap {
-  display: none;
+  display: flex;
+  flex: 1;
+}
+.search-wrap #navbar-search {
+  width: 100%;
+  max-width: 100%;
+}
+.search-wrap #navbar-search .ais-SearchBox {
+  width: 100%;
+}
+.search-wrap #navbar-search .ais-SearchBox-form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.search-wrap #navbar-search .ais-SearchBox-input {
+  width: 100%;
+  padding: 10px 15px;
+  font-size: 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  color: #1a202c;
+  /* Màu chữ tối cho nền sáng */
+  transition: all 0.3s ease;
+}
+.search-wrap #navbar-search {
+  /* Khi focus vào input */
+}
+.search-wrap #navbar-search .ais-SearchBox-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+.search-wrap #navbar-search {
+  /* Style cho placeholder */
+}
+.search-wrap #navbar-search .ais-SearchBox-input::-moz-placeholder {
+  color: #a0aec0;
+}
+.search-wrap #navbar-search .ais-SearchBox-input::placeholder {
+  color: #a0aec0;
+}
+.search-wrap #navbar-search {
+  /* Style cho icon search (nếu có) */
+}
+.search-wrap #navbar-search .ais-SearchBox-submit {
+  margin-left: -40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #a0aec0;
+  z-index: 1;
+}
+.search-wrap #navbar-search {
+  /* Style cho nút clear */
+}
+.search-wrap #navbar-search .ais-SearchBox-reset {
+  margin-right: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #a0aec0;
 }
 
-@media (min-width: 1024px) {
-  .search-wrap {
-    display: flex;
-    justify-content: center;
-    flex: 1;
-  }
-}
 .search-box {
   position: relative;
   width: 100%;

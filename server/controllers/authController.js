@@ -171,6 +171,14 @@ const authController = {
             console.log("Server error: ", err);
             return res.status(500).json({ message: "Can not verify" })
         }
+    },
+    allow: async (req, res) => {
+        try {
+            return res.status(200).json({ message: "allow" });
+        } catch (err) {
+            console.error("Server error: ", err);
+            return res.status(500).json({ message: "Internal server error" });
+        }
     }
 }
 

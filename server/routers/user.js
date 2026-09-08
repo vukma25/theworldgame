@@ -15,7 +15,6 @@ router.get('/fetchMe/detail', auth, fetchMeDetail);
 router.get('/fetchUser/:id', auth, fetchAnotherUser);
 router.post('/upload/avatar', auth, upload.single('avatar'), uploadAvatar);
 router.post('/update/profile', auth, updateProfile);
-router.get('/getAllUser', getAllUser);
 router.post('/unfriend', auth, unfriend);
 router.post('/friendRequest/withdraw', auth, withdrawFriendRequest);
 router.post('/friendRequest/:userId', auth, sendFriendRequest);

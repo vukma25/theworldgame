@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { Typography, Box, Modal, IconButton, Fade, Backdrop } from '@mui/material'
-import { Download, Close, ZoomIn } from '@mui/icons-material'
+import { Typography, Box } from '@mui/material'
 import Image from '../../../Components/Picture'
 import moment from 'moment/moment'
 
@@ -38,7 +37,7 @@ export default function Message({ refer, isMe, content, animate, sentAt, usernam
                     {username}
                 </Typography>
 
-                {(contentType === "text" || !!contentType) ? (
+                {(contentType === "text" || contentType == null) ? (
                     <Typography
                         sx={{
                             width: "100%",

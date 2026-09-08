@@ -90,8 +90,8 @@ function Navbar() {
 
     return (
 
-        <Nav.Provider 
-            value={{handleFocus, handleSearch, storage, setStorage, refSuggest}}
+        <Nav.Provider
+            value={{ handleFocus, handleSearch, storage, setStorage, refSuggest }}
         >
             <nav className="glass">
                 <div className="container">
@@ -105,7 +105,6 @@ function Navbar() {
                 </div>
 
                 {menu && <Menu />}
-                {search && <MobileSearch />}
                 {auth !== '' && < AuthModal />}
             </nav>
         </Nav.Provider>

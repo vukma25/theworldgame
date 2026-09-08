@@ -45,7 +45,7 @@ const minesweeperController = {
 
             return res.status(200).json({ message: "Saved the game" })
         } catch (error) {
-            console.timeLog("Server error: ", error);
+            console.error("Server error: ", error);
             return res.status(500).json({ message: "Failed in saving process" });
         }
     },

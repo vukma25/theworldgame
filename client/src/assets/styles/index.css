@@ -25,7 +25,7 @@
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --cl-primary-purple: #5309B3;
+  --cl-primary-purple: #5309b3;
   --cl-primary-blue: #2563eb;
   --cl-primary-yellow: #FACC14;
   --cl-gray: #CED4DA;
@@ -210,4 +210,8 @@ body button,
 body textarea,
 body select {
   font-size: inherit;
+}
+body a {
+  color: var(--cl-black);
+  text-decoration: none;
 }/*# sourceMappingURL=index.css.map */

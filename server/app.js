@@ -13,6 +13,7 @@ import leaderBoardRouter from './routers/leaderboard/index.js'
 import { io, app, server } from './socket/index.js';
 import Socs from './services/socketService.js'
 import redis from './services/redisService.js';
+import { sendDatasetSearch } from './services/algoliaSearch.js';
 
 dotenv.config();
 
@@ -42,7 +43,8 @@ app.get('/', (req, res) => {
     });
 });
 
-connectDB(MONGODB_URI).then(() => {
+connectDB(MONGODB_URI).then(async () => {
+    await sendDatasetSearch();
     server.listen(PORT, () => {
         console.log(process.env.NODE_ENV)
         console.log(`Server running on ${PORT}`)

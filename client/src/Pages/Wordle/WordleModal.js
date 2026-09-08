@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from "react-redux"
 import { Button } from '@mui/material'
 import { close } from "../../redux/features/modal"
-import Icon from '@mui/material/Icon'
+import { Close } from "@mui/icons-material"
 
 export default function WordleModal({ newGame }) {
     const { targetWord, gameStatus } = useSelector((state) => state.wordle)
@@ -12,10 +12,9 @@ export default function WordleModal({ newGame }) {
             <div className="modal-content">
                 <div className="inform">
                     <h1 className="inform-title">You {gameStatus}!</h1>
-                    <Icon
+                    <Close
                         className="inform-close"
-                        onClick={() => { dispatch(close()) }}
-                    >close</Icon>
+                        onClick={() => { dispatch(close()) }} />
                 </div>
                 <div className="result">
                     <div className="result-title">The answer was:</div>

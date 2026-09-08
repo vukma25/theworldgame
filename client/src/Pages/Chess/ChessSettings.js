@@ -1,13 +1,14 @@
-import { useState, useRef } from 'react';
-import { Icon, Switch } from '@mui/material'
+import { useState } from 'react';
+import { Switch } from '@mui/material'
+import { Visibility, Close, SportsEsports, Palette, FormatColorFill } from '@mui/icons-material'
 import { useSelector, useDispatch } from 'react-redux';
 import { setSettings, setSettingsBoard } from '../../redux/features/chess';
 
 export default function ChessSettings() {
-    
+
     const { settings } = useSelector((state) => state.chess)
     const dispatch = useDispatch()
-    
+
     const [change, setChange] = useState(settings)
     const [selectedLightColor, setSelectedLightColor] = useState(settings.lightSquareColor || '#FFFFFF')
     const [selectedDarkColor, setSelectedDarkColor] = useState(settings.darkSquareColor || '#5309B3')
@@ -92,7 +93,7 @@ export default function ChessSettings() {
     return (
         <div className="chess-settings-container">
             <div className="preview-section">
-                <div className="preview-title flex-div"><Icon>visibility</Icon><p>Preview</p></div>
+                <div className="preview-title flex-div"><Visibility /><p>Preview</p></div>
                 <div className={`chess-preview ${change.showBorder ? "border" : "none"}`}>
                     {renderChessboardPreview()}
                 </div>
@@ -100,14 +101,14 @@ export default function ChessSettings() {
 
             <div className="settings-section">
                 <h1>Settings</h1>
-                <Icon 
+                <Close
                     className="close-btn"
                     onClick={() => { dispatch(setSettingsBoard(false)) }}
-                >close</Icon>
+                />
                 <div className="settings-grid">
                     <div className="game-settings">
                         <div className="settings-title flex-div">
-                            <Icon className="settings-icon">sports_esports</Icon>
+                            <SportsEsports className="settings-icon" />
                             <p>Settings in game</p>
                         </div>
 
@@ -116,9 +117,9 @@ export default function ChessSettings() {
                                 <h3>Show suggested moves</h3>
                                 <p>Shows the possible moves of a piece</p>
                             </div>
-                            <Switch 
-                                checked={change.showHints} 
-                                onChange={(e) => { handleSwitchChange(e, "showHints") }}/>
+                            <Switch
+                                checked={change.showHints}
+                                onChange={(e) => { handleSwitchChange(e, "showHints") }} />
                         </div>
 
                         <div className="setting-card flex-div">
@@ -126,9 +127,9 @@ export default function ChessSettings() {
                                 <h3>Automatically flip the chessboard</h3>
                                 <p>Automatically rotate the chess board according to the move</p>
                             </div>
-                            <Switch 
-                                checked={change.autoRotate} 
-                                onChange={(e) => { handleSwitchChange(e, "autoRotate") }} 
+                            <Switch
+                                checked={change.autoRotate}
+                                onChange={(e) => { handleSwitchChange(e, "autoRotate") }}
                             />
                         </div>
 
@@ -137,9 +138,9 @@ export default function ChessSettings() {
                                 <h3>Animation effects</h3>
                                 <p>Smoother movement effects</p>
                             </div>
-                            <Switch 
-                                checked={change.animation} 
-                                onChange={(e) => { handleSwitchChange(e, "animation") }}    
+                            <Switch
+                                checked={change.animation}
+                                onChange={(e) => { handleSwitchChange(e, "animation") }}
                             />
                         </div>
 
@@ -148,8 +149,8 @@ export default function ChessSettings() {
                                 <h3>Show coordinates</h3>
                                 <p>Show numbers and letters on the board</p>
                             </div>
-                            <Switch 
-                                checked={change.showCoordinates} 
+                            <Switch
+                                checked={change.showCoordinates}
                                 onChange={(e) => { handleSwitchChange(e, "showCoordinates") }}
                             />
                         </div>
@@ -168,7 +169,7 @@ export default function ChessSettings() {
 
                     <div className="appearance-settings">
                         <div className="settings-title flex-div">
-                            <Icon className="settings-icon">palette</Icon>
+                            <Palette className="settings-icon" />
                             <p>Interface settings</p>
                         </div>
                         <div className="setting-card setting-card__col flex-div">
@@ -186,9 +187,9 @@ export default function ChessSettings() {
                             </div>
                             <div className="custom-color">
                                 <div className="custom-color-label flex-div">
-                                    <Icon sx={{
+                                    <FormatColorFill sx={{
                                         color: `${change.lightSquareColor}`
-                                    }}>format_color_fill</Icon>
+                                    }} />
                                     <p>Customize:</p>
                                 </div>
                                 <input
@@ -215,9 +216,9 @@ export default function ChessSettings() {
                             </div>
                             <div className="custom-color">
                                 <div className="custom-color-label flex-div">
-                                    <Icon sx={{
+                                    <FormatColorFill sx={{
                                         color: `${change.darkSquareColor}`
-                                    }}>format_color_fill</Icon>
+                                    }} />
                                     <p>Customize:</p>
                                 </div>
                                 <input
@@ -232,13 +233,13 @@ export default function ChessSettings() {
                 </div>
 
                 <div className="action-buttons">
-                    <button 
+                    <button
                         className="btn-save"
-                        onClick={() => {handleSaveChange()}}
+                        onClick={() => { handleSaveChange() }}
                     >
                         Save
                     </button>
-                    <button 
+                    <button
                         className="btn-reset"
                         onClick={() => { handleBackupChange() }}
                     >
