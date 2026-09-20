@@ -13,7 +13,23 @@ export const loginUser = createAsyncThunk(
             return response.data;
         } catch (error) {
             console.log(error)
-            return rejectWithValue(error.response.data.message);
+            return rejectWithValue(error.response?.data?.message || 'Login failed');
+        }
+    }
+);
+
+export const verifyLoginTicket = createAsyncThunk(
+    'auth/verifyLoginTicket',
+    async ({ ticketId, otp }, { rejectWithValue }) => {
+        try {
+            const response = await api.post('/auth/verify-ticket', {
+                ticketId,
+                otp,
+            }, { withCredentials: true });
+
+            return response.data;
+        } catch (error) {
+            return rejectWithValue(error.response?.data?.message || 'Unable to verify login ticket');
         }
     }
 );
@@ -97,6 +113,10 @@ const authSlice = createSlice({
     initialState: {
         user: null,
         accessToken: null,
+        ticketId: null,
+        redirectUrl: null,
+        requiresTOTP: false,
+        provider: null,
         isLoading: false,
         error: null,
         register: false,
@@ -128,12 +148,46 @@ const authSlice = createSlice({
             })
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.isLoading = false;
-                state.user = action.payload.user;
-                state.accessToken = action.payload.accessToken;
-                state.isAuthenticated = true;
+                if (action.payload?.redirectUrl) {
+                    state.redirectUrl = action.payload.redirectUrl;
+                    state.ticketId = action.payload.ticketId || null;
+                    state.requiresTOTP = Boolean(action.payload.requiresTOTP);
+                    state.provider = action.payload.provider || null;
+                    state.user = null;
+                    state.accessToken = null;
+                    state.isAuthenticated = false;
+                } else {
+                    state.user = action.payload?.user || null;
+                    state.accessToken = action.payload?.accessToken || null;
+                    state.isAuthenticated = Boolean(action.payload?.accessToken);
+                    state.redirectUrl = null;
+                    state.ticketId = null;
+                    state.requiresTOTP = false;
+                    state.provider = null;
+                }
                 state.error = null;
             })
             .addCase(loginUser.rejected, (state, action) => {
+                state.isLoading = false;
+                state.error = action.payload;
+                state.isAuthenticated = false;
+            })
+            .addCase(verifyLoginTicket.pending, (state) => {
+                state.isLoading = true;
+                state.error = null;
+            })
+            .addCase(verifyLoginTicket.fulfilled, (state, action) => {
+                state.isLoading = false;
+                state.user = action.payload?.user || null;
+                state.accessToken = action.payload?.accessToken || null;
+                state.isAuthenticated = Boolean(action.payload?.accessToken);
+                state.redirectUrl = null;
+                state.ticketId = null;
+                state.requiresTOTP = false;
+                state.provider = null;
+                state.error = null;
+            })
+            .addCase(verifyLoginTicket.rejected, (state, action) => {
                 state.isLoading = false;
                 state.error = action.payload;
                 state.isAuthenticated = false;

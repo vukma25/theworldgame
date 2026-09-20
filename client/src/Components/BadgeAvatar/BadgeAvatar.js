@@ -35,7 +35,7 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 }));
 
 export default function BadgeAvatar({ username, src, online, id = null, sx = { width: 40, height: 40, border: ".1rem solid black" } }) {
-    const { user: { _id } } = useSelector((state) => state.auth)
+    const auth = useSelector((state) => state.auth)
     const navigate = useNavigate()
 
     const avatar = src ?
@@ -44,7 +44,7 @@ export default function BadgeAvatar({ username, src, online, id = null, sx = { w
 
     function seeProfile() {
         if (!id) return
-        if (_id.toString() === id.toString()) {
+        if (auth?.user?._id.toString() === id.toString()) {
             navigate("/profile"); return
         }
 

@@ -23,6 +23,7 @@ import Protected from './ProtectedRouter/Protected'
 import NotFoundPage from './Pages/NotFound/NotFound'
 import ErrorPage from './Pages/ErrorPage/ErrorPage'
 import TankBattle from './Pages/TankBattle';
+import AuthPage from './Pages/Auth/AuthPage';
 
 const router = createBrowserRouter([
   {
@@ -92,6 +93,18 @@ const router = createBrowserRouter([
       {
         path: "search",
         element: <SearchPage />
+      },
+      {
+        path: "login",
+        element: <AuthPage />
+      },
+      {
+        path: "auth/callback",
+        element: <AuthPage />
+      },
+      {
+        path: "register",
+        element: <AuthPage />
       },
       {
         path: "tank-battle",

@@ -202,9 +202,6 @@ body .flex-div {
   display: flex;
   align-items: center;
 }
-body a {
-  text-decoration: none;
-}
 body input,
 body button,
 body textarea,

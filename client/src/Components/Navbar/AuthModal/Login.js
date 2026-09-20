@@ -37,6 +37,13 @@ export default function Login() {
     function handleSubmit(e) {
         e.preventDefault()
         dispatch(loginUser(formData))
+            .unwrap()
+            .then((payload) => {
+                if (payload?.redirectUrl) {
+                    window.location.href = payload.redirectUrl;
+                }
+            })
+            .catch(() => undefined)
     }
 
     useEffect(() => {
@@ -84,10 +91,40 @@ export default function Login() {
             </div>
             <div className="auth-modal-body">
                 <div className="grid-2">
-                    <div className="bbtn flex-div">
+                    <div
+                        className="bbtn flex-div"
+                        onClick={() => {
+                            const baseUrl = process.env.REACT_APP_SERVER_URL || 'http://localhost:4000';
+                            window.location.href = `${baseUrl}/auth/google`;
+                        }}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                const baseUrl = process.env.REACT_APP_SERVER_URL || 'http://localhost:4000';
+                                window.location.href = `${baseUrl}/auth/google`;
+                            }
+                        }}
+                    >
                         <Google sx={{ fontSize: '2.5rem' }} /> Google
                     </div>
-                    <div className="bbtn flex-div">
+                    <div
+                        className="bbtn flex-div"
+                        onClick={() => {
+                            const baseUrl = process.env.REACT_APP_SERVER_URL || 'http://localhost:4000';
+                            window.location.href = `${baseUrl}/auth/facebook`;
+                        }}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                const baseUrl = process.env.REACT_APP_SERVER_URL || 'http://localhost:4000';
+                                window.location.href = `${baseUrl}/auth/facebook`;
+                            }
+                        }}
+                    >
                         <Facebook sx={{ fontSize: '2.5rem' }} /> Facebook
                     </div>
                 </div>

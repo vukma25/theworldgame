@@ -132,7 +132,7 @@ export default function Protected({ children, path = "/" }) {
                         sx={{
                             p: 4,
                             width: '100%',
-                            textAlign: 'center'
+                            textAlign: 'center',
                         }}
                     >
                         <Box sx={{ mb: 3 }}>
@@ -144,7 +144,7 @@ export default function Protected({ children, path = "/" }) {
                             />
                         </Box>
 
-                        <Alert severity="error" sx={{ mb: 3 }}>
+                        <Alert severity="error" sx={{ mb: 3, display: "flex", justifyContent: "center" }}>
                             <AlertTitle>
                                 <Typography variant="h6" component="div">
                                     Truy cập bị từ chối
