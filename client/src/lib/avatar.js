@@ -25,12 +25,12 @@ export default function stringAvatar(name, style={}) {
             ...style
         },
     }
-    const parts = name.split(' ')
+    const parts = name.trim().split(/\s+/)
     if (parts.length === 1) {
-        res["children"] = `${name[0]}`
+        res["children"] = `${parts[0][0]}`
     }
     else if (parts.length > 1) {
-        res["children"] = `${name.split(' ')[0][0]}${name.split(' ')[1][0]}`
+        res["children"] = `${parts[0][0]}${parts[1][0]}`
     }
 
     return res

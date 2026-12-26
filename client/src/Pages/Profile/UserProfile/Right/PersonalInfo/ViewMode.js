@@ -1,42 +1,17 @@
-import { Box, Grid, Paper, Typography } from "@mui/material"
+import { Box, Typography } from "@mui/material"
+import { ROLES } from "../../../../Admin/labels"
+
+export const LABELS = { username: "Tên", role: "Vai trò", email: "Email", bio: "Giới thiệu" }
 
 export default function ViewMode({ info }) {
-
-    const { bio, socialLinks, ...other } = info
-
-    function Field(field, value) {
-        return (
-            <Grid key={field} size={{ xs: 12, sm: 6 }}>
-                <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-                    <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                        {field}
-                    </Typography>
-                    <Typography variant="body1" fontWeight="medium">
-                        {value}
-                    </Typography>
-                </Paper>
-            </Grid>
-        )
-    }
-
     return (
-        <Box>
-            <Grid container spacing={2}>
-                {
-                    Object.keys(other).map((field) => {
-                        return Field(field, info[field])
-                    })
-                }
-            </Grid>
-
-            <Paper variant="outlined" sx={{ p: 2, borderRadius: 2, mt: 2 }}>
-                <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                    Bio
-                </Typography>
-                <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
-                    {bio}
-                </Typography>
-            </Paper>
+        <Box component="dl" sx={{ "& > div + div": { borderTop: 1, borderColor: "divider" } }}>
+            {Object.entries(LABELS).map(([field, label]) => (
+                <Box key={field} sx={{ display: "flex", gap: 2, py: 1.5 }}>
+                    <Typography component="dt" variant="body2" color="text.secondary" sx={{ flexShrink: 0, width: "9rem", lineHeight: 1.6 }}>{label}</Typography>
+                    <Typography component="dd" sx={{ minWidth: 0, overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>{(field === "role" ? ROLES[info.role] : info[field]) || "—"}</Typography>
+                </Box>
+            ))}
         </Box>
     )
 }

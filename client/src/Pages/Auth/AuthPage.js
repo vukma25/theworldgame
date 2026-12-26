@@ -1,286 +1,222 @@
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { CircularProgress } from '@mui/material';
-import api from '../../lib/api';
-import { loginUser, registerUser, clearError, verifyLoginTicket } from '../../redux/features/auth';
+import CodeForm from '../../features/auth/components/CodeForm';
+import PasswordField from '../../features/auth/components/PasswordField';
+import SocialButtons from '../../features/auth/components/SocialButtons';
+import { authApi, errorCode, errorMessage } from '../../features/auth/authApi';
+import { startSession } from '../../features/auth/session';
+import { takeReturnTo } from '../../features/auth/returnTo';
 import '../../assets/styles/AuthPage.css';
 
-function AuthPage() {
-    const location = useLocation();
+const FORMS = {
+    '/login': { title: 'Chào mừng trở lại', intro: 'Đăng nhập để tiếp tục cuộc chơi của bạn.', submit: 'Đăng nhập' },
+    '/register': { title: 'Tạo tài khoản', intro: 'Tham gia cộng đồng và lưu lại hành trình chơi game của bạn.', submit: 'Đăng ký' },
+    '/forgot-password': { title: 'Quên mật khẩu', intro: 'Nhập email của bạn để nhận mã xác thực.', submit: 'Gửi mã' },
+};
+
+const STAGES = {
+    email_otp: { title: 'Xác minh email', intro: 'Thêm một bước để chắc chắn đó là bạn.' },
+    totp: { title: 'Xác thực hai lớp', intro: 'Tài khoản này được bảo vệ bằng ứng dụng xác thực.' },
+    new_password: { title: 'Đặt mật khẩu mới', intro: 'Mọi thiết bị sẽ bị đăng xuất sau khi đổi mật khẩu.', submit: 'Đổi mật khẩu' },
+};
+
+const OAUTH_ERRORS = {
+    ACCOUNT_BANNED: 'Tài khoản của bạn đã bị khóa.',
+    OAUTH_UNAVAILABLE: 'Phương thức đăng nhập này chưa được cấu hình.',
+    MAIL_FAILED: 'Không gửi được email xác thực. Vui lòng thử lại sau.',
+    RATE_LIMITED: 'Bạn thao tác quá nhiều lần. Vui lòng thử lại sau.',
+};
+
+// Luồng trên server không còn, phải làm lại từ đầu.
+const FLOW_ENDED = ['FLOW_EXPIRED', 'TOO_MANY_ATTEMPTS'];
+
+export default function AuthPage() {
+    const { pathname } = useLocation();
     const [searchParams] = useSearchParams();
-    const isRegister = location.pathname === '/register';
-    const isCallback = location.pathname === '/auth/callback';
-    const ticket = searchParams.get('ticket');
-    const provider = searchParams.get('provider');
-    const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { isLoading, error, user } = useSelector((state) => state.auth);
-    const [showPassword, setShowPassword] = useState(false);
-    const [otp, setOtp] = useState('');
-    const [totpSetup, setTotpSetup] = useState(null);
-    const [totpOtp, setTotpOtp] = useState('');
-    const [totpError, setTotpError] = useState('');
-    const [totpSubmitting, setTotpSubmitting] = useState(false);
-    const [formData, setFormData] = useState({
-        username: '',
-        email: '',
-        password: '',
-    });
+    const { status } = useSelector((state) => state.auth);
+
+    // undefined: đang hỏi server xem có luồng nào dở không; null: không có
+    const [flow, setFlow] = useState(undefined);
+    const [form, setForm] = useState({ username: '', email: '', password: '' });
+    const [busy, setBusy] = useState(false);
+    const [notice, setNotice] = useState('');
+    const oauthError = searchParams.get('error');
+    const [error, setError] = useState(oauthError ? OAUTH_ERRORS[oauthError] ?? 'Đăng nhập không thành công. Vui lòng thử lại.' : '');
+
+    const field = (name) => (value) => setForm((current) => ({ ...current, [name]: value }));
 
     useEffect(() => {
-        dispatch(clearError());
-        setShowPassword(false);
-        setOtp('');
-        setTotpOtp('');
-        setTotpError('');
-        setTotpSetup(null);
-        setFormData({ username: '', email: '', password: '' });
-    }, [dispatch, isRegister, isCallback]);
+        let active = true;
+        authApi.getFlow()
+            .then((result) => result.flow ?? null)
+            .catch(() => null)
+            // Đổi email thuộc về trang Cài đặt, không phải trang này.
+            .then((next) => active && setFlow(next?.purpose === 'email_change' ? null : next));
+        return () => { active = false; };
+    }, []);
 
     useEffect(() => {
-        if (!isRegister && user) {
-            navigate('/', { replace: true });
-        }
-    }, [isRegister, navigate, user]);
+        if (status === 'authenticated') navigate(takeReturnTo(), { replace: true });
+        // Quay về từ Google/Facebook nhưng không còn bước nào dở.
+        else if (pathname === '/auth/callback' && status === 'anonymous' && flow === null) navigate('/login', { replace: true });
+    }, [status, flow, pathname, navigate]);
 
-    useEffect(() => {
-        if (!isCallback || !ticket) {
-            return;
-        }
-
-        const pendingOtp = searchParams.get('otp');
-        if (pendingOtp) {
-            setOtp(pendingOtp);
-        }
-    }, [isCallback, searchParams, ticket]);
-
-    function handleChange(event) {
-        const { name, value } = event.target;
-        setFormData((current) => ({ ...current, [name]: value }));
+    function apply(result) {
+        if (result.status === 'authenticated') startSession(result);
+        else setFlow(result.flow ?? null);
     }
 
-    async function handleTotpSetupSubmit(event) {
-        event.preventDefault();
-        if (!totpSetup?.userId || !totpOtp) return;
+    function fail(failure) {
+        if (FLOW_ENDED.includes(errorCode(failure))) setFlow(null);
+        setError(errorMessage(failure));
+    }
 
-        setTotpError('');
-        setTotpSubmitting(true);
+    async function handleSubmit(event) {
+        event.preventDefault();
+        setBusy(true);
+        setError('');
+        setNotice('');
         try {
-            await api.post('/auth/totp/verify', {
-                userId: totpSetup.userId,
-                otp: totpOtp,
-            });
-
-            setTotpSetup(null);
-            setTotpOtp('');
-            navigate('/login', { replace: true });
-        } catch (error) {
-            const message = error.response?.data?.message || 'Mã OTP không hợp lệ';
-            setTotpError(message);
+            const { username, email, password } = form;
+            if (flow?.stage === 'new_password') {
+                await authApi.resetPassword(password);
+                setFlow(null);
+                setNotice('Đã đổi mật khẩu. Hãy đăng nhập bằng mật khẩu mới.');
+                navigate('/login', { replace: true });
+            } else if (pathname === '/register') {
+                apply(await authApi.register({ username, email, password }));
+            } else if (pathname === '/forgot-password') {
+                apply(await authApi.forgotPassword(email));
+            } else {
+                apply(await authApi.login({ email, password }));
+            }
+            setForm((current) => ({ ...current, password: '' }));
+        } catch (failure) {
+            fail(failure);
         } finally {
-            setTotpSubmitting(false);
+            setBusy(false);
         }
     }
 
-    function handleSubmit(event) {
-        event.preventDefault();
-
-        if (isCallback && ticket) {
-            dispatch(verifyLoginTicket({ ticketId: ticket, otp }))
-                .unwrap()
-                .then(() => navigate('/', { replace: true }))
-                .catch(() => undefined);
-            return;
+    async function verifyCode(code) {
+        setError('');
+        try {
+            apply(await authApi.verifyFlow(code));
+        } catch (failure) {
+            // Còn lượt thử thì CodeForm tự hiện lỗi tại chỗ.
+            if (!FLOW_ENDED.includes(errorCode(failure))) throw failure;
+            fail(failure);
         }
-
-        if (isRegister) {
-            dispatch(registerUser(formData))
-                .unwrap()
-                .then((payload) => {
-                    if (payload?.totpSetup?.qrCode) {
-                        setTotpSetup(payload.totpSetup);
-                        return;
-                    }
-
-                    navigate('/login', { replace: true });
-                });
-            return;
-        }
-
-        dispatch(loginUser({ email: formData.email, password: formData.password }))
-            .unwrap()
-            .then((payload) => {
-                if (payload?.redirectUrl) {
-                    window.location.href = payload.redirectUrl;
-                }
-            })
-            .catch(() => undefined);
     }
+
+    async function cancel() {
+        await authApi.cancelFlow().catch(() => null);
+        setFlow(null);
+        setError('');
+    }
+
+    function switchForm() {
+        setError('');
+        setNotice('');
+        setForm((current) => ({ ...current, password: '' }));
+    }
+
+    const loading = flow === undefined || status !== 'anonymous' || (pathname === '/auth/callback' && !flow);
+    const view = (flow ? STAGES[flow.stage] : FORMS[pathname]) ?? FORMS['/login'];
+    const isCodeStage = ['email_otp', 'totp'].includes(flow?.stage);
+    const showUsername = !flow && pathname === '/register';
+    const showEmail = !flow;
+    const showPassword = flow ? flow.stage === 'new_password' : pathname !== '/forgot-password';
 
     return (
         <main className="auth-page">
-            <section className="auth-page__panel" aria-labelledby="auth-title">
-                <Link className="auth-page__brand" to="/" aria-label="Về trang chủ">
-                    The World Game
-                </Link>
-                <div className="auth-page__intro">
-                    <p className="auth-page__eyebrow">THE WORLD GAME</p>
-                    <h1 id="auth-title">
-                        {isCallback ? 'Xác minh đăng nhập' : (isRegister ? 'Tạo tài khoản' : 'Chào mừng trở lại')}
-                    </h1>
-                    <p>
-                        {isCallback
-                            ? `Vui lòng nhập mã OTP để hoàn tất đăng nhập${provider ? ` qua ${provider}` : ''}.`
-                            : (isRegister
-                                ? 'Tham gia cộng đồng và lưu lại hành trình chơi game của bạn.'
-                                : 'Đăng nhập để tiếp tục cuộc chơi của bạn.')}
-                    </p>
-                </div>
+            <section className="auth-page__panel" aria-labelledby="auth-title" aria-busy={loading}>
 
-                {totpSetup ? (
-                    <form className="auth-page__form" onSubmit={handleTotpSetupSubmit}>
-                        <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-                            <img
-                                src={totpSetup.qrCode}
-                                alt="TOTP QR Code"
-                                style={{ width: '180px', height: '180px', objectFit: 'contain', borderRadius: '12px', background: '#fff' }}
-                            />
-                        </div>
-                        <p style={{ marginBottom: '12px', lineHeight: 1.5 }}>
-                            Quét mã QR bằng Google Authenticator hoặc Microsoft Authenticator để kích hoạt TOTP.
-                        </p>
-                        <label>
-                            Mã xác thực 6 chữ số
-                            <input
-                                name="totpOtp"
-                                type="text"
-                                value={totpOtp}
-                                onChange={(event) => setTotpOtp(event.target.value.trim())}
-                                autoComplete="one-time-code"
-                                inputMode="numeric"
-                                placeholder="Nhập mã OTP"
-                                required
-                            />
-                        </label>
-
-                        {(totpError || error) && <p className="auth-page__error" role="alert">{totpError || error}</p>}
-                        <button className="auth-page__submit" type="submit" disabled={totpSubmitting || isLoading}>
-                            {totpSubmitting ? <CircularProgress size={22} color="inherit" /> : 'Kích hoạt TOTP'}
-                        </button>
-                    </form>
-                ) : isCallback ? (
-                    <form className="auth-page__form" onSubmit={handleSubmit}>
-                        <label>
-                            Mã OTP
-                            <input
-                                name="otp"
-                                type="text"
-                                value={otp}
-                                onChange={(event) => setOtp(event.target.value.trim())}
-                                autoComplete="one-time-code"
-                                inputMode="numeric"
-                                placeholder="Nhập 6 chữ số"
-                                required
-                            />
-                        </label>
-
-                        {error && <p className="auth-page__error" role="alert">{error}</p>}
-                        <button className="auth-page__submit" type="submit" disabled={isLoading}>
-                            {isLoading ? <CircularProgress size={22} color="inherit" /> : 'Xác minh'}
-                        </button>
-                    </form>
+                {loading ? (
+                    <div className="auth-page__loading"><CircularProgress /></div>
                 ) : (
                     <>
-                        <div className="auth-page__social" style={{ display: 'flex', gap: '12px', marginBottom: '16px' }}>
-                            <button
-                                type="button"
-                                className="auth-page__submit"
-                                style={{ flex: 1, background: '#db4437' }}
-                                onClick={() => {
-                                    const baseUrl = process.env.REACT_APP_SERVER_URL || 'http://localhost:4000';
-                                    window.location.href = `${baseUrl}/auth/google`;
-                                }}
-                            >
-                                Google
-                            </button>
-                            <button
-                                type="button"
-                                className="auth-page__submit"
-                                style={{ flex: 1, background: '#1877f2' }}
-                                onClick={() => {
-                                    const baseUrl = process.env.REACT_APP_SERVER_URL || 'http://localhost:4000';
-                                    window.location.href = `${baseUrl}/auth/facebook`;
-                                }}
-                            >
-                                Facebook
-                            </button>
+                        <div className="auth-page__intro">
+                            <h1 id="auth-title">{view.title}</h1>
+                            <p>{view.intro}</p>
                         </div>
 
-                        <form className="auth-page__form" onSubmit={handleSubmit}>
-                            {isRegister && (
-                                <label>
-                                    Tên người dùng
-                                    <input
-                                        name="username"
-                                        type="text"
-                                        value={formData.username}
-                                        onChange={handleChange}
-                                        autoComplete="username"
-                                        required
-                                    />
-                                </label>
-                            )}
-                            <label>
-                                Email
-                                <input
-                                    name="email"
-                                    type="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    autoComplete="email"
-                                    required
-                                />
-                            </label>
-                            <label>
-                                Mật khẩu
-                                <span className="auth-page__password">
-                                    <input
-                                        name="password"
-                                        type={showPassword ? 'text' : 'password'}
-                                        value={formData.password}
-                                        onChange={handleChange}
-                                        autoComplete={isRegister ? 'new-password' : 'current-password'}
-                                        required
-                                    />
-                                    <button
-                                        type="button"
-                                        aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                                        onClick={() => setShowPassword((current) => !current)}
-                                    >
-                                        {showPassword ? <VisibilityOff /> : <Visibility />}
+                        {error && <p className="auth-page__error auth-page__error--top" role="alert">{error}</p>}
+                        {notice && <p className="auth-page__notice" role="status">{notice}</p>}
+
+                        {isCodeStage ? (
+                            <CodeForm
+                                key={`${flow.purpose}:${flow.stage}`}
+                                flow={flow}
+                                onSubmit={verifyCode}
+                                onResend={flow.stage === 'email_otp' ? authApi.resendFlow : undefined}
+                                onCancel={cancel}
+                            />
+                        ) : (
+                            <>
+                                {!flow && pathname !== '/forgot-password' && <SocialButtons />}
+
+                                <form className="auth-page__form" onSubmit={handleSubmit}>
+                                    {showUsername && (
+                                        <label>
+                                            Tên người dùng
+                                            <input
+                                                value={form.username}
+                                                onChange={(event) => field('username')(event.target.value)}
+                                                autoComplete="nickname"
+                                                minLength={2}
+                                                maxLength={30}
+                                                required
+                                            />
+                                        </label>
+                                    )}
+                                    {showEmail && (
+                                        <label>
+                                            Email
+                                            <input
+                                                type="email"
+                                                value={form.email}
+                                                onChange={(event) => field('email')(event.target.value)}
+                                                autoComplete="email"
+                                                required
+                                            />
+                                        </label>
+                                    )}
+                                    {showPassword && (
+                                        <PasswordField
+                                            label={flow ? 'Mật khẩu mới' : 'Mật khẩu'}
+                                            value={form.password}
+                                            onChange={field('password')}
+                                            isNew={Boolean(flow) || pathname === '/register'}
+                                        />
+                                    )}
+
+                                    <button className="auth-page__submit" type="submit" disabled={busy}>
+                                        {busy ? <CircularProgress size={22} color="inherit" /> : view.submit}
                                     </button>
-                                </span>
-                            </label>
+                                </form>
 
-                            {error && <p className="auth-page__error" role="alert">{error}</p>}
-                            <button className="auth-page__submit" type="submit" disabled={isLoading}>
-                                {isLoading ? <CircularProgress size={22} color="inherit" /> : (isRegister ? 'Đăng ký' : 'Đăng nhập')}
-                            </button>
-                        </form>
-
-                        <p className="auth-page__switch">
-                            {isRegister ? 'Đã có tài khoản?' : 'Chưa có tài khoản?'}{' '}
-                            <Link to={isRegister ? '/login' : '/register'}>
-                                {isRegister ? 'Đăng nhập' : 'Đăng ký'}
-                            </Link>
-                        </p>
+                                {flow ? (
+                                    <div className="auth-page__links"><button type="button" onClick={cancel}>Hủy</button></div>
+                                ) : (
+                                    <p className="auth-page__switch">
+                                        {pathname === '/login' && (
+                                            <Link className="auth-page__forgot" to="/forgot-password" onClick={switchForm}>Quên mật khẩu?</Link>
+                                        )}
+                                        {pathname === '/login' ? 'Chưa có tài khoản? ' : 'Đã có tài khoản? '}
+                                        <Link to={pathname === '/login' ? '/register' : '/login'} onClick={switchForm}>
+                                            {pathname === '/login' ? 'Đăng ký' : 'Đăng nhập'}
+                                        </Link>
+                                    </p>
+                                )}
+                            </>
+                        )}
                     </>
                 )}
             </section>
         </main>
     );
 }
-
-export default AuthPage;

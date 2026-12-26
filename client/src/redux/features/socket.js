@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { io } from 'socket.io-client'
+import { getAccessToken } from '../../features/auth/session'
 
 
 const initialState = {
@@ -10,26 +11,31 @@ const socketSlice = createSlice({
     name: "socket",
     initialState,
     reducers: {
-        connectSocket: (state, action) => {
-            const accessToken = action.payload
-
+        connectSocket: (state) => {
             if (state.socket) return
-            const socket = io(`${process.env.NODE_ENV === "development" ? process.env.REACT_APP_SOCKET_URL : process.env.REACT_APP_SOCKET_URL_DEPLOY}`, {
-                auth: { accessToken }
+            const socket = io(process.env.REACT_APP_SOCKET_URL_DEPLOY, {
+                // Gọi lại ở mỗi lần kết nối để luôn dùng token mới nhất
+                auth: (send) => send({ accessToken: getAccessToken() }),
+                withCredentials: true
             });
 
             state.socket = socket
         },
-        disconnectSocket: (state) => {
-            if (state.socket) {
-                state.socket.disconnect()
-                state.socket = null
-                state.usersOnline = []
-                console.log("Disconnected")
-            }
+        clearSocket: (state) => {
+            state.socket = null
         }
     }
 })
 
-export const { connectSocket, disconnectSocket } = socketSlice.actions
+export const { connectSocket } = socketSlice.actions
+const { clearSocket } = socketSlice.actions
+
+// Ngắt ngoài reducer: sự kiện 'disconnect' gọi dispatch ngay lập tức, mà Redux cấm dispatch khi reducer đang chạy
+export const disconnectSocket = () => (dispatch, getState) => {
+    const { socket } = getState().socket
+    if (!socket) return
+    dispatch(clearSocket())
+    socket.disconnect()
+}
+
 export default socketSlice.reducer

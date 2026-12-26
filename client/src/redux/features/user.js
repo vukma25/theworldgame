@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from '../../lib/api'
+import { errorMessage } from '../../features/auth/authApi'
 
 export const sendRequestFriend = createAsyncThunk(
     'user/sendRequest',
@@ -8,11 +9,10 @@ export const sendRequestFriend = createAsyncThunk(
             const response = await api.post(`/user/friendRequest/${userId}`,
                 { id },
                 { withCredentials: true })
-            if (response.statusText !== 'OK') throw new Error('Error: send request friend failed');
 
             return response.data;
         } catch (err) {
-            return rejectWithValue(err.message)
+            return rejectWithValue(errorMessage(err))
         }
     }
 )
@@ -24,19 +24,10 @@ export const handleFriendRequest = createAsyncThunk(
             const res = await api.post('/user/friendRequest', {
                 userId, id, notificationId, response
             }, { withCredentials: true })
-            if (res.statusText !== 'OK') throw new Error('Error: handle request friend failed');
-
-            if (response === 'accept') {
-                const conv = await api.post('/conversation/create/private', {
-                    members: [userId, id]
-                }, { withCredentials: true })
-
-                if (conv.statusText !== 'OK') throw new Error('Error: handle create conversation failed');
-            }
 
             return res.data;
         } catch (err) {
-            return rejectWithValue(err.message)
+            return rejectWithValue(errorMessage(err))
         }
     }
 )
@@ -51,7 +42,7 @@ export const withdrawFriendRequest = createAsyncThunk(
 
             return response.data
         } catch (error) {
-            return rejectWithValue(error.response.data.message)
+            return rejectWithValue(errorMessage(error))
         }
     }
 )
@@ -66,7 +57,19 @@ export const unfriend = createAsyncThunk(
 
             return response.data
         } catch (error) {
-            return rejectWithValue(error.response.data.message);
+            return rejectWithValue(errorMessage(error));
+        }
+    }
+)
+
+/** Chặn hoặc bỏ chặn. Server báo `block:changed` tới mọi thiết bị, ở đó mới cập nhật danh sách bạn và lời mời. */
+export const setBlocked = createAsyncThunk(
+    "user/setBlocked",
+    async ({ userId, blocked }, { rejectWithValue }) => {
+        try {
+            return (await api.post(blocked ? "/user/block" : "/user/unblock", { userId })).data
+        } catch (error) {
+            return rejectWithValue(errorMessage(error))
         }
     }
 )
@@ -79,11 +82,10 @@ export const readNotification = createAsyncThunk(
                 notificationId, id
             }, { withCredentials: true })
 
-            if (response.statusText !== 'OK') throw new Error('Error: read notification failed')
 
             return response.data
         } catch (err) {
-            return rejectWithValue(err.message)
+            return rejectWithValue(errorMessage(err))
         }
     }
 )
@@ -96,49 +98,13 @@ export const deleteNotification = createAsyncThunk(
                 notificationId, id
             }, { withCredentials: true })
 
-            if (response.statusText !== 'OK') throw new Error('Error: delete notification failed')
 
             return response.data
         } catch (err) {
-            return rejectWithValue(err.message)
+            return rejectWithValue(errorMessage(err))
         }
     }
 )
-
-export const sendMessage = createAsyncThunk(
-    'message/send',
-    async (formData, { rejectWithValue }) => {
-        try {
-            const response = await api.post('/message/send', formData, { withCredentials: true })
-
-            if (response.status !== 200) throw new Error("Occur an error in sending process")
-
-            return response.data
-        } catch (err) {
-            console.log(err)
-            return rejectWithValue(err.message)
-        }
-    }
-)
-
-export const readMessage = createAsyncThunk(
-    'message/read',
-    async ({ conversationId, userId }, { rejectWithValue }) => {
-        try {
-            const response = await api.post('/message/read', {
-                conversationId, userId
-            }, { withCredentials: true })
-
-            if (response.status !== 200) throw new Error("Occur an error in reading process")
-
-            return response.data
-        } catch (err) {
-            console.log(err)
-            return rejectWithValue(err.message)
-        }
-    }
-)
-
 
 const initialState = {
     isLoading: false,
@@ -162,7 +128,7 @@ const userSlice = createSlice({
             })
             .addCase(sendRequestFriend.rejected, (state, action) => {
                 state.isLoading = false
-                state.err = action.payload
+                state.error = action.payload
             })
             .addCase(handleFriendRequest.pending, (state) => {
                 state.isLoading = true
@@ -175,7 +141,7 @@ const userSlice = createSlice({
             })
             .addCase(handleFriendRequest.rejected, (state, action) => {
                 state.isLoading = false
-                state.err = action.payload
+                state.error = action.payload
             })
             .addCase(withdrawFriendRequest.pending, (state) => {
                 state.isLoading = true
@@ -188,7 +154,7 @@ const userSlice = createSlice({
             })
             .addCase(withdrawFriendRequest.rejected, (state, action) => {
                 state.isLoading = false
-                state.err = action.payload
+                state.error = action.payload
             })
             .addCase(unfriend.pending, (state) => {
                 state.isLoading = true
@@ -201,7 +167,7 @@ const userSlice = createSlice({
             })
             .addCase(unfriend.rejected, (state, action) => {
                 state.isLoading = false
-                state.err = action.payload
+                state.error = action.payload
             })
             .addCase(readNotification.pending, (state) => {
                 state.isLoading = true
@@ -214,7 +180,7 @@ const userSlice = createSlice({
             })
             .addCase(readNotification.rejected, (state, action) => {
                 state.isLoading = false
-                state.err = action.payload
+                state.error = action.payload
             })
             .addCase(deleteNotification.pending, (state) => {
                 state.isLoading = true
@@ -227,33 +193,7 @@ const userSlice = createSlice({
             })
             .addCase(deleteNotification.rejected, (state, action) => {
                 state.isLoading = false
-                state.err = action.payload
-            })
-            .addCase(sendMessage.pending, (state) => {
-                state.isLoading = true
-                state.error = null
-            })
-            .addCase(sendMessage.fulfilled, (state, action) => {
-                state.isLoading = false
-                state.response = action.payload
-                state.error = null
-            })
-            .addCase(sendMessage.rejected, (state, action) => {
-                state.isLoading = false
-                state.err = action.payload
-            })
-            .addCase(readMessage.pending, (state) => {
-                state.isLoading = true
-                state.error = null
-            })
-            .addCase(readMessage.fulfilled, (state, action) => {
-                state.isLoading = false
-                state.response = action.payload
-                state.error = null
-            })
-            .addCase(readMessage.rejected, (state, action) => {
-                state.isLoading = false
-                state.err = action.payload
+                state.error = action.payload
             })
 })
 

@@ -1,32 +1,48 @@
 {
   "name": "backend",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "migrate:iam": "node scripts/migrate-iam.js",
+    "role": "node scripts/set-role.js",
+    "build:sudoku": "node scripts/build-sudoku-puzzles.js",
+    "migrate:leaderboard": "node scripts/migrate-leaderboard.js",
+    "test:services": "docker compose -f test/docker-compose.yml up -d --wait",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\""
   },
   "keywords": [],
   "author": "vukma25",
   "license": "ISC",
   "dependencies": {
-    "algoliasearch": "^5.57.0",
+    "@otplib/plugin-crypto-noble": "^13.5.0",
     "bcryptjs": "^3.0.2",
+    "chess.js": "1.4.0",
     "cloudinary": "^2.9.0",
+    "cookie": "^2.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.19.2",
     "multer": "^2.0.2",
+    "nodemailer": "^10.0.10",
+    "otplib": "^13.5.0",
+    "passport": "^0.7.0",
+    "passport-facebook": "^3.0.0",
+    "passport-google-oauth20": "^2.0.0",
+    "qrcode": "^1.5.4",
     "redis": "^6.1.0",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "socket.io-client": "^4.8.4"
   }
 }

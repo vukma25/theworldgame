@@ -25,7 +25,7 @@ function Logger({ log, setLog }) {
     return (
         <div className={`logger logger--${log.type} ${message === "" ? "" : "logger-display"}`}>
                 <div className="logger__inner">
-                    <span className="logger__icon" style={{ background: "#e03131" }}></span>
+                    <span className="logger__icon" style={{ background: "var(--danger)" }}></span>
                     <div className="logger__message">{message}</div>
                     <button 
                         className="logger__close" aria-label="Đóng"

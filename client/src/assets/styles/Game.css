@@ -1,6 +1,5 @@
 .gamepage {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(36rem, 1fr));
-  gap: 2rem;
-  padding: 1.5rem;
-}/*# sourceMappingURL=Game.css.map */
+  grid-template-columns: repeat(auto-fill, minmax(min(28rem, 100%), 1fr));
+  gap: 1.6rem;
+}

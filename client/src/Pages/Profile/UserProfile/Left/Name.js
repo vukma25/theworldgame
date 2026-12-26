@@ -1,5 +1,6 @@
 import { useSelector } from "react-redux"
 import { Box, Typography, Chip } from "@mui/material"
+import { ROLES } from "../../../Admin/labels"
 
 export default function Name() {
     const { user_information: {
@@ -12,14 +13,14 @@ export default function Name() {
             gap: "1rem", alignItems:
                 "center",
             justifyContent: "center",
-            mb: 2
+            mb: 1.5
         }}>
-            <Typography variant="h5" fontWeight="bold">
+            <Typography variant="h6" component="h1" sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
                 {username}
             </Typography>
 
             <Chip
-                label={role}
+                label={ROLES[role] ?? role}
                 color="primary"
                 variant="outlined"
                 size="small"

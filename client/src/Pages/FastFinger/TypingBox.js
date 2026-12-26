@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useSelector, useDispatch } from 'react-redux';
-import { getWpmAndStat } from './Functions'
+import { scoreTyping } from '../../VocabResource/typing'
 import { typing } from '../../redux/features/fastfinger';
 
 export default function TypingBox({ endGame }) {
@@ -35,16 +35,13 @@ export default function TypingBox({ endGame }) {
 
         if (value.slice(-1) === ' ' || value.slice(-1) === '\n') {
             newIndex += 1
+            // Bàn phím điện thoại có thể chèn cả từ kèm dấu cách trong một lần, nên lấy từ ô nhập chứ không lấy lần gõ trước
+            const word = value.slice(0, -1)
 
-            const [
-                correct,
-                incorrect,
-                wpm,
-                accuracy
-            ] = getWpmAndStat([...userInput, buffer], targetParagraph, startTime)
+            const { correct, incorrect, wpm, accuracy } = scoreTyping([...userInput, word], targetParagraph, Date.now() - startTime)
 
             dispatch(typing({
-                buffer,
+                buffer: word,
                 newIndex,
                 correct,
                 incorrect,
@@ -68,19 +65,13 @@ export default function TypingBox({ endGame }) {
         setBuffer('')
     }, [status]);
 
+    const isWrong = !targetParagraph[currentIndex]?.startsWith(buffer)
+
     return (
-        <div className="input-area">
-            <textarea
-                ref={inputRef}
-                value={buffer}
-                onChange={handleInputChange}
-                className="typing-input"
-                placeholder="Bắt đầu gõ ở đây..."
-                disabled={status !== 'playing'}
-            />
-            <div className="input-counter">
-                {userInput.join('').length} / {targetParagraph.join('').length}
-            </div>
-        </div>
+        <textarea
+            ref={inputRef} rows={1} value={buffer} onChange={handleInputChange} disabled={status !== 'playing'}
+            className={`typing-input${isWrong ? ' is-wrong' : ''}`} placeholder="Bắt đầu gõ ở đây" aria-label="Gõ từ đang được tô sáng"
+            autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false}
+        />
     )
 }

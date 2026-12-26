@@ -1,4 +1,5 @@
 import { createClient } from 'redis';
+import { required } from '../config/env.js';
 
 class Redis {
     constructor() {
@@ -10,12 +11,18 @@ class Redis {
     }
 
     getRedisClient() {
+        if (!this.client) {
+            throw new Error('Redis client has not been initialized');
+        }
+        if (!this.client.isReady) {
+            throw new Error('Redis client is not ready');
+        }
         return this.client
     }
 
     async connect() {
         this.client = createClient({
-            url: `${process.env.NODE_ENV === "production" ? process.env.REDIS_URL : 'redis://localhost:6379'}`,
+            url: required('REDIS_URL'),
             socket: {
                 reconnectStrategy: (retries) => {
                     return Math.min(retries * 100, 3000);
@@ -23,9 +30,7 @@ class Redis {
             }
         })
 
-        this.client.on('connect', () => { console.log("Đang kết nối tới redis server...") })
-        this.client.on('ready', () => { console.log("Kết nối thành công tới redis server") })
-        this.client.on('error', (err) => { console.error("Đã xảy ra lỗi", err) })
+        this.client.on('error', (err) => { console.error('[redis]', err.message) })
         await this.client.connect()
     }
 
@@ -37,6 +42,7 @@ class Redis {
     }
 
 }
+
 
 const redis = new Redis()
 export default redis

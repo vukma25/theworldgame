@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import {
     Accordion, AccordionActions, AccordionSummary,
-    AccordionDetails, Typography, Button, Box
+    AccordionDetails, Typography, Button
 } from '@mui/material';
 import { ExpandMore } from '@mui/icons-material';
 import { readNotification, deleteNotification } from '../../../redux/features/user';
@@ -15,10 +15,7 @@ export default function Notification({ title, content, reveal }) {
 
     const read = useCallback((notificationId, id) => {
         const r = notifications.find(({ reveal: { id }}) => id.toString() === notificationId.toString())
-        if (!r.reveal.unread) {
-            console.log("This notification was read")
-            return
-        }
+        if (!r.reveal.unread) return
 
         if (isLoading) return
 
@@ -31,35 +28,15 @@ export default function Notification({ title, content, reveal }) {
     }, [isLoading])
 
     return (
-        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: ".5rem" }}>
-            <Accordion sx={{ width: "90%" }}>
-                <AccordionSummary
-                    expandIcon={<ExpandMore />}
-                    aria-controls="panel3-content"
-                    id="panel3-header"
-                    sx={{ 
-                        background: `${reveal.unread ? "var(--cl-primary-yellow)" : "white"}`,
-                        '& span': {
-                            fontWeight: 600,
-                            fontSize: "1.2rem"
-                        }
-                    }}
-                >
-                    <Typography component="span">{title}</Typography>
-                </AccordionSummary>
-                <AccordionDetails>{content}</AccordionDetails>
-                <AccordionActions>
-                    <Button
-                    variant='contained'
-                    sx={{ background: "var(--cl-primary-yellow)", color:"var(--cl-black-light)" }}  
-                    onClick={() => read(reveal.id, _id)}>Read</Button>
-                    <Button
-                    variant='contained'
-                    sx={{ background: "var(--cl-primary-yellow)", color:"var(--cl-black-light)" }}              
-                    onClick={() => del(reveal.id, _id)}>Delete</Button>
-                </AccordionActions>
-            </Accordion>
-        </Box>
+        <Accordion disableGutters square elevation={0} sx={{ borderBottom: '1px solid var(--ink-200)', '&::before': { display: 'none' } }}>
+            <AccordionSummary expandIcon={<ExpandMore />} sx={{ bgcolor: reveal.unread ? 'var(--secondary-soft)' : 'transparent' }}>
+                <Typography component="span" sx={{ fontWeight: reveal.unread ? 700 : 500 }}>{title}</Typography>
+            </AccordionSummary>
+            <AccordionDetails>{content}</AccordionDetails>
+            <AccordionActions>
+                {reveal.unread && <Button onClick={() => read(reveal.id, _id)}>Đánh dấu đã đọc</Button>}
+                <Button color="error" onClick={() => del(reveal.id, _id)}>Xóa</Button>
+            </AccordionActions>
+        </Accordion>
     )
-
 }

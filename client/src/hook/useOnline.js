@@ -7,7 +7,7 @@ export const useOnline = () => {
     const isOnline = useCallback((id) => {
         if (!id) return false
 
-        return !!usersOnline.find(([userId, _]) => userId.toString() === id.toString())
+        return usersOnline.includes(id.toString())
     }, [usersOnline])
 
     return isOnline

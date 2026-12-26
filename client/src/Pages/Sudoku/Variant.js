@@ -1,22 +1,22 @@
 const SUDOKU_VARIANTS = {
     4: {
-        name: "Mini Sudoku",
+        name: "Sudoku nhỏ",
         regionSize: 2,
         difficulties: {
             1: {
-                name: "Easy",
+                name: "Dễ",
                 cellsToRemove: 4,
-                description: "Suitable for newbie"
+                description: "Hợp với người mới"
             },
             2: {
-                name: "Medium",
+                name: "Vừa",
                 cellsToRemove: 6,
-                description: "Fundamental difficult"
+                description: "Mức cơ bản"
             },
             3: {
-                name: "Hard",
+                name: "Khó",
                 cellsToRemove: 8,
-                description: "Challenge for experienced player"
+                description: "Thử thách cho người đã quen"
             }
         },
         maxRemovable: 10,
@@ -24,28 +24,28 @@ const SUDOKU_VARIANTS = {
     },
 
     9: {
-        name: "Standard Sudoku",
+        name: "Sudoku chuẩn",
         regionSize: 3,
         difficulties: {
             1: {
-                name: "Easy",
+                name: "Dễ",
                 cellsToRemove: 30,
-                description: "Fundamental, and lots of hints"
+                description: "Cơ bản, cho sẵn nhiều số"
             },
             2: {
-                name: "Medium",
+                name: "Vừa",
                 cellsToRemove: 45,
-                description: "Higher difficulty"
+                description: "Khó hơn một chút"
             },
             3: {
-                name: "Hard",
+                name: "Khó",
                 cellsToRemove: 55,
-                description: "Challenge for brain"
+                description: "Thử thách trí não"
             },
             4: {
-                name: "Expert",
+                name: "Rất khó",
                 cellsToRemove: 60,
-                description: "Just for master"
+                description: "Chỉ dành cho cao thủ"
             }
         },
         maxRemovable: 65,
@@ -53,23 +53,23 @@ const SUDOKU_VARIANTS = {
     },
 
     16: {
-        name: "Super Sudoku",
+        name: "Sudoku lớn",
         regionSize: 4,
         difficulties: {
             1: {
-                name: "Easy",
+                name: "Dễ",
                 cellsToRemove: 120,
-                description: "Warm up with Super Sudoku"
+                description: "Làm quen với bảng 16x16"
             },
             2: {
-                name: "Medium",
+                name: "Vừa",
                 cellsToRemove: 160,
-                description: "The son of the god"
+                description: "Cần nhiều kiên nhẫn"
             },
             3: {
-                name: "Hard",
+                name: "Khó",
                 cellsToRemove: 190,
-                description: "The path become the god"
+                description: "Thử thách khó nhất"
             }
         },
         maxRemovable: 200,

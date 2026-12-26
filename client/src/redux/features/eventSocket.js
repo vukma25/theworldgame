@@ -1,11 +1,9 @@
-
 import { createSlice } from '@reduxjs/toolkit'
+import api from '../../lib/api'
 
 const initialState = {
-    usersOnline: [],
-    conversations: [],
-    notifications: [],
-    selectedConversation: null //id_conversation
+    usersOnline: [], // id người dùng
+    notifications: []
 }
 
 const eventSocket = createSlice({
@@ -15,21 +13,23 @@ const eventSocket = createSlice({
         setUsersOnline: (state, action) => {
             state.usersOnline = action.payload
         },
-        setConversations: (state, action) => {
-            state.conversations = action.payload
+        setUserStatus: (state, { payload: { userId, online } }) => {
+            state.usersOnline = state.usersOnline.filter((id) => id !== userId)
+            if (online) state.usersOnline.push(userId)
         },
         setNotifications: (state, action) => {
             state.notifications = action.payload
-        },
-        selectConversation: (state, action) => {
-            state.selectedConversation = action.payload
         }
     }
 })
 
-export const {
-    setUsersOnline, setConversations, setNotifications, selectConversation,
-    setUnreadMessagePosition
-} = eventSocket.actions
+export const { setUsersOnline, setUserStatus, setNotifications } = eventSocket.actions
+
+export const loadNotifications = (userId) => async (dispatch) => {
+    try {
+        const { data } = await api.post('/notification/all', { id: userId })
+        if (data.notifications) dispatch(setNotifications(data.notifications))
+    } catch { /* giữ danh sách đang có */ }
+}
 
 export default eventSocket.reducer

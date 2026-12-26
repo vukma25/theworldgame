@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Button } from '@mui/material'
 import { 
@@ -15,30 +15,30 @@ import {
     setSemaphore
 } from '../../redux/features/memory';
 import { close, open } from '../../redux/features/modal';
-import { EMOJI_POOL, shuffle } from './Function';
+import { FLIP_BACK_MS, RANKED_CARDS, flipRanked, reportTimeout, startPlaying } from './ranked';
+import Logger from '../../Components/Logger/Logger'
 import Modal from '../../Components/Modal/Modal'
 import MemoryModal from './memoryModal';
 import ClockBase from '../../Components/ClockBase/ClockBase'
 import Clock from './Clock'
-import {
-    FormControl,
-    InputLabel,
-    Select,
-    MenuItem,
-    Switch,
-    Slider
-} from '@mui/material'
+import Choice from '../../Components/Choice/Choice'
 import '../../assets/styles/Memory.css'
+
+// Số thẻ → [hàng, cột]
+const BOARDS = { 12: [3, 4], 16: [4, 4], 20: [4, 5], 24: [4, 6], 30: [5, 6], 36: [6, 6] }
+const TIME_LIMITS = [[0, 'Tắt'], [60, '1:00'], [90, '1:30'], [120, '2:00'], [180, '3:00']]
 
 const Memory = () => {
     const memory = useSelector((state) => state.memory)
     const modal = useSelector((state) => state.modal)
+    const signedIn = useSelector((state) => Boolean(state.auth.user))
     const dispatch = useDispatch()
+    const [log, setLog] = useState({ message: '', type: 'error' })
+    const [starting, setStarting] = useState(false)
+    const refRound = useRef(memory.round)
+    refRound.current = memory.round
+    const notify = (message) => { if (message) setLog({ message, type: 'error' }) }
     const [timeFinish, setTimeFinish] = useState(null)
-
-    const gridStyle = {
-        gridTemplateColumns: `repeat(${Math.max(memory.cols, memory.rows)}, minmax(0, 1fr))`
-    }
 
     const initGame = () => {
         const pairs = memory.pairs
@@ -53,25 +53,24 @@ const Memory = () => {
         dispatch(reset(cards))
     }
 
-    const handleChangeCol = (e) => {
-        dispatch(columns(Number(e.target.value)))
+    const chooseBoard = (count) => {
+        const [row, col] = BOARDS[count]
+        dispatch(rows(row))
+        dispatch(columns(col))
     }
 
-    const handleChangeRow = (e) => {
-        dispatch(rows(Number(e.target.value)))
+    const chooseLimit = (seconds) => {
+        dispatch(time(seconds > 0))
+        if (seconds) dispatch(setDuration(seconds))
     }
 
-    const handleChangeDuration = (e, value) => {
-        dispatch(setDuration(value))
-    }
-
-    const handleUseTime = (e) => {
-       dispatch(time(e.target.checked))
-    }
-
-    const handleFlipCard = (id, value, isOpen) => {
+    const handleFlipCard = async (id, value, isOpen, index) => {
         if (isOpen) return
         if (memory.isBusy || memory.status !== "playing") return
+        if (memory.gameId) {
+            notify(await dispatch(flipRanked(index)))
+            return
+        }
 
         let cards = memory.cards.map((card) => {
             if (card.id === id) {
@@ -117,225 +116,100 @@ const Memory = () => {
             })
         }
 
+        const round = memory.round
         setTimeout(function () {
+            if (refRound.current !== round) return
             dispatch(first(null))
             dispatch(busy(false))
             dispatch(matchCard({ moves, matches, cards }))
-        }, 700)
+        }, FLIP_BACK_MS)
     }
 
-    const startGame = () => {
-        const chosen = shuffle(EMOJI_POOL).slice(0, memory.pairs)
-        const value = shuffle([...chosen, ...chosen])
-        const cards = memory.cards.map((card, i) => {
-            return {
-                ...card,
-                value: value[i]
-            }
-        })
-
-        dispatch(setCard(cards))
-        dispatch(status("playing"))
-
-        if (memory.useTime) {
-            dispatch(setSemaphore(false))
-        }
+    const startGame = async () => {
+        setTimeFinish(null)
+        setStarting(true)
+        notify(await dispatch(startPlaying()))
+        setStarting(false)
     }
-
-    const resetGame = () => initGame()
-
-    useEffect(() => {
-        initGame()
-    }, [memory.rows, memory.cols])
-    
-    useEffect(() => {
-        initGame()
-    }, [])
-
-    useEffect(() => {
-        if (timeFinish?.remain <= 0) {
-            dispatch(status("time_out"))
-            dispatch(setSemaphore(true))
-        }
-    }, [timeFinish])
 
     useEffect(() => {
         dispatch(close())
-    }, [])
+    }, [dispatch])
+
+    // Bày lại bàn khi đổi cỡ hoặc khi đóng bảng kết quả. Lúc bảng kết quả đang mở thì giữ nguyên ván vừa xong.
+    useEffect(() => {
+        if (!modal.value) initGame()
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [memory.rows, memory.cols, modal.value])
 
     useEffect(() => {
-        if (memory.matches === memory.pairs && memory.status !== "winning") {
+        if (memory.status !== "playing" || !timeFinish || timeFinish.remain > 0) return
+        dispatch(status("time_out"))
+        dispatch(setSemaphore(true))
+        dispatch(reportTimeout())
+        dispatch(open())
+    }, [timeFinish, memory.status, dispatch])
+
+    useEffect(() => {
+        if (memory.status === "playing" && memory.matches === memory.pairs) {
             dispatch(status("winning"))
             dispatch(setSemaphore(true))
             dispatch(open())
         }
-    }, [memory])
+    }, [memory.status, memory.matches, memory.pairs, dispatch])
 
-    useEffect(() => {
-        initGame()
-    }, [memory.rows, memory.cols, modal.value])
+    const count = memory.pairs * 2
+    const isWaiting = memory.status === "waiting"
+    const isPlaying = memory.status === "playing"
 
     return (
-        <React.Fragment>
-            <div className="memory-game">
-                <div className="game-container">
-                    {/* Header */}
-                    <div className="game-header">
-                        <h1>Memory Game</h1>
-                    </div>
-
-                    <div className="game-layout">
-                        {/* Board */}
-                        <div className="game-board">
-                            <div className="board-card">
-                                {/* Stats */}
-                                <div className="stats-container">
-                                    <div className="stats-group">
-                                        <div className="stat moves">
-                                            Turn: {memory.moves}
-                                        </div>
-                                        <div className="stat matches">
-                                            Pairs: {memory.matches}/{memory.pairs}
-                                        </div>
-                                        <ClockBase
-                                            type={"countdown"}
-                                            duration={memory.duration}
-                                            semaphore={memory.semaphore}
-                                            setTimeFinish={setTimeFinish}
-                                        >
-                                            <Clock display={memory.useTime} />
-                                        </ClockBase>
-                                    </div>
-                                    <div className="action-buttons">
-                                        <Button
-                                            onClick={() => { resetGame() }}
-                                            className="btn reset"
-                                            disabled={memory.status !== "playing"}
-                                        >
-                                            New game
-                                        </Button>
-                                    </div>
-                                </div>
-
-                                {/* Grid */}
-                                <div className="cards-grid" style={gridStyle}>
-                                    {memory.cards.map((card) => {
-                                        const stateClass = card.matched ? 'matched' : card.flipped ? 'flipped' : '';
-                                        return (
-                                            <button
-                                                key={card.id}
-                                                className={`memory-card ${stateClass}`}
-                                                onClick={() => { handleFlipCard(card.id, card.value, (card.flipped || card.matched)) }}
-                                                aria-label={card.flipped || card.matched ? `Thẻ ${card.value}` : 'Lật thẻ'}
-                                            >
-                                                <div className="card-inner">
-                                                    <div className="card-face front">?</div>
-                                                    <div className="card-face back">{card.value}</div>
-                                                </div>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Side panel */}
-                        <div className="side-panel">
-                            <Button
-                                onClick={() => { startGame() }}
-                                disabled={memory.status === "playing"}
-                                className="start-btn"
-                            >
-                                Play
-                            </Button>
-                            <div className="settings-panel">
-                                <div className="panel-title">Settings</div>
-                                <div className="settings-content">
-                                    <div className="setting-group">
-                                        <FormControl fullWidth>
-                                            <InputLabel id="settings-row" className="label">Rows</InputLabel>
-                                            <Select
-                                                labelId='settings-row'
-                                                label="Rows"
-                                                className="select"
-                                                value={memory.rows}
-                                                onChange={handleChangeRow}
-                                                disabled={memory.status !== "waiting"}
-                                            >
-                                                {[2, 3, 4, 5, 6].map(r => {
-                                                    if (memory.cols % 2 === 1) {
-                                                        if (r % 2 === 1) return null
-                                                        else return <MenuItem key={r} value={r} sx={{ fontSize: "1.4rem" }}>{r}</MenuItem>
-                                                    }
-
-                                                    return <MenuItem key={r} value={r} sx={{ fontSize: "1.4rem" }}>{r}</MenuItem>
-                                                }).filter(r => r)}
-                                            </Select>
-                                        </FormControl>
-                                    </div>
-                                    <div className="setting-group">
-                                        <FormControl fullWidth>
-                                            <InputLabel id="settings-col" className="label">Columns</InputLabel>
-                                            <Select
-                                                labelId='settings-col'
-                                                label="Columns"
-                                                className="select"
-                                                value={memory.cols}
-                                                onChange={handleChangeCol}
-                                                disabled={memory.status !== "waiting"}
-                                            >
-                                                {[2, 3, 4, 5, 6].map(c => {
-                                                    if (memory.rows % 2 === 1) {
-                                                        if (c % 2 === 1) return null
-                                                        else return <MenuItem key={c} value={c} sx={{ fontSize: "1.4rem" }}>{c}</MenuItem>
-                                                    }
-
-                                                    return <MenuItem key={c} value={c} sx={{ fontSize: "1.4rem" }}>{c}</MenuItem>
-                                                }).filter(c => c)}
-                                            </Select>
-                                        </FormControl>
-                                    </div>
-                                    <div className="setting-group toggle">
-                                        <div>
-                                            <div className="label">Use time</div>
-                                            <div className="description">countdown</div>
-                                        </div>
-                                        <Switch
-                                            size={"small"}
-                                            checked={memory.useTime}
-                                            onChange={handleUseTime}
-                                            disabled={memory.status !== "waiting"}
-                                        />
-                                    </div>
-                                    {memory.useTime && (
-                                        <div className="setting-group">
-                                            <Slider
-                                                aria-label="set time"
-                                                step={30}
-                                                marks
-                                                min={60}
-                                                max={180}
-                                                value={memory.duration}
-                                                onChange={handleChangeDuration}
-                                                disabled={memory.status !== "waiting"}
-                                            />
-                                            <div className="time-display">Limit: {memory.duration}s</div>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <main className={`game-page memory-page${isWaiting ? '' : ' memory-page--playing'}`} style={{ '--cols': memory.cols }}>
+            <div className="memory-main">
+                <div className="game-stats">
+                    <div><span>Lượt</span><strong>{memory.moves}</strong></div>
+                    <div><span>Cặp</span><strong>{memory.matches}</strong> <small>/ {memory.pairs}</small></div>
+                    <ClockBase type="countdown" duration={memory.duration} semaphore={memory.semaphore} setTimeFinish={setTimeFinish}>
+                        {memory.useTime && <Clock />}
+                    </ClockBase>
                 </div>
-
+                <div className={`memory-board${isPlaying ? ' is-active' : ''}`}>
+                    {memory.cards.map((card, index) => {
+                        const isOpen = card.flipped || card.matched
+                        return (
+                            <button
+                                key={card.id} type="button" disabled={isWaiting}
+                                className={`memory-card${isOpen ? ' is-open' : ''}${card.matched ? ' is-matched' : ''}${memory.waiting === index ? ' is-waiting' : ''}`}
+                                onClick={() => { handleFlipCard(card.id, card.value, isOpen, index) }}
+                                aria-label={isOpen ? `Thẻ ${card.value}` : 'Lật thẻ'}
+                            >
+                                <span className="memory-card__inner">
+                                    <span className="memory-card__face memory-card__face--down" />
+                                    <span className="memory-card__face memory-card__face--up">{card.value || ''}</span>
+                                </span>
+                            </button>
+                        )
+                    })}
+                </div>
             </div>
-            {
-                modal.value &&
-                <Modal>
-                    <MemoryModal remain={timeFinish?.remain || 0} initGame={initGame} />
-                </Modal>
-            }
-        </React.Fragment>
+
+            <section className="game-panel">
+                {isWaiting ? <>
+                    <Choice label="Số thẻ" value={count} onChange={chooseBoard} columns={3} options={Object.keys(BOARDS).map((key) => [Number(key), key])} />
+                    <Choice label="Giới hạn giờ" value={memory.useTime ? memory.duration : 0} onChange={chooseLimit} options={TIME_LIMITS} />
+                    <p className="game-panel__note">
+                        Mỗi lượt lật hai thẻ, tìm hết các cặp giống nhau trong ít lượt nhất.
+                        {signedIn && !RANKED_CARDS.includes(count) && ` Chỉ bàn ${RANKED_CARDS.join(', ')} thẻ được tính vào bảng xếp hạng.`}
+                    </p>
+                    <Button variant="contained" onClick={startGame} disabled={starting}>Chơi</Button>
+                </> : <>
+                    <p className="game-panel__note" role="status">Còn {memory.pairs - memory.matches} cặp</p>
+                    <Button variant="outlined" onClick={initGame}>Ván mới</Button>
+                </>}
+            </section>
+
+            <Logger log={log} setLog={setLog} />
+            {modal.value && <Modal><MemoryModal remain={timeFinish?.remain || 0} /></Modal>}
+        </main>
     );
 };
 

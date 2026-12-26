@@ -1,7 +1,9 @@
 import { Fragment, useRef } from "react"
 import { IconButton } from "@mui/material"
+import { checkFile } from "../../lib/checkFile"
+import { IMAGE_TYPES } from "../../lib/userInput"
 
-export default function FileInput({ children, sx, name, loading, uploadAction, fileType = "image/png, image/jpeg, , .png, .jpg, .jpeg" }) {
+export default function FileInput({ children, sx, name, loading, uploadAction, onError }) {
     const fileRef = useRef(null)
     const btnRef = useRef(null)
 
@@ -10,11 +12,16 @@ export default function FileInput({ children, sx, name, loading, uploadAction, f
         fileRef.current.click()
     }
 
-    function chooseImage(e) {
-        const file = e.target.files[0]
-        if (file && btnRef.current) {
-            btnRef.current.click()
-        }
+    async function chooseImage(e) {
+        const input = e.target
+        const file = input.files[0]
+        if (!file) return
+
+        const error = await checkFile(file, { imagesOnly: true })
+        if (error) onError?.(error)
+        else btnRef.current?.click()
+        // Để chọn lại đúng file đó vẫn kích hoạt onChange.
+        input.value = ""
     }
 
     return (
@@ -40,7 +47,7 @@ export default function FileInput({ children, sx, name, loading, uploadAction, f
                     type="file"
                     name={name}
                     ref={fileRef}
-                    accept={fileType}
+                    accept={IMAGE_TYPES.join(",")}
                     onChange={chooseImage}
                 />
                 <button type='submit' ref={btnRef}></button>

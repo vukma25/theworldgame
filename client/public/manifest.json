@@ -1,7 +1,7 @@
 {
   "short_name": "TWG",
   "name": "The World Game",
-  "description": "The world game where you can play everything",
+  "description": "Chơi cờ vua, cờ caro, sudoku, dò mìn và nhiều trò khác",
   "icons": [
     {
       "src": "logo.jpg",
@@ -11,6 +11,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#0033C9",
   "background_color": "#ffffff"
 }

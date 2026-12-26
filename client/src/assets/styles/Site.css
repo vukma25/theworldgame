@@ -1,0 +1,54 @@
+/* Dải thông báo chung */
+.site-notice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.6rem;
+  background: var(--secondary-soft);
+  color: var(--secondary-dark);
+  font-size: var(--fs-base);
+}
+.site-notice + .site-notice {
+  border-top: 1px solid var(--border);
+}
+.site-notice--warning {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+.site-notice svg {
+  flex-shrink: 0;
+  font-size: 2rem;
+}
+.site-notice p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Game đang tạm đóng */
+.site-closing {
+  padding: 0.8rem 1.6rem;
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: var(--fs-base);
+  text-align: center;
+}
+.site-closed__icon {
+  font-size: 9.6rem;
+  line-height: 1;
+}
+.site-closed__title {
+  font-size: var(--fs-2xl);
+}
+.site-closed-tag {
+  flex-shrink: 0;
+  padding: 0.3rem 1rem;
+  border-radius: 99rem;
+  background: var(--ink-100);
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.games .game-card .site-closed-tag {
+  margin-left: auto;
+}

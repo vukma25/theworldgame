@@ -50,7 +50,7 @@ function SettingsBroad() {
             <div className="customize-container">
                 <div className="customize-field">
                     <div className="customize-name flex-div">
-                        <TableRows className="customize-name-icon"/><p>Row</p>
+                        <TableRows className="customize-name-icon"/><p>Số hàng</p>
                     </div>
                     <p className="customize-data">{minesweeper.row}</p>
                 </div>
@@ -68,7 +68,7 @@ function SettingsBroad() {
             <div className="customize-container">
                 <div className="customize-field">
                     <div className="customize-name flex-div">
-                        <CalendarViewWeek className="customize-name-icon"/><p>Column</p>
+                        <CalendarViewWeek className="customize-name-icon"/><p>Số cột</p>
                     </div>
                     <p className="customize-data">{minesweeper.col}</p>
                 </div>
@@ -86,7 +86,7 @@ function SettingsBroad() {
             <div className="customize-container">
                 <div className="customize-field">
                     <div className="customize-name flex-div">
-                        <Percent className="customize-name-icon"/><p>Proportion</p>
+                        <Percent className="customize-name-icon"/><p>Tỉ lệ mìn</p>
                     </div>
                     <p className="customize-data">{minesweeper.proportion}</p>
                 </div>  
@@ -101,13 +101,13 @@ function SettingsBroad() {
                     disabled={minesweeper.isInGame}
                     sx={{
                         '& .MuiSlider-markLabel': {
-                            color: 'var(--cl-primary-purple)',
-                            fontSize: '1.2rem',
+                            color: 'var(--brand-secondary)',
+                            fontSize: 'var(--fs-sm)',
                             fontWeight: 600,
                             transform: 'translateY(-.2rem)'
                         },
-                        color: `${minesweeper.proportion >= 4 ? "red" : 
-                                minesweeper.proportion >= 2.5 ? "var(--cl-primary-purple)" : "green"
+                        color: `${minesweeper.proportion >= 4 ? "var(--danger)" : 
+                                minesweeper.proportion >= 2.5 ? "var(--brand-secondary)" : "var(--success)"
                             }`
                     }}
                     value={minesweeper.proportion}
@@ -117,7 +117,7 @@ function SettingsBroad() {
             <div className="customize-container">
                 <div className="customize-field">
                     <div className="customize-name flex-div">
-                        <AllOut className="customize-name-icon"/><p>Mines</p>
+                        <AllOut className="customize-name-icon"/><p>Số mìn</p>
                     </div>
                     <p className="customize-data">{minesweeper.mine}</p>
                 </div>
@@ -138,14 +138,14 @@ function SettingsBroad() {
                     onChange={hasTime}
                     disabled={minesweeper.isInGame}
                 />
-                <label htmlFor="setTime">set time</label>
+                <label htmlFor="setTime">giới hạn thời gian</label>
             </div>
             {
                 minesweeper.setTime.isTime &&
                 <div className="customize-container">
                     <div className="customize-field">
                         <div className="customize-name flex-div">
-                            <Alarm className="customize-name-icon"/><p>Time (s)</p>
+                            <Alarm className="customize-name-icon"/><p>Thời gian (giây)</p>
                         </div>
                         <p className="customize-data">
                             {`${minesweeper.setTime.duration}s ~ ${convertToMinute(minesweeper.setTime.duration)
@@ -170,7 +170,7 @@ function SettingsBroad() {
                 onClick={setInGame}
                 disabled={minesweeper.isInGame}
             >
-                Ok
+                Xác nhận
             </button>
             {
                 minesweeper.isInGame &&
@@ -178,7 +178,7 @@ function SettingsBroad() {
                     className="reset-customize"
                     onClick={refreshSettings}
                 >
-                    Reset
+                    Đặt lại
                 </button>
             }
         </div>

@@ -9,16 +9,16 @@ export default function Contact() {
     } } = useSelector((state) => state.profile)
 
     return (
-        <Box sx={{ textAlign: 'left', mb: 3 }}>
+        <Box sx={{ textAlign: 'left', pt: 2, borderTop: 1, borderColor: 'divider' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                 <Mail fontSize="small" sx={{ mr: 1, color: 'text.secondary' }} />
-                <Typography variant="body2">{`${email.slice(0, 2)}****${email.split('').reverse().slice(0, 2).reverse().join('')}`}</Typography>
+                <Typography variant="body2">{email ? `${email.slice(0, 2)}****${email.slice(-2)}` : "Chưa có email"}</Typography>
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                 <Today fontSize="small" sx={{ mr: 1, color: 'text.secondary' }} />
                 <Typography variant="body2">
-                    Joined in {moment(createdAt).format("DD/MM/YYYY - hh:mm")}
+                    Tham gia ngày {moment(createdAt).format("DD/MM/YYYY")}
                 </Typography>
             </Box>
         </Box>

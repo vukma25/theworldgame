@@ -7,6 +7,8 @@ import tankShotSound from '../../assets/sound/tank-battle/tank_shot.mp3';
 import shot from '../../assets/sound/tank-battle/gunshot.mp3'
 
 const NUMBER_AI_TANK = 5
+// Các phím vốn cuộn trang; phím khác vẫn để trình duyệt dùng (Tab, F5...)
+const GAME_KEYS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ']
 
 const TankBattle = () => {
     const canvasRef = useRef(null);
@@ -65,12 +67,12 @@ const TankBattle = () => {
     // Handle key down
     useEffect(() => {
         const handleKeyDown = (e) => {
-            e.preventDefault()
+            if (GAME_KEYS.includes(e.key)) e.preventDefault()
             gameRef.current.keys[e.key] = true;
         };
 
         const handleKeyUp = (e) => {
-            e.preventDefault()
+            if (GAME_KEYS.includes(e.key)) e.preventDefault()
             gameRef.current.keys[e.key] = false;
         };
 
@@ -368,12 +370,7 @@ const TankBattle = () => {
 
     return (
         <div className="tank-battle-container">
-            <div className="tank-battle-header">
-                <h1>🎮 Trò Chơi Xe Tăng Chiến</h1>
-                <p className="tank-battle-subtitle">
-                    Điều khiển xe tăng và tiêu diệt mục tiêu
-                </p>
-            </div>
+            <p className="tank-battle-touch-note">Trò chơi này cần bàn phím để điều khiển.</p>
             <div className="tank-battle-game">
                 <canvas
                     ref={canvasRef}
@@ -395,7 +392,7 @@ const TankBattle = () => {
             </div>
             <div className="tank-battle-instructions">
                 <div className="instructions-col">
-                    <h3>📋 Hướng dẫn chơi:</h3>
+                    <h3>Cách chơi</h3>
                     <ul>
                         <li>
                             <kbd>↑</kbd> <kbd>↓</kbd> hoặc <kbd>W</kbd> <kbd>S</kbd> - Tiến/Lùi
@@ -408,12 +405,12 @@ const TankBattle = () => {
                             <kbd>←</kbd> <kbd>→</kbd> hoặc <kbd>A</kbd> <kbd>D</kbd> - Xoay
                         </li>
                         <li>
-                            <kbd>SPACE</kbd> - Bắn đạn
+                            <kbd>Phím cách</kbd> - Bắn đạn
                         </li>
                     </ul>
                 </div>
                 <div className="instructions-col">
-                    <h3>⚙️ Thống kê:</h3>
+                    <h3>Thông số</h3>
                     <ul>
                         <li>Số đạn: {gameState.bullets.length}</li>
                         <li>Vị trí X: {Math.round(gameState.tank.x)}</li>

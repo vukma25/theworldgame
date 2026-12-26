@@ -1,22 +1,46 @@
 import mongoose from 'mongoose';
-import bcrypt from 'bcryptjs'
+import { searchFields } from '../modules/search/keys.js';
+
+const { ObjectId } = mongoose.Schema.Types;
+
+export const USER_ROLES = Object.freeze(['user', 'support', 'moderator', 'admin']);
 
 const userSchema = new mongoose.Schema({
-    username: {
-        type: String,
-        required: true,
-        trim: true,
-        minLength: 6,
-        maxLength: 30
-    },
+    // Tên hiển thị, được phép trùng.
+    username: { type: String, required: true, trim: true, minLength: 2, maxLength: 30 },
+    // Tài khoản tạo từ Facebook chưa có email cho tới khi chủ tài khoản thêm trong Cài đặt.
     email: {
         type: String,
-        required: true,
-        unique: true,
+        lowercase: true,
         trim: true,
-        match: [/^\S+@\S+\.\S+$/, 'Please use a valid email address']
+        maxLength: 254,
+        match: [/^\S+@\S+\.\S+$/, 'Email không hợp lệ'],
     },
-    password: { type: String },
+    emailVerifiedAt: { type: Date, default: null },
+
+    // Tính tự động từ username ở các hook bên dưới, không gán tay.
+    searchName: { type: String, select: false },
+    searchKeys: { type: [String], default: undefined, select: false },
+
+    // Các trường select:false không bao giờ xuất hiện trong truy vấn thường.
+    passwordHash: { type: String, select: false },
+    oauth: {
+        googleId: { type: String },
+        facebookId: { type: String },
+    },
+    security: {
+        totpEnabled: { type: Boolean, default: false },
+        totpSecretEnc: { type: String, select: false },
+        totpLastStep: { type: Number, select: false },
+        backupCodeHashes: { type: [String], default: undefined, select: false },
+        passwordChangedAt: { type: Date, default: null },
+    },
+    role: { type: String, enum: USER_ROLES, default: 'user' },
+    isBanned: { type: Boolean, default: false },
+    // Chỉ có khi đang bị khóa; until là null thì khóa vĩnh viễn
+    ban: { type: new mongoose.Schema({ until: { type: Date, default: null }, reason: String }, { _id: false }) },
+    mute: { type: new mongoose.Schema({ until: { type: Date, default: null }, reason: String }, { _id: false }) },
+
     avatar: { type: String },
     publicId: { type: String },
     bio: { type: String, maxLength: 500, trim: true },
@@ -25,32 +49,34 @@ const userSchema = new mongoose.Schema({
         instagram: { type: String },
         linkedin: { type: String },
         x: { type: String },
-        other: { type: String }
+        other: { type: String },
     },
-    googleId: { type: String },
-    facebookId: { type: String },
-    isVerified: { type: Boolean, default: false },
-    friends: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User', _id: false }],
+
+    friends: [{ type: ObjectId, ref: 'User', _id: false }],
     friendRequests: [{
-        from: { type: mongoose.Schema.Types.ObjectId, ref: 'User', require: true },
+        from: { type: ObjectId, ref: 'User', required: true },
         status: { type: String, enum: ['pending', 'accepted', 'rejected'], default: 'pending' },
-        _id: false
+        _id: false,
     }],
-    blackList: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User', _id: false }],
-    role: { type: String, enum: ['user', 'admin'], default: 'user' },
-    isBanned: { type: Boolean, default: false }
+    blackList: [{ type: ObjectId, ref: 'User', _id: false }],
 }, { timestamps: true });
 
-userSchema.pre('save', async function (next) {
-    if (!this.isModified('password') || !this.password) return next();
-    if (this.password) {
-        this.password = await bcrypt.hash(this.password, 12);
-    }
-    next();
+userSchema.pre('save', function updateSearchFields() {
+    if (this.isModified('username')) this.set(searchFields(this.username));
+});
+userSchema.pre(['findOneAndUpdate', 'updateOne', 'updateMany'], function updateSearchFields() {
+    const update = this.getUpdate();
+    const username = update?.$set?.username ?? update?.username;
+    if (typeof username === 'string') this.set(searchFields(username));
 });
 
-userSchema.index({ subUsername: 1 });
 userSchema.index({ friends: 1 });
+userSchema.index({ searchName: 1 });
+userSchema.index({ searchKeys: 1 });
+userSchema.index({ isBanned: 1 }, { partialFilterExpression: { isBanned: true } });
+// Partial thay vì sparse: sparse vẫn coi null là một giá trị và sẽ báo trùng.
+for (const field of ['email', 'oauth.googleId', 'oauth.facebookId']) {
+    userSchema.index({ [field]: 1 }, { unique: true, partialFilterExpression: { [field]: { $type: 'string' } } });
+}
 
-const User = mongoose.model('User', userSchema);
-export default User
+export default mongoose.model('User', userSchema);

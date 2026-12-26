@@ -117,7 +117,11 @@ const initialState = {
     'firstClick': true,
     'gameOver': false,
     'message': '',
-    'logError': ''
+    'logError': '',
+    // Ván xếp hạng do server giữ: { gameId, result }. null là ván chơi tại máy.
+    'ranked': null,
+    // Tăng mỗi khi bắt đầu lại, để bỏ qua câu trả lời đến muộn của ván trước.
+    'round': 0
 }
 
 const mineSweeperSlice = createSlice({
@@ -184,7 +188,9 @@ const mineSweeperSlice = createSlice({
                 'gameOver': false,
                 'message': '',
                 'logError': '',
-                ...levels[action.payload]
+                'ranked': action.payload.ranked ? { gameId: null, result: null } : null,
+                'round': state.round + 1,
+                ...levels[action.payload.level]
             }
         },
         toggleSettings: (state) => {
@@ -242,10 +248,12 @@ const mineSweeperSlice = createSlice({
                 }
             }
         },
-        resetGame: (state) => {
+        resetGame: (state, action) => {
             return {
                 ...state,
                 ...initialState,
+                'ranked': action.payload.ranked ? { gameId: null, result: null } : null,
+                'round': state.round + 1,
                 ...levels[state.level]
             }
         },
@@ -260,8 +268,51 @@ const mineSweeperSlice = createSlice({
         unmounted: (state) => {
             return {
                 ...state,
-                ...initialState
+                ...initialState,
+                'round': state.round + 1
             }
+        },
+        rankedReady: (state, action) => {
+            const { round, gameId } = action.payload
+            if (round !== state.round) return
+            state.ranked = gameId ? { gameId, result: null } : null
+        },
+        rankedPending: (state, action) => {
+            const { index, pending } = action.payload
+            state.cells[index].pending = pending
+            state.tool.style.display = "none"
+        },
+        rankedOpened: (state, action) => {
+            const { opened, result } = action.payload
+            const counts = new Map(opened)
+            const mines = new Set(result?.mines)
+            // Lần mở đầu tiên bỏ hết cờ cắm thử, giống ván chơi tại máy.
+            const clearFlags = state.firstClick && opened.length > 0
+            const cells = state.cells.map((cell, index) => {
+                const isOpened = cell.opened || counts.has(index)
+                return {
+                    ...cell,
+                    opened: isOpened,
+                    mine: counts.get(index) ?? cell.mine,
+                    isMine: mines.has(index),
+                    flag: cell.flag && !clearFlags && !isOpened
+                }
+            })
+            if (opened.length) state.firstClick = false
+            state.cells = cells
+            state.flag = state.mine - cells.filter(({ flag }) => flag).length
+            if (!result) return
+            state.ranked.result = result
+            state.gameOver = true
+            state.message = {
+                win: 'Tuyệt vời! Bạn đã thắng',
+                mine: 'Ôi không! Bạn giẫm phải mìn rồi',
+            }[result.status === 'win' ? 'win' : result.reason] ?? 'Hết giờ'
+        },
+        rankedEnded: (state, action) => {
+            state.ranked = null
+            state.gameOver = true
+            state.message = action.payload
         }
     }
 })
@@ -281,7 +332,11 @@ export const {
     resetGame,
     timeout,
     tooltip,
-    unmounted
+    unmounted,
+    rankedReady,
+    rankedPending,
+    rankedOpened,
+    rankedEnded
 } = mineSweeperSlice.actions
 
 export default mineSweeperSlice.reducer

@@ -17,7 +17,7 @@ function Clock() {
 
     useEffect(() => {
         if (clock.remain === 0 && minesweeper.level !== 0 && minesweeper.setTime.isTime) {
-            dispatch(timeout("Time out"))
+            dispatch(timeout("Hết giờ"))
         }
     }, [clock.remain])
     

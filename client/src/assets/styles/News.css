@@ -1,0 +1,177 @@
+/* --- Danh sách bài --- */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr));
+  gap: 2rem;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+  background: var(--white);
+  color: var(--ink-800);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.news-card:hover,
+.news-card:focus-visible {
+  border-color: var(--secondary-light);
+  box-shadow: var(--shadow-card);
+}
+.news-card__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--secondary-soft);
+  color: var(--secondary-border);
+  font-size: var(--fs-4xl);
+}
+.news-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.news-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem;
+}
+.news-card__text small {
+  color: var(--ink-500);
+  font-size: var(--fs-sm);
+}
+.news-card__text strong {
+  color: var(--ink-900);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.news-card__text span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink-600);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.news-foot {
+  padding: 2.4rem 0;
+  color: var(--ink-500);
+  text-align: center;
+}
+.news-more {
+  margin-top: 4.8rem;
+}
+.news-more h2 {
+  margin-bottom: 1.6rem;
+  font-size: var(--fs-xl);
+}
+.home-news {
+  padding-bottom: 6.4rem;
+}
+.home-news .section-title a {
+  color: var(--brand-secondary);
+  font-weight: 600;
+}
+
+/* --- Bài viết --- */
+.article {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.article-head h1 {
+  color: var(--ink-900);
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.article-head__summary {
+  margin-top: 1.2rem;
+  color: var(--ink-600);
+  font-size: var(--fs-xl);
+  line-height: 1.55;
+}
+.article-head__meta {
+  margin: 1.2rem 0 2.4rem;
+  color: var(--ink-500);
+  font-size: var(--fs-base);
+}
+.article figure {
+  margin: 2.4rem 0;
+}
+.article figure img,
+.article-body figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 1.2rem;
+}
+.article-body {
+  color: var(--ink-800);
+  font-size: 1.7rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.article-body > * + * {
+  margin-top: 1.6rem;
+}
+.article-body p,
+.article-body li,
+.article-body blockquote {
+  white-space: pre-line;
+}
+.article-body h2,
+.article-body h3 {
+  color: var(--ink-900);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.article-body h2 {
+  margin-top: 3.2rem;
+  font-size: 2.4rem;
+}
+.article-body h3 {
+  margin-top: 2.4rem;
+  font-size: 1.9rem;
+}
+.article-body > :first-child {
+  margin-top: 0;
+}
+.article-body strong,
+.article-body b {
+  font-weight: 700;
+}
+.article-body a {
+  color: var(--brand-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 2.8rem;
+}
+.article-body li + li {
+  margin-top: 0.6rem;
+}
+.article-body blockquote {
+  padding: 0.4rem 0 0.4rem 2rem;
+  border-left: 0.4rem solid var(--brand-primary);
+  color: var(--ink-700);
+  font-style: italic;
+}
+.article-body figcaption {
+  margin-top: 0.8rem;
+  color: var(--ink-500);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  text-align: center;
+}

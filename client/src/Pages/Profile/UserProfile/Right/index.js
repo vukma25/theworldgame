@@ -22,12 +22,12 @@ export default function RightPart() {
 
     const info = useMemo(() => {
         const { username, role, bio, email, socialLinks } = user_information
-        return { username, role, email, socialLinks, bio: bio || "" }
+        return { username, role, email: email || "Chưa có email", socialLinks, bio: bio || "" }
     }, [user_information])
 
     return (
         <ProfileContext.Provider value={{ mode, setMode }}>
-            <Card>
+            <Card elevation={0} className="app-card">
                 <CardHeader title={<Title />} />
                 <Divider />
                 <Tabs tabValue={tabValue} handleTabChange={handleTabChange} />

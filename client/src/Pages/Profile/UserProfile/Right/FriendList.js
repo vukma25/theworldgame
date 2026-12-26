@@ -17,15 +17,15 @@ export default function FriendList() {
     return (
         <Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                <Typography variant="h6">
-                    Friend list ({friends.length})
+                <Typography fontWeight={600}>
+                    Bạn bè ({friends.length})
                 </Typography>
                 {friends.length > 6 && <Button
                     variant="outlined"
                     size="small"
                     onClick={() => { dispatch(friendModal(true)) }}
                 >
-                    See all
+                    Xem tất cả
                 </Button>}
             </Box>
 
@@ -58,7 +58,7 @@ export default function FriendList() {
                 <DialogTitle>
                     <Box sx={{ display: 'flex', alignItems: 'center' }}>
                         <Group sx={{ mr: 1 }} />
-                        All friends ({friends.length})
+                        Tất cả bạn bè ({friends.length})
                     </Box>
                 </DialogTitle>
                 <DialogContent
@@ -80,7 +80,7 @@ export default function FriendList() {
                                 <Paper
                                     key={_id}
                                     sx={{
-                                        width: "100%", p: 2, display: "flex", boxShadow: "0 0 2rem var(--cl-gray)",
+                                        width: "100%", p: 1.5, display: "flex", boxShadow: "none", border: "1px solid var(--border)",
                                         justifyContent: "start", alignItems: "center", gap: "1rem"
                                     }}>
                                     <BadgeAvatar
@@ -89,14 +89,14 @@ export default function FriendList() {
                                         online={isOnline(_id)}
                                         id={_id}
                                     />
-                                    <Typography variant="body1" fontSize={"1.5rem"}>
+                                    <Typography fontWeight={500}>
                                         {username}
                                     </Typography>
                                 </Paper>)
                         })}</Stack>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => dispatch(friendModal(false))}>Close</Button>
+                    <Button onClick={() => dispatch(friendModal(false))}>Đóng</Button>
                 </DialogActions>
             </Dialog>
         </Box >

@@ -1,8 +1,8 @@
-import wordLenFour from './word4'
-import wordLenFive from './word5'
-import wordLenSix from './word6'
-import wordLenSeven from './word7'
-import wordLenEight from './word8'
+import wordLenFour from './word4.js'
+import wordLenFive from './word5.js'
+import wordLenSix from './word6.js'
+import wordLenSeven from './word7.js'
+import wordLenEight from './word8.js'
 
 const WORDS = {
     '4': wordLenFour,

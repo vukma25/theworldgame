@@ -6,14 +6,21 @@
 
 # testing
 /coverage
+/src/App.test.js
+/src/Pages/Admin/editor/content.test.js
+/src/Pages/Caro/caro.test.js
+/src/Pages/Chess/chess.test.js
+/src/setupTests.js
 
 # production
 /build
 
-# misc
-.DS_Store
+# Bi mat: khong bao gio dua len git
 .env
 .env.*
+!.env.example
+
+.eslintrc.json
 
 # sass map
 src/assets/styles/*.scss
@@ -21,7 +28,3 @@ src/assets/styles/*.css.map
 
 # architecture
 ARC.js
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*

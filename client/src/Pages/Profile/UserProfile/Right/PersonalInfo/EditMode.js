@@ -2,181 +2,96 @@ import { useState, useContext } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
     Box, Grid, Button, CircularProgress, TextField,
-    Typography, Divider, Dialog, DialogActions,
-    DialogContent, DialogTitle
+    Typography, Divider
 } from "@mui/material"
 import { Check } from "@mui/icons-material"
-import { verifyModal, updateProfile } from "../../../../../redux/features/profile";
+import { updateProfile } from "../../../../../redux/features/profile";
 import { LogContext } from "../../../Profile";
-import api from "../../../../../lib/api";
 import { fetchUser } from "../../../../../redux/features/auth";
-import { socials } from "../../Left/SocialPattern";
+import {
+    BIO_MAX, LINK_MAX, SOCIAL_TYPES, USERNAME_MAX, cleanBio, cleanSocialLink, cleanUsername
+} from "../../../../../lib/userInput";
+import { ROLES } from "../../../../Admin/labels";
 import { ProfileContext } from "../index";
+import { LABELS } from "./ViewMode";
+
+const labelOf = (field) => LABELS[field] ?? (field === "other" ? "Liên kết khác" : field.charAt(0).toUpperCase() + field.slice(1))
 
 export default function EditMode({ info }) {
-    const { user_information: { _id }, verify_modal, isLoading } = useSelector((state) => state.profile)
+    const { user_information: { _id }, isSaving } = useSelector((state) => state.profile)
     const dispatch = useDispatch()
-    const { username, email, bio, role, socialLinks } = info
-    const [user, setUser] = useState({
-        username, email, bio, role
-    });
-    const [social, setSocial] = useState({
-        "facebook": "",
-        "x": "",
-        "instagram": "",
-        "linkedin": "",
-        "other": "",
-        ...socialLinks
-    })
-    const [psd, setPsd] = useState("")
-    const [format, setFormat] = useState({
-        "facebook": true,
-        "x": true,
-        "instagram": true,
-        "linkedin": true,
-        "other": true
-    })
+    const { email, role } = info
+    const [initial] = useState(() => ({
+        username: info.username,
+        bio: info.bio,
+        ...Object.fromEntries(SOCIAL_TYPES.map((type) => [type, info.socialLinks?.[type] ?? ""]))
+    }))
+    const [form, setForm] = useState(initial)
     const { setLog } = useContext(LogContext)
     const { setMode } = useContext(ProfileContext)
 
-    const handleInputChange = (field, u = 1) => (event) => {
-        if (u === 1) {
-            setUser({
-                ...user,
-                [field]: event.target.value
-            });
-        } else {
-            setSocial({
-                ...social,
-                [field]: event.target.value
-            })
-            setFormat({
-                ...format,
-                [field]: socials[field].regex.test(event.target.value)
-                    || event.target.value.length === 0
-            })
+    // Tính lại ở mỗi lần gõ, nên lỗi luôn khớp với nội dung đang hiện.
+    const cleaned = {
+        username: cleanUsername(form.username),
+        bio: cleanBio(form.bio),
+        ...Object.fromEntries(SOCIAL_TYPES.map((type) => [type, cleanSocialLink(type, form[type])]))
+    }
+
+    const handleInputChange = (field) => (event) => {
+        const { value } = event.target
+        setForm((current) => ({ ...current, [field]: value }))
+    }
+
+    async function handleSave() {
+        if (Object.values(cleaned).some(({ error }) => error)) {
+            setLog({ type: "error", message: "Vui lòng sửa các ô đang báo lỗi" })
+            return
         }
-
-    };
-
-    function checkAnyChange() {
-        let cd1 = (
-            user.username !== username ||
-            user.email !== email ||
-            user.bio !== bio
-        )
-        let cd2 = Object.entries(social).map(([f, v]) => {
-            return (!socialLinks?.[f] && v.length !== 0) ||
-                (socialLinks?.[f] && socialLinks?.[f] !== v)
-        }).some(e => e)
-
-        return cd1 || cd2
-    }
-
-    function handleCancelChange() {
-        setUser({ username, email, bio, role })
-        setSocial({
-            "facebook": "",
-            "x": "",
-            "instagram": "",
-            "linkedin": "",
-            "other": "",
-            ...socialLinks
-        })
-        setMode("view")
-    }
-
-    async function handleSaveChange() {
+        if (Object.keys(form).every((field) => cleaned[field].value === initial[field])) {
+            setLog({ type: "error", message: "Bạn chưa thay đổi gì" })
+            return
+        }
         try {
-            setLog({ type: "info", message: "Updating" })
+            setLog({ type: "info", message: "Đang cập nhật" })
             await dispatch(updateProfile({
                 id: _id,
-                username: user.username,
-                email: user.email,
-                bio: user.bio,
-                socialLinks: social
+                username: cleaned.username.value,
+                bio: cleaned.bio.value,
+                socialLinks: Object.fromEntries(SOCIAL_TYPES.map((type) => [type, cleaned[type].value]))
             })).unwrap()
             dispatch(fetchUser())
-
-            setLog({ type: "info", message: "Update successfully" })
-        } catch (error) {
-            setLog({ type: "error", message: "Update failed" })
-        }
-        finally {
+            setLog({ type: "success", message: "Đã cập nhật hồ sơ" })
             setMode("view")
+        } catch (message) {
+            // Ở lại form để người dùng không mất nội dung vừa nhập.
+            setLog({ type: "error", message: typeof message === "string" ? message : "Cập nhật không thành công" })
         }
     }
 
-    async function verify() {
-        try {
-            if (psd.length === 0) {
-                setLog({ type: "error", message: "Password is required" })
-                return
-            }
-
-            setLog({ type: "info", message: "Verifying" })
-            const res = await api.post("auth/verify/action", {
-                id: _id, password: psd
-            }, { withCredentials: true })
-
-            if (res.status !== 200) return
-
-            handleSaveChange()
-            setLog({ type: "error", message: "Verify successfully" })
-            dispatch(verifyModal(false))
-        } catch (error) {
-            setLog({ type: "error", message: "Verify failed" })
-        } finally {
-            setPsd("")
-        }
-    }
-
-    function cancelVerify() {
-        dispatch(verifyModal(false))
-        handleCancelChange()
-    }
-
-    function verifyChange() {
-        try {
-            if (!checkAnyChange()) {
-                setLog({ type: "error", message: "You have not changed anything yet" })
-                return
-            }
-            if (!Object.values(format).every(e => e)) {
-                setLog({ type: "error", message: "Format of social link is not correct" })
-                return
-            }
-            if (user.email !== email) {
-                dispatch(verifyModal(true))
-                return
-            }
-            handleSaveChange()
-        } catch (error) {
-            setLog({ type: "error", message: "Update failed" })
-        }
-    }
-
-    function Field(field, value, u = 1) {
+    function renderField(field, { hint = "", maxLength, ...props } = {}) {
+        const { error } = cleaned[field]
         return (
             <Grid key={field} size={{ xs: 12 }}>
-                {(field !== "role" ?
-                    <TextField
-                        fullWidth
-                        label={field.charAt(0).toUpperCase() + field.slice(1)}
-                        value={value}
-                        helperText={u === 1 ? "" : format[field] ? "" : socials[field].helper}
-                        error={u === 1 ? false : !format[field]}
-                        onChange={handleInputChange(field, u)}
-                        variant="outlined"
-                    /> :
-                    <TextField
-                        fullWidth
-                        label={field.charAt(0).toUpperCase() + field.slice(1)}
-                        value={value}
-                        variant="outlined"
-                        disabled
-                    />
-                )}
+                <TextField
+                    fullWidth
+                    size="small"
+                    label={labelOf(field)}
+                    value={form[field]}
+                    helperText={error ?? hint}
+                    error={Boolean(error)}
+                    onChange={handleInputChange(field)}
+                    variant="outlined"
+                    slotProps={{ htmlInput: { maxLength } }}
+                    {...props}
+                />
+            </Grid>
+        )
+    }
+
+    function renderReadOnly(field, value, hint = "") {
+        return (
+            <Grid key={field} size={{ xs: 12 }}>
+                <TextField fullWidth size="small" label={labelOf(field)} value={value} variant="outlined" helperText={hint} disabled />
             </Grid>
         )
     }
@@ -184,56 +99,34 @@ export default function EditMode({ info }) {
     return (
         <Box>
             <Grid container spacing={2}>
-                {
-                    Object.keys(user).map((field) => {
-                        return Field(field, user[field])
-                    })
-                }
-                <Divider sx={{ width: "100%", bgcolor: "var(--cl-black)" }} />
-                <Typography variant="h6">Social</Typography>
-                {
-                    Object.entries(social).map(([label, link]) => {
-                        return Field(label, link, 0)
-                    })
-                }
+                {renderField("username", { maxLength: USERNAME_MAX })}
+                {renderReadOnly("email", email, "Đổi email trong Cài đặt bảo mật")}
+                {renderField("bio", { multiline: true, minRows: 3, hint: `${form.bio.length}/${BIO_MAX}` })}
+                {renderReadOnly("role", ROLES[role] ?? role)}
+                <Divider sx={{ width: "100%" }} />
+                <Typography fontWeight={600}>Mạng xã hội</Typography>
+                {SOCIAL_TYPES.map((type) => renderField(type, { maxLength: LINK_MAX }))}
 
                 <Grid size={{ xs: 12 }}>
                     <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 2 }}>
                         <Button
                             variant="outlined"
-                            onClick={handleCancelChange}
-                            disabled={isLoading}
+                            onClick={() => setMode("view")}
+                            disabled={isSaving}
                         >
-                            Cancel
+                            Hủy
                         </Button>
                         <Button
                             variant="contained"
-                            onClick={verifyChange}
-                            disabled={isLoading}
-                            startIcon={isLoading ? <CircularProgress size={20} /> : <Check />}
+                            onClick={handleSave}
+                            disabled={isSaving}
+                            startIcon={isSaving ? <CircularProgress size={20} /> : <Check />}
                         >
-                            Save
+                            Lưu
                         </Button>
                     </Box>
                 </Grid>
             </Grid>
-            <Dialog open={verify_modal}>
-                <DialogTitle>Notification</DialogTitle>
-                <DialogContent>
-                    <Typography variant='body1' sx={{ mb: 2 }}>You have just changed some sensitive fields. You must verify to complete action</Typography>
-                    <TextField
-                        type="password"
-                        label="Password"
-                        fullWidth
-                        value={psd}
-                        onChange={(e) => setPsd(e.target.value)}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={cancelVerify}>Cancel</Button>
-                    <Button onClick={verify}>Verify</Button>
-                </DialogActions>
-            </Dialog>
         </Box>
     )
 }

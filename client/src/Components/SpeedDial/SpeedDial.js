@@ -8,18 +8,18 @@ import { Home, SportsEsports, Chat, Leaderboard } from '@mui/icons-material';
 
 
 const actions = [
-    { icon: <Home />, name: 'Home', path: '/' },
-    { icon: <SportsEsports />, name: 'Games', path: '/games' },
-    { icon: <Chat />, name: 'Chat', path: '/chat' },
-    { icon: <Leaderboard />, name: 'Leaderboard', path: '/leaderboard' }
+    { icon: <Home />, name: 'Trang chủ', path: '/' },
+    { icon: <SportsEsports />, name: 'Trò chơi', path: '/games' },
+    { icon: <Chat />, name: 'Trò chuyện', path: '/chat' },
+    { icon: <Leaderboard />, name: 'Bảng xếp hạng', path: '/leaderboard' }
 ];
 
 const override = {
     'button[role="menuitem"]': {
         transition: "backgroundColor .2s, color .2s",
         '&:hover': {
-            background: "#1976d2",
-            color: "var(--cl-white-pure)"
+            background: "var(--brand-secondary)",
+            color: "var(--white)"
         }
     },
     '& .MuiButtonBase-root': {
@@ -97,7 +97,7 @@ export default function SpeedDialTooltipOpen() {
     return (
         <Box sx={{ ...active }}>
             <SpeedDial
-                ariaLabel="SpeedDial tooltip example"
+                ariaLabel="Lối tắt"
                 sx={classes}
                 icon={<SpeedDialIcon />}
                 onClose={handleClose}

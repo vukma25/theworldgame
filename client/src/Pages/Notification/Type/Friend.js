@@ -1,5 +1,5 @@
 import { useSelector, useDispatch } from 'react-redux'
-import { Box, Avatar, Button, Card, CardHeader } from '@mui/material'
+import { Avatar, Box, Button } from '@mui/material'
 import { handleFriendRequest } from '../../../redux/features/user'
 
 export default function Friend({ title, content, reveal }) {
@@ -7,39 +7,22 @@ export default function Friend({ title, content, reveal }) {
     const dispatch = useDispatch()
 
     function handleRequest(user, response) {
-        try {
-            dispatch(handleFriendRequest({
-                userId: _id,
-                id: user,
-                response
-            }))
-        } catch (error) {
-            console.log(error)
-        }
+        dispatch(handleFriendRequest({
+            userId: _id,
+            id: user,
+            response
+        }))
     }
 
     return (
-        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", marginTop: ".5rem" }}>
-            <Card sx={{ width: "90%", display: "flex", justifyContent: "space-between", paddingRight: "1rem" }}>
-                <CardHeader
-                    sx={{
-                        '& .MuiCardHeader-content span': { fontSize: "1.4rem" }
-                    }}
-                    avatar={<Avatar src={reveal.avatar} alt={reveal.username} />}
-                    title={title}
-                    subheader={content}
-                />
-                <Box sx={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                    <Button
-                        variant='contained'
-                        sx={{ background: "var(--cl-primary-yellow)", color: "var(--cl-white-pure)" }}
-                        onClick={() => handleRequest(reveal.user, 'accept')}>accept</Button>
-                    <Button
-                        variant='outlined'
-                        sx={{ borderColor: "var(--cl-primary-yellow)", color: "var(--cl-primary-yellow)" }}
-                        onClick={() => handleRequest(reveal.user, 'reject')}>reject</Button>
-                </Box>
-            </Card>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5, p: 2, borderBottom: '1px solid var(--ink-200)' }}>
+            <Avatar src={reveal.avatar} alt={reveal.username} />
+            <Box sx={{ flex: '1 1 18rem', minWidth: 0, overflowWrap: 'anywhere' }}>
+                <strong>{title}</strong>
+                <Box sx={{ fontSize: 'var(--fs-base)', color: 'var(--ink-500)' }}>{content}</Box>
+            </Box>
+            <Button variant="contained" onClick={() => handleRequest(reveal.user, 'accept')}>Chấp nhận</Button>
+            <Button variant="outlined" onClick={() => handleRequest(reveal.user, 'reject')}>Từ chối</Button>
         </Box>
     )
 }

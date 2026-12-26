@@ -1,56 +1,58 @@
 import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import cookieParser from 'cookie-parser';
-import connectDB from './config/database.js'
-import authRouter from './routers/auth.js';
-import userRouter from './routers/user.js';
-import messageRouter from './routers/message.js';
-import conversationRouter from './routers/conversation.js';
-import notificationRouter from './routers/notification.js';
-import gameRouter from './routers/games/index.js'
-import leaderBoardRouter from './routers/leaderboard/index.js'
-import { io, app, server } from './socket/index.js';
-import Socs from './services/socketService.js'
+import mongoose from 'mongoose';
+import env, { getMongoUri } from './config/env.js';
+import connectDB from './config/database.js';
+import { configureApp } from './createApp.js';
+import User from './models/user.js';
+import { backfillSearchFields } from './modules/search/index.js';
+import { LEGACY_FILTER } from './scripts/migrate-iam.js';
+import { LEGACY_BOARD_FILTER } from './scripts/migrate-leaderboard.js';
+import Leaderboard from './models/leaderboard.js';
+import { verifyEmailConnection } from './services/emailService.js';
 import redis from './services/redisService.js';
-import { sendDatasetSearch } from './services/algoliaSearch.js';
+import Socs from './services/socketService.js';
+import { app, io, server } from './socket/index.js';
+import { startMatchmaker } from './modules/matchmaking/index.js';
+import { startReferee } from './modules/match/index.js';
+import { startImageSweeper } from './modules/article/index.js';
+import { startBanReleaser } from './modules/admin/index.js';
 
-dotenv.config();
+let tickers = [];
+const shutdown = async () => {
+    tickers.forEach((stop) => stop());
+    io.close();
+    await Promise.allSettled([redis.disconnect(), mongoose.disconnect()]);
+    process.exit(0);
+};
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
 
-const PORT = process.env.PORT || 5000
-const MONGODB_URI = `mongodb+srv://${process.env.DB_NAME}:${process.env.DB_PASSWORD}@twg.cx9tbj4.mongodb.net/?appName=TWG`;
+try {
+    Socs.setIO(io);
+    configureApp(app, express);
+    await redis.connect();
+    await connectDB(getMongoUri());
 
-Socs.setIO(io);
-// redis.connect()
-app.use(cors({
-    origin: process.env.CLIENT_URL,
-    credentials: true
-}))
-app.use(cookieParser());
-app.use(express.json());
+    if (await User.collection.findOne(LEGACY_FILTER, { projection: { _id: 1 } })) {
+        throw new Error('Database còn user theo schema cũ. Chạy "npm run migrate:iam" để kiểm tra, rồi "npm run migrate:iam -- --apply".');
+    }
 
-app.use('/api/auth', authRouter);
-app.use('/api/user', userRouter);
-app.use('/api/message', messageRouter);
-app.use('/api/conversation', conversationRouter);
-app.use('/api/notification', notificationRouter);
-app.use('/api/game', gameRouter);
-app.use('/api/leaderboard', leaderBoardRouter);
-
-app.get('/', (req, res) => {
-    res.json({
-        message: "Game Platform API is running!"
+    await User.init().catch((error) => {
+        throw new Error(`Index của users chưa đúng (${error.message}). Chạy "npm run migrate:iam -- --apply".`);
     });
-});
 
-connectDB(MONGODB_URI).then(async () => {
-    await sendDatasetSearch();
-    server.listen(PORT, () => {
-        console.log(process.env.NODE_ENV)
-        console.log(`Server running on ${PORT}`)
-        console.log(`Link: http://localhost:${PORT}`)
-    })
-});
+    if (await Leaderboard.collection.findOne(LEGACY_BOARD_FILTER, { projection: { _id: 1 } })) {
+        console.warn('Còn kỷ lục dò mìn kiểu cũ, chưa hiện trên bảng xếp hạng. Chạy "npm run migrate:leaderboard" để kiểm tra, rồi "npm run migrate:leaderboard -- --apply".');
+    }
 
+    verifyEmailConnection();
+    tickers = [startMatchmaker(io), startReferee(), startBanReleaser(), startImageSweeper()];
+    server.listen(env.port);
 
-
+    // Chỉ có việc ở lần chạy đầu sau khi thêm tính năng tìm kiếm. Lỗi ở đây không được làm sập server.
+    backfillSearchFields()
+        .catch((error) => console.error('Lập chỉ mục tìm kiếm lỗi:', error.message));
+} catch (error) {
+    console.error('Không khởi động được server:', error.message);
+    process.exit(1);
+}

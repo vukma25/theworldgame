@@ -1,30 +1,50 @@
 .minesweeper {
   width: 100%;
   height: auto;
-  padding-top: 2rem;
+  padding-top: var(--page-top);
 }
 .minesweeper .restart-btn {
-  width: 90%;
-  max-width: 100rem;
+  width: calc(100% - 3.2rem);
+  max-width: 80rem;
   margin: 1rem auto;
   display: block;
-  background: var(--brand-500);
-  color: var(--cl-white-pure);
-  font-size: 1.2rem;
+  background: var(--brand-primary);
+  color: var(--on-primary);
+  font-size: var(--fs-md);
+  min-height: 4.4rem;
+  border-radius: 1.2rem;
 }
 .minesweeper .minesweeper-settings {
-  width: 90%;
-  max-width: 100rem;
-  gap: 1rem;
+  gap: 1.6rem;
+  width: calc(100% - 3.2rem);
+  max-width: 80rem;
   margin: 0 auto;
+  padding: 1.2rem 1.6rem;
+  border-radius: 1.6rem;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+.minesweeper-empty,
+.minesweeper-chart {
+  width: calc(100% - 3.2rem);
+  max-width: 80rem;
+  margin: 1.6rem auto 0;
+}
+.minesweeper-empty {
+  padding: 6.4rem 1.6rem;
+  color: var(--ink-500);
+  font-size: var(--fs-md);
+  text-align: center;
+}
+.minesweeper-chart {
+  margin-bottom: 4.8rem;
+  padding: 1.6rem;
 }
 .minesweeper .minesweeper-settings .minesweeper-settings-level {
-  width: 25rem;
-  height: 4rem;
-  color: var(--cl-primary-purple);
+  flex-shrink: 0;
 }
 .minesweeper .minesweeper-settings .minesweeper-settings-flag p {
-  font-size: 1.6rem;
+  font-size: var(--fs-md);
 }
 .minesweeper .minesweeper-settings .minesweeper-settings-clock {
   margin-left: auto;
@@ -32,15 +52,15 @@
   text-align: center;
 }
 .minesweeper .minesweeper-settings .minesweeper-settings-clock .stat-value {
-  font-size: 1.5rem;
-  font-size: 2rem;
+  font-size: var(--fs-base);
+  font-size: var(--fs-lg);
   font-weight: 700;
 }
 .minesweeper .minesweeper-settings .minesweeper-settings-clock .stat-value.time {
-  color: #2563eb;
+  color: var(--brand-secondary);
 }
 .minesweeper .minesweeper-settings .minesweeper-settings-clock .stat-value.errors {
-  color: #16a34a;
+  color: var(--success-text);
 }
 .minesweeper .minesweeper-broad {
   width: 100%;
@@ -54,8 +74,8 @@
   left: 50%;
   width: 100vw;
   max-width: 50rem;
-  font-size: 1.6rem;
-  background: var(--cl-white-pure);
+  font-size: var(--fs-md);
+  background: var(--white);
   padding: 2rem;
   border-radius: 0.5rem;
   transform: translateX(-50%);
@@ -63,7 +83,7 @@
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container {
   margin-bottom: 1rem;
-  background-color: rgba(128, 128, 128, 0.1176470588);
+  background-color: rgb(var(--ink-rgb) / 0.08);
   padding: 0.5rem 1rem;
   border-radius: 1rem;
 }
@@ -76,29 +96,29 @@
   gap: 1rem;
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container .customize-field .customize-name {
-  color: var(--cl-primary-purple);
+  color: var(--brand-secondary);
   gap: 0.5rem;
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container .customize-field .customize-name-icon {
   color: var(--ink-500);
-  font-size: 2rem;
+  font-size: var(--fs-lg);
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container .customize-field .customize-data {
   background: transparent;
-  color: var(--cl-primary-purple);
+  color: var(--brand-secondary);
   padding: 0.5rem 0;
   display: block;
   width: 10rem;
   text-align: end;
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container .range-allow {
-  color: var(--cl-primary-purple);
+  color: var(--brand-secondary);
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container .range-allow .easy-green {
   color: green;
 }
 .minesweeper .minesweeper-broad .customize-broad .customize-container .range-allow .hard-red {
-  color: var(--cl-red-flag);
+  color: var(--danger);
 }
 .minesweeper .minesweeper-broad .customize-broad .setting-time {
   gap: 0.5rem;
@@ -106,76 +126,81 @@
   margin: 1rem 0;
 }
 .minesweeper .minesweeper-broad .customize-broad .setting-time input {
-  accent-color: var(--cl-primary-yellow);
+  accent-color: var(--brand-secondary);
 }
 .minesweeper .minesweeper-broad .customize-broad .setting-time label {
-  font-size: 1.2rem;
+  font-size: var(--fs-sm);
 }
 .minesweeper .minesweeper-broad .customize-broad .confirm-customize, .minesweeper .minesweeper-broad .customize-broad .reset-customize {
-  background: var(--cl-primary-yellow);
-  color: var(--cl-white-pure);
+  background: var(--brand-primary);
+  color: var(--on-primary);
   margin-bottom: 1rem;
   width: 100%;
   border: none;
   padding: 1rem 0;
 }
 .minesweeper .minesweeper-broad .customize-broad .reset-customize {
-  background: var(--cl-primary-purple);
+  background: var(--ink-500);
 }
 .minesweeper .minesweeper-broad .customize-broad__hidden {
   display: none;
 }
 .minesweeper .minesweeper-broad .game-broad {
-  gap: 0.1rem;
+  gap: 0.3rem;
   justify-content: center;
   position: relative;
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell {
-  border: 0.1rem solid var(--ink-400);
   justify-content: center;
-  font-size: 1.4rem;
-  font-weight: 600;
+  border: 0.1rem solid transparent;
+  border-radius: 0.6rem;
+  background: var(--secondary-soft-hover);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  cursor: pointer;
 }
-.minesweeper .minesweeper-broad .game-broad .game-broad-cell:hover {
-  background-color: var(--cl-gray);
+.minesweeper .minesweeper-broad .game-broad .game-broad-cell:not([class*='open']):hover {
+  background: var(--secondary-border);
+}
+.minesweeper .minesweeper-broad .game-broad .game-broad-cell[class*='open'] {
+  border-color: var(--border);
+  background: var(--white);
+  cursor: default;
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.bomb {
-  background-color: var(--cl-red-flag);
-}
-.minesweeper .minesweeper-broad .game-broad .game-broad-cell.open0 {
-  background-color: var(--cl-gray);
+  background-color: var(--danger);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open1 {
-  color: #1976D2;
+  color: var(--brand-secondary);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open2 {
-  color: #388E3C;
+  color: var(--success-text);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open3 {
-  color: #D32F2F;
+  color: var(--danger);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open4 {
-  color: #7B1FA2;
+  color: var(--warning-text);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open5 {
-  color: #1976D2;
+  color: var(--brand-secondary);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open6 {
-  color: #388E3C;
+  color: var(--success-text);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open7 {
-  color: #D32F2F;
+  color: var(--danger);
 }
 .minesweeper .minesweeper-broad .game-broad .game-broad-cell.open8 {
-  color: #7B1FA2;
+  color: var(--warning-text);
 }
 
 .game-over {
-  color: var(--cl-black);
+  color: var(--ink-900);
   box-shadow: 0 0 0.5rem var(--ink-300);
-  background-color: var(--cl-white-pure);
+  background-color: var(--white);
   width: 30%;
-  min-width: 40rem;
+  min-width: min(40rem, 100vw - 3.2rem);
   height: auto;
   text-align: center;
   padding: 1.5rem;
@@ -188,15 +213,15 @@
 .game-over .game-over-state {
   width: 80%;
   height: auto;
-  font-size: 1.8rem;
+  font-size: var(--fs-lg);
   text-align: center;
   text-wrap: wrap;
 }
 .game-over .time {
-  font-size: 1.4rem;
+  font-size: var(--fs-base);
   gap: 1rem;
-  background: var(--brand-500);
-  color: var(--cl-white-pure);
+  background: var(--brand-primary);
+  color: var(--on-primary);
   padding: 0.5rem;
 }
 .game-over .game-over-gif {
@@ -212,12 +237,12 @@
 .game-over .game-over-option .game-over-option-restart, .game-over .game-over-option .game-over-option-home {
   width: 35%;
   min-width: 10rem;
-  font-size: 1.6rem;
+  font-size: var(--fs-md);
   padding: 1rem;
   border: none;
   border-radius: 0.5rem;
-  color: var(--cl-white-pure);
-  background-color: var(--brand-500);
+  color: var(--on-primary);
+  background-color: var(--brand-primary);
   transition: all 0.3s;
 }
 .game-over .game-over-option .game-over-option-restart:hover, .game-over .game-over-option .game-over-option-home:hover {
@@ -234,20 +259,20 @@
 }
 .tool .tool-cell {
   justify-content: center;
-  background: var(--cl-gray);
+  background: var(--ink-300);
 }
 .tool .tool-cell .tool-btn {
-  font-size: 2.5rem;
+  font-size: var(--fs-2xl);
 }
 .tool .tool-cell .open {
-  color: var(--cl-primary-purple);
+  color: var(--brand-secondary);
 }
 .tool .tool-cell .flag {
-  color: var(--cl-red-flag);
+  color: var(--danger);
 }
 .tool .refer {
   background: transparent;
-  border: 0.1rem solid var(--cl-primary-purple);
+  border: 0.1rem solid var(--brand-secondary);
 }
 .tool .tool-cell-open {
   grid-area: open;
@@ -262,14 +287,17 @@
 @media screen and (max-width: 45rem) {
   .minesweeper .minesweeper-settings {
     display: grid;
-    grid-template-rows: repeat(2, 3.5rem);
+    grid-template-rows: auto auto;
     grid-template-columns: repeat(2, 1fr);
     grid-template-areas: "flag clock" "level level";
-    gap: 2rem 0;
+    gap: 1.2rem 0;
   }
   .minesweeper .minesweeper-settings .minesweeper-settings-level {
     grid-area: level;
     width: 100%;
+  }
+  .minesweeper .minesweeper-settings-level .MuiToggleButton-root {
+    flex: 1;
   }
   .minesweeper .minesweeper-settings .minesweeper-settings-flag {
     grid-area: flag;

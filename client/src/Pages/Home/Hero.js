@@ -1,24 +1,16 @@
-import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import { useRef, useMemo } from 'react'
 import {
     SportsEsports, Casino, Extension, Headphones,
     EmojiEvents, Star, Mouse, Flag, Keyboard
 } from '@mui/icons-material'
-import heroImage from '../../assets/image/hero-page-img.jpeg'
-import logo from "../../assets/image/logo.jpg"
-
-const alternative = heroImage
+import { games } from '../../Components/Navbar/Static/Links'
 
 export default function Hero() {
-    const navigate = useNavigate()
     const icons = useRef([
         <SportsEsports />, <Casino />, <Extension />, <Headphones />,
         <EmojiEvents />, <Star />, <Mouse />, <Flag />, <Keyboard />
     ])
-
-    function redirect() {
-        navigate("/games")
-    }
 
     const renderFloatingIcon = useMemo(() => {
         return icons.current.map((icon, index) => {
@@ -44,18 +36,14 @@ export default function Hero() {
             <div className="homepage-container">
                 <div className="hero-content">
                     <div className="hero-text">
-                        <h1>Explore the amazing world of <span>games</span></h1>
-                        <p>The World Game brings you the most exciting collection of games, from classic to modern titles. Join now to experience endless fun!</p>
+                        <h1>Khám phá thế giới <span>trò chơi</span></h1>
+                        <p>The World Game có đủ trò chơi hấp dẫn, từ cổ điển tới hiện đại. Vào chơi ngay thôi!</p>
                         <div className="hero-buttons">
-                            <button
-                                className="btn btn-primary btn-large"
-                                onClick={redirect}
-                            >Play now</button>
+                            <Link to="/games" className="btn btn-primary btn-large">Chơi ngay</Link>
                         </div>
                     </div>
                     <div className="hero-image">
-                        <img src={logo ?? alternative}
-                            alt="The World Game" />
+                        <div className="hero-board" aria-hidden="true">{games.map(({ path, icon }) => <span key={path}>{icon}</span>)}</div>
                     </div>
                 </div>
             </div>

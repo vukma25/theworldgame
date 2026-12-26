@@ -1,68 +1,33 @@
-import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from 'react-redux'
+import { Link } from 'react-router-dom'
+import { Button } from '@mui/material'
+import { findGame } from '../../Components/Navbar/Static/Links'
+import RankedNote from '../../Components/RankedNote/RankedNote'
+import { formatDuration } from '../../lib/formatDuration'
 import { close } from '../../redux/features/modal'
+import { RANKED_CARDS } from './ranked'
 
-export default function MemoryModal({ remain, initGame }) {
-    const memory = useSelector((state) => state.memory)
-    const navigate = useNavigate()
+export default function MemoryModal({ remain }) {
+    const { status, pairs, matches, moves, result, useTime, duration } = useSelector((state) => state.memory)
     const dispatch = useDispatch()
-
-    function formatTime(time) {
-        const minute = Math.floor(time / 60)
-        const second = time % 60
-        return `${minute.toString().padStart(2, '0')}:${second.toString().padStart(2, '0')}`;
-    }
-
-    function goHome() {
-        navigate("/")
-    }
-    function playMore() {
-        dispatch(close())
-        initGame()
-    }
+    const isWin = status !== 'time_out'
+    const timeMs = result?.timeMs ?? (useTime ? duration * 1000 - remain : null)
 
     return (
-        <div className="mm-modal-content">
-            <h2 className="mm-modal-title">
-                {memory.status === "time_out" ? "Time out" : "You opened all card and became winner"}
-            </h2>
-            <div className="mm-modal-game-info">
-                <div className="field">Rows</div>
-                <div className="data">{memory.rows}</div>
-            </div>
-            <div className="mm-modal-game-info">
-                <div className="field">Columns</div>
-                <div className="data">{memory.cols}</div>
-            </div>
-            {memory.useTime &&
-                <>
-                    <div className="mm-modal-game-info">
-                        <div className="field">Duration</div>
-                        <div className="data">
-                            {formatTime(memory.duration)}
-                        </div>
-                    </div>
-                    <div className="mm-modal-game-info">
-                        <div className="field">Remain</div>
-                        <div className="data">{formatTime(Math.floor(remain / 1000))}</div>
-                    </div>
-                    <div className="mm-modal-game-info">
-                        <div className="field">Time used</div>
-                        <div className="data">
-                            {formatTime(memory.duration - Math.floor(remain / 1000))}
-                        </div>
-                    </div>
-                </>
-            }
-            <div className="mm-modal-btn-redirect">
-                <button
-                    className="btn-action play-again"
-                    onClick={playMore}
-                >Play more</button>
-                <button
-                    className="btn-action cancel"
-                    onClick={goHome}
-                >Go home</button>
+        <div className="game-result" role="dialog" aria-label={isWin ? 'Bạn thắng' : 'Hết giờ'}>
+            {findGame('/memory').icon}
+            <h2>{isWin ? 'Bạn thắng!' : 'Hết giờ'}</h2>
+            <p>{isWin ? `Đã tìm đủ ${pairs} cặp` : `Tìm được ${matches}/${pairs} cặp`}</p>
+            <dl>
+                <div><dt>Số lượt</dt><dd>{moves}</dd></div>
+                {isWin && timeMs !== null && <div><dt>Thời gian</dt><dd>{formatDuration(timeMs)}</dd></div>}
+                {useTime && <div><dt>Giới hạn giờ</dt><dd>{formatDuration(duration * 1000)}</dd></div>}
+            </dl>
+            {RANKED_CARDS.includes(pairs * 2) &&
+                <RankedNote result={result} best={`${result?.best?.moves} lượt, ${formatDuration(result?.best?.timeMs ?? 0)}`} />}
+            <div className="game-result__actions">
+                <Button variant="outlined" component={Link} to="/">Trang chủ</Button>
+                <Button variant="contained" onClick={() => dispatch(close())}>Chơi lại</Button>
             </div>
         </div>
     )

@@ -1,9 +1,9 @@
 @charset "UTF-8";
 :root {
-  --logger-bg: var(--cl-white-pure);
-  --logger-text: var(--cl-red-flag);
-  --logger-border: var(--cl-primary-purple);
-  --logger-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+  --logger-bg: var(--white);
+  --logger-text: var(--danger);
+  --logger-border: var(--brand-secondary);
+  --logger-shadow: 0 10px 30px rgb(var(--ink-rgb) / 0.12);
 }
 
 /* Khung chính */
@@ -23,7 +23,7 @@
   border-radius: 0.75rem;
   background: var(--logger-bg);
   color: var(--logger-text);
-  font-size: 1.6rem;
+  font-size: var(--fs-md);
   line-height: 1.4;
   z-index: 9999;
   box-shadow: var(--logger-shadow);
@@ -77,7 +77,7 @@
 
 .logger__close:hover {
   opacity: 1;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgb(var(--ink-rgb) / 0.05);
 }
 
 /* Vùng text an toàn, không dính viền */
@@ -88,27 +88,27 @@
 
 /* Trạng thái nhanh: thêm class vào .logger để đổi màu */
 .logger--info {
-  --logger-text: #1f4f8a;
-  --logger-border: #9ec5ff;
-  --logger-bg: #eef6ff;
+  --logger-text: var(--brand-secondary);
+  --logger-border: var(--secondary-border);
+  --logger-bg: var(--secondary-soft);
 }
 
 .logger--success {
-  --logger-text: #0f5132;
-  --logger-border: #a3e4c4;
-  --logger-bg: #e9fbf1;
+  --logger-text: var(--success-text);
+  --logger-border: var(--success);
+  --logger-bg: var(--success-soft);
 }
 
 .logger--warning {
-  --logger-text: #664d03;
-  --logger-border: #ffd27a;
-  --logger-bg: #fff7e6;
+  --logger-text: var(--warning-text);
+  --logger-border: var(--warning);
+  --logger-bg: var(--warning-soft);
 }
 
 .logger--error {
-  --logger-text: #842029;
-  --logger-border: #f5a5ac;
-  --logger-bg: #ffecee;
+  --logger-text: var(--danger-text);
+  --logger-border: var(--danger);
+  --logger-bg: var(--danger-soft);
 }
 
 .logger.logger-display {
@@ -120,6 +120,6 @@
   .logger {
     padding: 0.75rem 0.875rem;
     border-radius: 0.625rem;
-    font-size: 0.95rem;
+    font-size: var(--fs-xs);
   }
 }/*# sourceMappingURL=Logger.css.map */

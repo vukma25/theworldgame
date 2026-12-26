@@ -1,3 +1,12 @@
 /node_modules
 
+# Bi mat: khong bao gio dua len git
 .env
+.env.*
+!.env.example
+
+# File test va cau hinh Docker dung de chay test
+/test/
+/test/docker-compose.yml
+
+.vercel

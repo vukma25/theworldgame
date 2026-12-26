@@ -1,389 +1,370 @@
-.snake-game {
+.snake-page {
+  /* Cạnh của bàn chơi: mọi bố cục bên dưới chỉ đổi biến này */
+  --board: min(var(--view-h) - 11rem, 100vw - 44rem, 76rem);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 1rem 0;
-  color: #1e293b;
+  gap: 2.4rem;
+  min-height: var(--view-h);
+  padding: var(--page-top) 1.6rem 1.6rem;
+  box-sizing: border-box;
+  color: var(--ink-800);
 }
-.snake-game .game-container {
-  width: 100%;
-  max-width: 80rem;
+.snake-play {
+  width: var(--board);
+  flex-shrink: 0;
 }
-.snake-game .game-container .game-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-@media (min-width: 1024px) {
-  .snake-game .game-container .game-layout {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-.snake-game .game-container .game-board .board-card {
-  background-color: white;
-  border-radius: 1rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  border: 1px solid #f1f5f9;
-  padding: 1.5rem;
-  width: 100%;
-  min-width: 40rem;
-}
-.snake-game .game-container .game-board .board-card .stats-container {
+
+.snake-hud {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
+  gap: 2.4rem;
+  height: 5.6rem;
   margin-bottom: 1rem;
 }
-.snake-game .game-container .game-board .board-card .stats-container .stats-group {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-.snake-game .game-container .game-board .board-card .stats-container .stats-group .stat {
-  padding: 1rem 1.2rem;
-  border-radius: 0.75rem;
-  border: 0.1rem solid var(--brand-700);
-  font-weight: 600;
-  font-size: 1rem;
-}
-.snake-game .game-container .game-board .board-card .stats-container .stats-group .stat.score {
-  color: #4338ca;
-}
-.snake-game .game-container .game-board .board-card .stats-container .stats-group .stat.extra {
-  color: #015901;
-}
-.snake-game .game-container .game-board .board-card .stats-container .stats-group .stat.highscore {
-  color: #b45309;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons .btn {
-  border-radius: 0.5rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-  transition: all 0.2s;
-  width: 10rem;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons .btn.reset {
-  background-color: var(--brand-700);
-  color: white;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons .btn.reset:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons .pause {
-  background-color: #1e293b;
-  color: white;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons .pause:hover {
-  background-color: #0f172a;
-}
-.snake-game .game-container .game-board .board-card .stats-container .action-buttons .pause:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper {
-  width: 100%;
-  height: auto;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board {
-  display: grid;
-  background-color: var(--cl-white-pure);
-  box-shadow: 0 0 0.5rem var(--ink-300);
-  margin: 0 auto;
-  overscroll-behavior-y: none;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell {
-  transition: transform 0.08s ease;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.food {
-  position: relative;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.food::before {
-  position: absolute;
-  content: "";
-  width: 100%;
-  height: 100%;
-  background: #ef4444;
-  border-radius: 50%;
-  animation: zoomInOut 1s ease-in-out infinite alternate;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.food.extra::before {
-  background-color: var(--brand-700);
-  animation: pop 0.5s ease-in-out infinite alternate;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head {
-  background-color: #059669;
-  position: relative;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.up {
-  border-radius: 0.5rem 0.5rem 0 0;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.up::before {
-  content: "";
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  top: 0.3rem;
-  left: 0.2rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.up::after {
-  content: "";
-  display: block;
-  position: absolute;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  top: 0.3rem;
-  right: 0.2rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.down {
-  border-radius: 0 0 0.5rem 0.5rem;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.down::before {
-  content: "";
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  bottom: 0.3rem;
-  left: 0.2rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.down::after {
-  content: "";
-  display: block;
-  position: absolute;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  bottom: 0.3rem;
-  right: 0.2rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.right {
-  border-radius: 0 0.5rem 0.5rem 0;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.right::before {
-  content: "";
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  top: 0.2rem;
-  right: 0.3rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.right::after {
-  content: "";
-  display: block;
-  position: absolute;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  bottom: 0.2rem;
-  right: 0.3rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.left {
-  border-radius: 0.5rem 0 0 0.5rem;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.left::before {
-  content: "";
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  top: 0.2rem;
-  left: 0.3rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.head.left::after {
-  content: "";
-  display: block;
-  position: absolute;
-  border-radius: 50%;
-  background-color: var(--cl-white-pure);
-  width: 0.5rem;
-  bottom: 0.2rem;
-  left: 0.3rem;
-  aspect-ratio: 1;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.body {
-  background-color: #10b981;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell.fence {
-  background-color: var(--ink-300);
-  border: 0.1rem solid var(--ink-500);
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .snake-board .cell:not(.head):not(.body):not(.fence) {
-  background-color: var(--ink-100);
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .btn-group {
-  width: 100%;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-.snake-game .game-container .game-board .board-card .board-wrapper .btn-group .control-btn {
-  background-color: var(--brand-700);
-  color: var(--cl-white-pure);
-}
-.snake-game .game-container .side-panel {
+.snake-hud__stat {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  min-width: 5rem;
 }
-.snake-game .game-container .side-panel .panel-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: var(--cl-black-light);
-}
-.snake-game .game-container .side-panel .settings-panel {
-  background-color: white;
-  border-radius: 1rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  border: 1px solid #f1f5f9;
-  padding: 1.25rem;
-}
-.snake-game .game-container .side-panel .settings-panel .settings-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-.snake-game .game-container .side-panel .settings-panel .settings-content .setting-group label {
-  display: block;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #334155;
-  margin-bottom: 0.25rem;
-}
-.snake-game .game-container .side-panel .settings-panel .settings-content .setting-group input[type=range] {
-  width: 100%;
-  margin-bottom: 0.25rem;
-}
-.snake-game .game-container .side-panel .settings-panel .settings-content .setting-group .setting-value {
-  font-size: 1rem;
+.snake-hud__stat span {
+  font-size: var(--fs-sm);
   color: var(--ink-500);
 }
-.snake-game .game-container .side-panel .settings-panel .settings-content .reset {
-  font-size: 1.2rem;
+.snake-hud__stat strong {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.snake-hud__actions {
+  display: flex;
+  margin-left: auto;
+}
+.snake-hud__actions .MuiIconButton-root {
+  width: 4.8rem;
+  height: 4.8rem;
+}
+.snake-hud__settings.MuiIconButton-root,
+.snake-card__settings.MuiButton-root {
+  display: none;
+}
+
+.snake-stage {
+  position: relative;
+  width: var(--board);
+  height: var(--board);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: var(--ink-100);
+  box-shadow: 0 0.8rem 2.4rem rgb(var(--ink-rgb) / 0.14);
+}
+.snake-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Vuốt là để rẽ, không cuộn hay phóng to trang */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.snake-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgb(var(--ink-rgb) / 0.42);
+  animation: snake-fade 0.2s ease;
+}
+.snake-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: min(32rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+  border-radius: 1.6rem;
+  background: var(--white);
+  text-align: center;
+}
+.snake-card h1,
+.snake-card h2 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+}
+.snake-card p {
+  margin: 0;
+  font-size: var(--fs-base);
+  color: var(--ink-500);
+}
+.snake-card__score {
+  font-size: var(--fs-4xl);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--success-text);
+  font-variant-numeric: tabular-nums;
+}
+.snake-card .MuiButton-root,
+.snake-drawer .MuiButton-root {
+  min-height: 4.8rem;
+  border-radius: 1.2rem;
+  font-size: var(--fs-md);
+  text-transform: none;
+}
+@keyframes snake-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.snake-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  width: 34rem;
+}
+.snake-side .snake-settings,
+.snake-help {
+  padding: 1.6rem;
+  border-radius: 1.6rem;
+  background: var(--white);
+  box-shadow: 0 0.8rem 2.4rem rgb(var(--ink-rgb) / 0.08);
+}
+.snake-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.snake-settings__label {
+  margin-bottom: 0.6rem;
+  font-size: var(--fs-base);
   font-weight: 600;
-  padding: 0.8rem;
-  background-color: #4f46e5;
-  color: white;
 }
-.snake-game .game-container .side-panel .settings-panel .settings-content .reset:hover {
-  background-color: #4338ca;
+.snake-settings__hint {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
 }
-.snake-game .game-container .side-panel .settings-panel .settings-content .reset:disabled {
+.snake-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.snake-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.4rem;
+  border: 0.2rem solid transparent;
+  border-radius: 1rem;
+  background: var(--ink-100);
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.snake-mode[aria-pressed='true'] {
+  border-color: var(--brand-secondary);
+  background: var(--secondary-soft);
+  font-weight: 600;
+}
+.snake-mode:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.snake-game .game-container .side-panel .instruction-general {
-  background-color: white;
-  border-radius: 1rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  border: 1px solid #f1f5f9;
-  padding: 1.25rem;
+.snake-mode:focus-visible {
+  outline: 0.2rem solid var(--brand-secondary);
+  outline-offset: 0.2rem;
 }
-.snake-game .game-container .side-panel .instruction-general .title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-  color: var(--cl-black-light);
-  justify-content: space-between;
+.snake-mode__board {
+  fill: var(--white);
+  stroke: var(--ink-400);
 }
-.snake-game .game-container .side-panel .instruction-general .overall {
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
+.snake-mode__wall {
+  fill: var(--ink-500);
 }
-.snake-game .game-container .side-panel .instruction-general .overall strong {
-  color: var(--cl-red-flag);
+.snake-mode__snake {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.snake-game .game-container .side-panel .instruction-general .instruction-block {
-  margin-bottom: 1.5rem;
+.snake-help p {
+  margin: 0 0 0.8rem;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-500);
 }
-.snake-game .game-container .side-panel .instruction-general .instruction-block .title {
-  font-size: 1rem;
-  font-weight: 600;
+.snake-help p:last-child {
+  margin: 0;
 }
-.snake-game .game-container .side-panel .instruction-general .instruction-block .control-key {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 0.85rem;
-}
-.snake-game .game-container .side-panel .instruction-general .instruction-block .control-key .keys {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.snake-game .game-container .side-panel .instruction-general .instruction-block .control-key .keys .kdb {
-  background-color: var(--ink-200);
-  padding: 0.5rem 1.25rem;
+.snake-help kbd {
+  display: inline-block;
+  min-width: 2.2rem;
+  margin-right: 0.3rem;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
   border-radius: 0.5rem;
+  background: var(--ink-200);
+  color: var(--ink-800);
+  font: inherit;
+  text-align: center;
 }
-.snake-game .game-container .side-panel .instruction-general .instruction-block .control-key .control {
-  text-transform: uppercase;
+.snake-drawer.MuiPaper-root {
+  gap: 1.6rem;
+  max-height: 88dvh;
+  padding: 2rem 1.6rem calc(1.6rem + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  border-radius: 2rem 2rem 0 0;
 }
-.snake-game .game-container .side-panel .instruction-general .instruction-block .description {
-  text-align: justify;
-}
-.snake-game .game-container .side-panel .instruction-btn {
-  background-color: var(--brand-700);
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-/* Animations */
-@keyframes pop {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@keyframes zoomInOut {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.score-pop {
-  animation: pop 0.4s ease;
+.snake-drawer .MuiButton-root {
+  flex-shrink: 0;
 }
 
-.btn {
-  transition: transform 0.08s ease, filter 0.18s ease;
+/* Bảng điều hướng cảm ứng */
+.snake-pad {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--pad);
+  height: var(--pad);
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0.4rem 1.6rem rgb(var(--ink-rgb) / 0.14);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn:active {
-  transform: translateY(1px);
-  filter: brightness(0.98);
-}/*# sourceMappingURL=Snake.css.map */
+.snake-pad__arrow {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33%;
+  height: 33%;
+  border-radius: 1.4rem;
+  background: var(--secondary-soft);
+  color: var(--brand-secondary);
+  pointer-events: none;
+}
+.snake-pad__arrow svg {
+  font-size: var(--fs-3xl);
+}
+.snake-pad__arrow[data-direction='0'] {
+  top: 3%;
+  left: 33.5%;
+}
+.snake-pad__arrow[data-direction='1'] {
+  top: 33.5%;
+  right: 3%;
+}
+.snake-pad__arrow[data-direction='2'] {
+  bottom: 3%;
+  left: 33.5%;
+}
+.snake-pad__arrow[data-direction='3'] {
+  top: 33.5%;
+  left: 3%;
+}
+.snake-pad[data-active='0'] [data-direction='0'],
+.snake-pad[data-active='1'] [data-direction='1'],
+.snake-pad[data-active='2'] [data-direction='2'],
+.snake-pad[data-active='3'] [data-direction='3'] {
+  background: var(--brand-secondary);
+  color: var(--white);
+}
+
+/* Màn hình hẹp: cài đặt chuyển vào ngăn kéo, mở bằng nút trên thanh điểm */
+@media (max-width: 900px) {
+  .snake-page {
+    --board: min(var(--view-h) - 10rem, 100vw - 2rem);
+    padding: var(--page-top) 1rem 1rem;
+  }
+  .snake-side {
+    display: none;
+  }
+  .snake-hud {
+    gap: 1.6rem;
+  }
+  .snake-hud__settings.MuiIconButton-root,
+  .snake-card__settings.MuiButton-root {
+    display: inline-flex;
+  }
+}
+
+/* Điện thoại, máy tính bảng: mọi thứ vừa một màn hình, không cuộn */
+.snake-page--touch {
+  --pad: clamp(15rem, var(--view-h) - 100vw - 9rem, 22rem);
+  --board: min(100vw - 2rem, var(--view-h) - var(--pad) - 11rem);
+  height: var(--view-h);
+  min-height: 0;
+  padding: var(--page-top) 1rem 1rem;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.snake-page--touch .snake-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+.snake-page--touch .snake-hud {
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+  gap: clamp(0.8rem, 4vw, 2.4rem);
+}
+.snake-page--touch .snake-hud__stat {
+  min-width: 0;
+}
+.snake-page--touch .snake-stage {
+  flex-shrink: 0;
+}
+.snake-page--touch .snake-pad {
+  margin: auto;
+}
+.snake-page--touch .snake-side {
+  display: none;
+}
+.snake-page--touch .snake-hud__settings.MuiIconButton-root,
+.snake-page--touch .snake-card__settings.MuiButton-root {
+  display: inline-flex;
+}
+
+/* Xoay ngang: bàn bên trái, điểm và bảng điều hướng bên phải */
+@media (orientation: landscape) {
+  .snake-page--touch {
+    --board: calc(var(--view-h) - var(--page-top) - 1rem);
+    --pad: min(22rem, var(--view-h) - 9rem, 100vw - var(--view-h) - 9rem);
+  }
+  .snake-page--touch .snake-play {
+    display: grid;
+    grid-template: auto 1fr / auto 1fr;
+    column-gap: 1.6rem;
+  }
+  .snake-page--touch .snake-stage {
+    grid-row: 1 / 3;
+  }
+  .snake-page--touch .snake-hud {
+    grid-area: 1 / 2;
+    margin: 0;
+    padding: 0;
+    gap: 1.2rem;
+  }
+  .snake-page--touch .snake-pad {
+    grid-area: 2 / 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snake-overlay {
+    animation: none;
+  }
+}

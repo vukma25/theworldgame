@@ -1,24 +1,19 @@
 
 import { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
-import { bindFlag, openCell, tooltip } from '../../redux/features/minesweeper'
+import { tooltip } from '../../redux/features/minesweeper'
 import { Flag, MyLocation, Close } from '@mui/icons-material'
-import {
-    handleClickCell,
-    handleToggleFlag,
-    gridTemplateColumns
-} from './Functions'
+import { gridTemplateColumns } from './Functions'
+import { openAt, toggleFlagAt } from './play'
 
-function Tool() {
+function Tool({ onNotice }) {
 
     const minesweeper = useSelector((state) => state.minesweeper)
     const dispatch = useDispatch()
     const [style, setStyle] = useState({})
 
-    function handleOpenCell() {
-        dispatch(openCell(
-            handleClickCell(minesweeper.tool.index, minesweeper)
-        ))
+    async function handleOpenCell() {
+        onNotice(await dispatch(openAt(minesweeper.tool.index)))
     }
 
     function positionTooltip() {
@@ -27,10 +22,8 @@ function Tool() {
         }))
     }
 
-    function tickFlag() {
-        dispatch(bindFlag(
-            handleToggleFlag(minesweeper.tool.index, minesweeper)
-        ))
+    async function tickFlag() {
+        onNotice(await dispatch(toggleFlagAt(minesweeper.tool.index)))
     }
 
     useEffect(() => {

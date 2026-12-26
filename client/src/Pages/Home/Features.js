@@ -7,7 +7,7 @@ import highComplete from '../../assets/image/hero-page-gif-bg.gif'
 export default function Features() {
     const tick = <DoneAll sx={
         {
-            color: "var(--cl-green)",
+            color: "var(--success)",
             marginRight: ".3rem"
         }
     }/>
@@ -41,48 +41,48 @@ export default function Features() {
             <div className="homepage-container">
                 <div className="feature-item">
                     <div className="feature-image">
-                        <img src={variety} alt="variety of game" />
+                        <img src={variety} alt="Nhiều thể loại trò chơi" />
                     </div>
                     <div className="feature-text">
-                        <h2>Variety of game genres</h2>
-                        <p>We bring you a rich collection of games from classic to modern, suitable for all ages and interests</p>
+                        <h2>Đủ thể loại trò chơi</h2>
+                        <p>Từ cổ điển tới hiện đại, hợp với mọi lứa tuổi và sở thích</p>
                         <ul className="feature-list">
-                            <li>{tick} Brain games: Chess, Sudoku, Caro</li>
-                            <li>{tick} Entertainment games: Snake, Minesweeper</li>
-                            <li>{tick} Training games: Fast Finger, Memory</li>
-                            <li>{tick} Language games: Wordle</li>
+                            <li>{tick} Đấu trí: Cờ vua, Sudoku, Cờ caro</li>
+                            <li>{tick} Giải trí: Rắn săn mồi, Dò mìn</li>
+                            <li>{tick} Rèn luyện: Gõ nhanh, Lật thẻ</li>
+                            <li>{tick} Ngôn ngữ: Wordle</li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="feature-item">
                     <div className="feature-image">
-                        <img src={friendly} alt="This website has a friendly use interface"/>
+                        <img src={friendly} alt="Giao diện dễ dùng"/>
                     </div>
                     <div className="feature-text">
-                        <h2>Friendly & Easy-to-Use Interface</h2>
-                        <p>Modern, intuitive design helps players easily get acquainted and enjoy a great gaming experience.</p>
+                        <h2>Giao diện thân thiện, dễ dùng</h2>
+                        <p>Thiết kế hiện đại, dễ hiểu, giúp bạn làm quen nhanh và chơi thoải mái.</p>
                         <ul className="feature-list">
-                            <li>{tick} Responsive design on all devices</li>
-                            <li>{tick} Detailed instructions for each game</li>
-                            <li>{tick} Simple, easy-to-use controls</li>
-                            <li>{tick} Fast, smooth loading speed</li>
+                            <li>{tick} Chơi được trên mọi thiết bị</li>
+                            <li>{tick} Có hướng dẫn cho từng trò chơi</li>
+                            <li>{tick} Điều khiển đơn giản</li>
+                            <li>{tick} Tải nhanh, chạy mượt</li>
                         </ul>
                     </div>
                 </div>
 
                 <div className="feature-item">
                     <div className="feature-image">
-                        <img src={highComplete} alt="Matches are high complete"/>
+                        <img src={highComplete} alt="Những trận đấu hấp dẫn"/>
                     </div>
                     <div className="feature-text">
-                        <h2>Exciting, engaging matches</h2>
-                        <p>Join matches, share scores, achievements and compete with friends.</p>
+                        <h2>Trận đấu hấp dẫn, kịch tính</h2>
+                        <p>Vào trận, khoe điểm số, thành tích và so tài với bạn bè.</p>
                         <ul className="feature-list">
-                            <li>{tick} Global Leaderboard</li>
-                            <li>{tick} Challenge friends</li>
-                            <li>{tick} Share achievements</li>
-                            <li>{tick} Discuss strategies</li>
+                            <li>{tick} Bảng xếp hạng chung</li>
+                            <li>{tick} So tài với bạn bè</li>
+                            <li>{tick} Chia sẻ thành tích</li>
+                            <li>{tick} Bàn chiến thuật</li>
                         </ul>
                     </div>
                 </div>

@@ -1,63 +1,33 @@
-import { useSelector } from "react-redux"
-import { getProgress } from "../Functions"
+import { useSelector } from 'react-redux'
+import RankedNote from '../../../Components/RankedNote/RankedNote'
 
-export default function Finished({ startGame, bestWpm }) {
-    const {
-        wpm, accuracy, correctChars, targetParagraph, currentIndex
-    } = useSelector((state) => state.fastfinger)
+const RATINGS = [
+    [60, 'Siêu nhanh! Xem bảng xếp hạng để biết bạn đứng thứ mấy.'],
+    [44, 'Tốt lắm! Bạn gõ khá nhanh.'],
+    [32, 'Ở mức trung bình. Cố lên nhé!'],
+    [15, 'Hơi chậm. Luyện thêm sẽ nhanh hơn.'],
+    [0, 'Ai cũng phải bắt đầu. Thử lại nhé!']
+]
+
+export default function Finished({ bestWpm }) {
+    const { wpm, accuracy, correctChars, currentIndex, result, submit } = useSelector((state) => state.fastfinger)
+    const signedIn = useSelector((state) => Boolean(state.auth.user))
+    const isRecord = signedIn ? result?.isRecord && result.status === 'win' : wpm > bestWpm
 
     return (
-        <div className="finished-screen">
-            <div className="results-container">
-                <h2>Complete!</h2>
-
-                <div className="results-grid">
-                    <div className="result-card">
-                        <div className="result-value blue">{wpm}</div>
-                        <div className="result-label">WPM</div>
-                        {wpm > bestWpm && <div className="record-badge">New record!</div>}
-                    </div>
-                    <div className="result-card">
-                        <div className="result-value green">{accuracy}%</div>
-                        <div className="result-label">Accuracy</div>
-                    </div>
-                    <div className="result-card">
-                        <div className="result-value purple">{correctChars}</div>
-                        <div className="result-label">Correct</div>
-                    </div>
-                    <div className="result-card">
-                        <div className="result-value orange">{Math.round(getProgress(targetParagraph, currentIndex))}%</div>
-                        <div className="result-label">Progress</div>
-                    </div>
-                </div>
-
-                {/* Performance Rating */}
-                <div className="performance-rating">
-                    <div className="rating-title">Evaluate</div>
-                    <div className="rating-text">
-                        {wpm >= 60 ? 'Super fast! Check leadboard to see if you on top' :
-                            wpm >= 44 ? 'Good! You are quite fast' :
-                                wpm >= 32 ? 'Average' :
-                                    wpm >= 15 ? 'Slow! Training as needed' :
-                                        'Too slow! Is this your the first time using phone or PC?'}
-                    </div>
-                </div>
-
-                <div className="action-buttons">
-                    <button
-                        onClick={() => { startGame("old") }}
-                        className="action-button blue"
-                    >
-                        Try again
-                    </button>
-                    <button
-                        onClick={() => startGame()}
-                        className="action-button green"
-                    >
-                        New game
-                    </button>
-                </div>
-            </div>
+        <div className="typing-card typing-intro">
+            <div className="typing-score">{Math.round(wpm)}<small>từ/phút</small></div>
+            {isRecord && <span className="typing-badge">Kỷ lục mới</span>}
+            <p>{RATINGS.find(([least]) => wpm >= least)[1]}</p>
+            <dl className="typing-facts">
+                <div><dt>Chính xác</dt><dd>{Math.round(accuracy)}%</dd></div>
+                <div><dt>Số từ</dt><dd>{currentIndex}</dd></div>
+                <div><dt>Ký tự đúng</dt><dd>{correctChars}</dd></div>
+            </dl>
+            {submit === 'sending' && <p>Đang chấm điểm...</p>}
+            {submit === 'failed' && <p>Bài này không được ghi nhận.</p>}
+            {signedIn && !result && !submit && <p>Bài gõ lại đoạn cũ không tính vào bảng xếp hạng.</p>}
+            <RankedNote result={result} best={`${Math.round(result?.best?.wpm)} từ/phút, chính xác ${Math.round(result?.best?.accuracy)}%`} />
         </div>
     )
 }

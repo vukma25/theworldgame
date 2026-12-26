@@ -13,11 +13,11 @@ export default function LeftPart() {
     const isOnline = useOnline()
 
     return (
-        <Card sx={{ position: 'sticky', top: 20 }}>
+        <Card elevation={0} className="app-card" sx={{ position: { md: 'sticky' }, top: 'calc(var(--bar-h) + 1.6rem)' }}>
             <CardContent sx={{ textAlign: 'center', p: 3 }}>
-                <Box sx={{ mb: 3 }}>
+                <Box sx={{ mb: 2 }}>
                     {is_me ? <UserAvatar /> :
-                        <BadgeAvatar username={username} src={avatar} online={isOnline(_id)} sx={{ width: "15rem", height: "15rem", fontSize: "3rem" }} />}
+                        <BadgeAvatar username={username} src={avatar} online={isOnline(_id)} sx={{ width: "10rem", height: "10rem", fontSize: "2.8rem" }} />}
                     {!is_me && <InteractActionBtns />}
                 </Box>
 
@@ -26,7 +26,7 @@ export default function LeftPart() {
                     variant="body2"
                     color="text.secondary"
                     sx={{
-                        mb: 3,
+                        mb: 2,
                         fontStyle: 'italic',
                         lineHeight: 1.6
                     }}

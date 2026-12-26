@@ -2,11 +2,15 @@ import { useNavigate } from 'react-router-dom'
 import lose_gif from '../../assets/image/lose.gif'
 import win_gif from '../../assets/image/win.gif'
 import { useDispatch, useSelector } from 'react-redux'
+import { formatDuration } from '../../lib/formatDuration'
+import { difficulties } from './Functions'
+import RankedNote from '../../Components/RankedNote/RankedNote'
 import { unmounted } from '../../redux/features/minesweeper'
 import { close } from '../../redux/features/modal'
 
 function MinesweeperModal({ timeFinish, message, isWin, restart }) {
-    const { duration } = useSelector((state) => state.minesweeper.setTime)
+    const { ranked, level, setTime: { duration } } = useSelector((state) => state.minesweeper)
+    const result = ranked?.result
     const dispatch = useDispatch()
     const navigator = useNavigate()
 
@@ -26,23 +30,24 @@ function MinesweeperModal({ timeFinish, message, isWin, restart }) {
         <div className="game-over flex-div">
             <div className="game-over-state">{message}</div>
             <div className="flex-div time">
-                <div>Time:</div>
-                <div>{formatTime(duration - Math.floor(timeFinish?.remain / 1000))}</div>
+                <div>Thời gian:</div>
+                <div>{result ? formatDuration(result.timeMs) : timeFinish ? formatTime(duration - Math.floor(timeFinish.remain / 1000)) : '--:--'}</div>
             </div>
+            {level in difficulties && <RankedNote result={result} best={formatDuration(result?.bestTimeMs ?? 0)} />}
             <img
                 className="game-over-gif"
                 src={`${isWin ? win_gif : lose_gif}`}
-                alt={`This is a ${isWin ? win_gif : lose_gif}`}
+                alt={isWin ? 'Bạn thắng' : 'Bạn thua'}
             />
             <div className="game-over-option flex-div">
                 <button
                     className="game-over-option-restart"
                     onClick={restart}
-                >Restart</button>
+                >Chơi lại</button>
                 <button
                     className="game-over-option-home"
                     onClick={handleQuitGame}
-                >Home</button>
+                >Trang chủ</button>
             </div>
         </div>
     );

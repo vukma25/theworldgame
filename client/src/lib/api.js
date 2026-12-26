@@ -1,84 +1,28 @@
-
 import axios from 'axios';
-import { store } from '../redux/app/store';
-import { refreshToken, logoutForceUser } from '../redux/features/auth';
+import { baseURL, endSession, getAccessToken, refreshSession } from '../features/auth/session';
 
-let isRefreshing = false;
-let failedQueue = [];
-const MAX_RETRY = 3;
+const api = axios.create({ baseURL, withCredentials: true });
 
-const processQueue = (error, token = null) => {
-    failedQueue.forEach(prom => {
-        if (error) prom.reject(error);
-        else prom.resolve(token);
-    });
-    failedQueue = [];
-};
+// Các mã này nghĩa là access token không còn dùng được, thử đổi token mới bằng cookie.
+const REFRESHABLE = ['UNAUTHENTICATED', 'TOKEN_EXPIRED', 'TOKEN_INVALID', 'SESSION_INVALID'];
+const ENDED = ['SESSION_LOST', 'ACCOUNT_BANNED'];
 
-const api = axios.create()
+api.interceptors.request.use((config) => {
+    const token = getAccessToken();
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+    return config;
+});
 
-api.defaults.baseURL = `${process.env.NODE_ENV === "development" ? process.env.REACT_APP_SERVER_URL : process.env.REACT_APP_SERVER_URL_DEPLOY}`;
-api.defaults.withCredentials = true;
+api.interceptors.response.use((response) => response, async (error) => {
+    const { config, response } = error;
+    const code = response?.data?.code;
 
-api.interceptors.request.use(
-    (config) => {
-        const token = store.getState().auth.accessToken;
-        if (token) config.headers.Authorization = `Bearer ${token}`;
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
+    if (ENDED.includes(code) && getAccessToken()) endSession();
+    if (!REFRESHABLE.includes(code) || config._retried) return Promise.reject(error);
 
-api.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-        const originalRequest = error.config;
-        console.log(originalRequest.url)
-
-        if (error.response?.status === 401 && originalRequest.url !== '/auth/refresh') {
-
-            originalRequest._retryCount = originalRequest._retryCount || 0;
-            if (originalRequest._retryCount >= MAX_RETRY) {
-                console.error(`${originalRequest?.url} exceed max: ${originalRequest._retryCount}`)
-                store.dispatch(logoutForceUser());
-                return Promise.reject(error);
-            }
-
-            if (!originalRequest._retry) {
-                originalRequest._retryCount += 1;
-
-                if (isRefreshing) {
-                    return new Promise((resolve, reject) => {
-                        failedQueue.push({ resolve, reject });
-                    }).then(token => {
-                        originalRequest.headers.Authorization = `Bearer ${token}`;
-                        return api(originalRequest);
-                    }).catch(err => Promise.reject(err));
-                }
-
-                originalRequest._retry = true;
-                isRefreshing = true;
-
-                try {
-                    const newToken = await store.dispatch(refreshToken()).unwrap();
-                    processQueue(null, newToken);
-
-                    originalRequest._retryCount = 0;
-                    originalRequest.headers.Authorization = `Bearer ${newToken}`;
-                    return api(originalRequest);
-                } catch (refreshError) {
-                    console.error("Refresh failed", refreshError)
-                    processQueue(refreshError, null);
-                    store.dispatch(logoutForceUser());
-                    return Promise.reject(refreshError);
-                } finally {
-                    isRefreshing = false;
-                }
-            }
-        }
-
-        return Promise.reject(error);
-    }
-);
+    const user = await refreshSession().catch(() => null);
+    if (!user) return Promise.reject(error);
+    return api({ ...config, _retried: true });
+});
 
 export default api;

@@ -11,6 +11,10 @@ const initialState = {
     'incorrectChars': 0,
     'correctChars': 0,
     'totalChars': 0,
+    // Bài do server chấm. null là bài chơi tại máy.
+    'gameId': null,
+    'result': null,
+    'submit': null, // sending | failed
     'options': {
         'duration': 60,
         'useUpper': false,
@@ -47,7 +51,10 @@ const fastFingerSlice = createSlice({
             state.options = Object.assign(state.options, action.payload)
         },
         newGame: (state, action) => {
-            state.targetParagraph = action.payload
+            state.targetParagraph = action.payload.paragraph
+            state.gameId = action.payload.gameId ?? null
+            state.result = null
+            state.submit = null
             state.userInput = []
             state.currentIndex = 0
             state.startTime = Date.now()
@@ -57,7 +64,24 @@ const fastFingerSlice = createSlice({
             state.correctChars = 0
             state.totalChars = 0
         },
+        submitting: (state) => {
+            state.submit = 'sending'
+        },
+        submitted: (state, action) => {
+            const { gameId, result } = action.payload
+            if (gameId !== state.gameId) return
+            state.submit = result ? null : 'failed'
+            if (!result) return
+            // Điểm server chấm mới là điểm được ghi
+            state.result = result
+            state.wpm = result.wpm
+            state.accuracy = result.accuracy
+            state.correctChars = result.correct
+        },
         exit: (state) => {
+            state.gameId = null
+            state.result = null
+            state.submit = null
             state.status = 'waiting'
             state.targetParagraph = []
             state.userInput = []
@@ -77,6 +101,8 @@ export const {
     typing,
     changeOptions,
     newGame,
+    submitting,
+    submitted,
     exit
 } = fastFingerSlice.actions
 

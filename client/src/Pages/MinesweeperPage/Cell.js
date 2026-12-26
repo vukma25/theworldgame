@@ -1,51 +1,24 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { bindFlag, openCell, tooltip } from '../../redux/features/minesweeper'
+import { tooltip } from '../../redux/features/minesweeper'
 import { Flag, DonutLarge } from '@mui/icons-material'
-import {
-    handleClickCell,
-    handleToggleFlag,
-} from './Functions';
+import { openAt, toggleFlagAt } from './play';
 import isMobileDevice from '../../lib/mobile';
 
 function Cell({
     mine,
     index,
-    setLog
+    onNotice
 }) {
 
     const minesweeper = useSelector((state) => state.minesweeper)
     const dispatch = useDispatch()
 
-    function leftClickForDesktop() {
-        if (minesweeper.gameOver) return
-
-        const updatedCells = handleClickCell(index, minesweeper);
-        if (updatedCells?.logError) {
-            setLog({
-                "message": updatedCells.logError,
-                "type": "error"
-            })
-        }
-
-        if (updatedCells) {
-            dispatch(openCell(updatedCells));
-        }
+    async function leftClickForDesktop() {
+        onNotice(await dispatch(openAt(index)))
     }
 
-    function rightClickForDesktop() {
-        if (minesweeper.gameOver) return
-
-        const updatedCells = handleToggleFlag(index, minesweeper);
-        if (updatedCells?.logError) {
-            setLog({
-                "message": updatedCells.logError,
-                "type": "error"
-            })
-        }
-
-        if (updatedCells) {
-            dispatch(bindFlag(updatedCells));
-        }
+    async function rightClickForDesktop() {
+        onNotice(await dispatch(toggleFlagAt(index)))
     }
 
     return (
@@ -54,6 +27,7 @@ function Cell({
                 game-broad-cell flex-div 
                 ${minesweeper.cells[index].opened ? "open" + mine : ""}
             `}
+            style={minesweeper.cells[index].pending ? { opacity: .55 } : undefined}
             onClick={
 
                 isMobileDevice() ?
@@ -78,9 +52,9 @@ function Cell({
         >
             {
                 minesweeper.gameOver && minesweeper.cells[index].isMine ?
-                    <DonutLarge sx={{ fontSize: '2rem', color: 'var(--cl-primary-purple)' }} /> :
+                    <DonutLarge sx={{ fontSize: '2rem', color: 'var(--brand-secondary)' }} /> :
                     minesweeper.cells[index].flag ?
-                        <Flag sx={{ fontSize: '2rem', color: 'var(--cl-red-flag)', pointerEvents: "none" }} /> :
+                        <Flag sx={{ fontSize: '2rem', color: 'var(--danger)', pointerEvents: "none" }} /> :
                         (mine === 0 ? "" : mine)
             }
         </div>

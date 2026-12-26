@@ -19,17 +19,15 @@ export default function Panel({ newGame }) {
     return (
         <div className="wordle-stats flex-div">
             <Button
-                //className="wordle-btn-new-game"
                 variant="outlined"
-                color="success"
                 size="large"
                 onClick={newGame}
-            >New game</Button>
+            >Ván mới</Button>
             <FormControl className="wordle-select-len-word">
-                <InputLabel className="select-label" id="select-len-word">The length of word</InputLabel>
+                <InputLabel className="select-label" id="select-len-word">Độ dài từ</InputLabel>
                 <Select
                     className="select-input"
-                    label={"The length of word"}
+                    label={"Độ dài từ"}
                     labelId="select-len-word"
                     value={lengthWord}
                     onChange={handleSelectChange}

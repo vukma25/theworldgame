@@ -1,8 +1,8 @@
-import { Link } from 'react-router'
-import {
-    LocationOn, LocalPhone, Email,
-    Facebook, X, Instagram, YouTube
-} from '@mui/icons-material';
+import { Link } from 'react-router-dom'
+import { Email, LocalPhone, LocationOn } from '@mui/icons-material'
+import { games } from '../../Components/Navbar/Static/Links'
+
+const pages = [['/', 'Trang chủ'], ['/games', 'Tất cả trò chơi'], ['/leaderboard', 'Bảng xếp hạng'], ['/news', 'Tin tức'], ['/chat', 'Trò chuyện'], ['/profile', 'Hồ sơ'], ['/settings', 'Cài đặt']]
 
 export default function Footer() {
     return (
@@ -10,61 +10,28 @@ export default function Footer() {
             <div className="homepage-container">
                 <div className="footer-content">
                     <div className="footer-column">
-                        <h3>The World Game</h3>
-                        <p>The leading online gaming platform, bringing great entertainment experiences to everyone.</p>
-                        <div className="social-links">
-                            <Link to="/">
-                                <Facebook />
-                            </Link>
-                            <Link to="/">
-                                <X />
-                            </Link>
-                            <Link to="/">
-                                <Instagram />
-                            </Link>
-                            <Link to="/">
-                                <YouTube />
-                            </Link>
-                        </div>
+                        <h3>TheWorldGame</h3>
+                        <p>Chơi các trò kinh điển, leo bảng xếp hạng và trò chuyện với bạn bè.</p>
                     </div>
+                    <nav className="footer-column" aria-label="Các trang">
+                        <h3>Liên kết</h3>
+                        <ul className="footer-links">{pages.map(([path, name]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul>
+                    </nav>
+                    <nav className="footer-column" aria-label="Trò chơi">
+                        <h3>Trò chơi</h3>
+                        <ul className="footer-links footer-links--two">{games.map(({ path, name }) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul>
+                    </nav>
                     <div className="footer-column">
-                        <h3>Links</h3>
-                        <ul className="footer-links">
-                            <li><Link to="/">Home</Link></li>
-                            <li><Link to="/games">Games</Link></li>
-                            <li><Link to="/leaderboard">LeaderBoard</Link></li>
-                        </ul>
-                    </div>
-                    <div className="footer-column">
-                        <h3>Games</h3>
-                        <ul className="footer-links">
-                            <li><Link to="/snakegame">Snake</Link></li>
-                            <li><Link to="/caro">Caro</Link></li>
-                            <li><Link to="/chess">Chess</Link></li>
-                            <li><Link to="/minesweeper">Minesweeper</Link></li>
-                            <li><Link to="/sudoku">Sudoku</Link></li>
-                        </ul>
-                    </div>
-                    <div className="footer-column">
-                        <h3>Contact</h3>
-                        <ul className="footer-links">
-                            <li className='flex-div'>
-                                <LocationOn />
-                                Dawn Continent
-                            </li>
-                            <li className='flex-div'>
-                                <LocalPhone />
-                                +84 825 342 695
-                            </li>
-                            <li className='flex-div'>
-                                <Email />
-                                 hoantuanvu2005@gmail.com
-                            </li>
+                        <h3>Liên hệ</h3>
+                        <ul className="footer-links footer-links--contact">
+                            <li><a href="tel:+84825342695"><LocalPhone />+84 825 342 695</a></li>
+                            <li><a href="mailto:hoantuanvu2005@gmail.com"><Email />hoantuanvu2005@gmail.com</a></li>
+                            <li><LocationOn />Dawn Continent</li>
                         </ul>
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <p>&copy; {new Date().getFullYear()} The World Game.</p>
+                    <p>&copy; {new Date().getFullYear()} TheWorldGame</p>
                 </div>
             </div>
         </footer>

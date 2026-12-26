@@ -1,16 +1,17 @@
 
 import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/lib/integration/react';
-import { store, persistor } from './redux/app/store'
+import { ThemeProvider } from '@mui/material/styles'
+import { store } from './redux/app/store'
 import AppContent from './AppContent';
+import { theme } from './theme'
 
 function App() {
 
   return (
     <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
+      <ThemeProvider theme={theme}>
         <AppContent />
-      </PersistGate>
+      </ThemeProvider>
     </Provider>
   );
 }

@@ -1,58 +1,38 @@
-import { useSelector, useDispatch } from 'react-redux'
-import { setDropdown } from '../../../redux/features/navbar'
-import { Link } from 'react-router'
-import { links } from '../Static/Links'
-
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Badge, Menu, MenuItem } from '@mui/material'
+import { ExpandMore } from '@mui/icons-material'
+import { useUnreadChats } from '../../../hook/useUnreadChats'
+import { findGame, games, pageOf } from '../Static/Links'
 
 export default function Links() {
-    const { dropdown } = useSelector((state) => state.navbar)
-    const dispatch = useDispatch()
-
-    function handleToggleDropdown(e) {
-        dispatch(setDropdown())
-    }
+    const [anchor, setAnchor] = useState(null)
+    const page = pageOf(useLocation().pathname)
+    const unread = useUnreadChats()
+    const close = () => setAnchor(null)
 
     return (
-        <div className="nav-links">
-            <Link to="/" className="nav-link">Home</Link>
-
-            <div
-                className="dropdown"
-                onClick={handleToggleDropdown}
+        <nav className="nav-links" aria-label="Trang chính">
+            <NavLink to="/" end className="nav-link">Trang chủ</NavLink>
+            <button
+                type="button" className={`nav-link${page === '/games' || findGame(page) ? ' active' : ''}`}
+                aria-haspopup="menu" aria-expanded={Boolean(anchor)} onClick={(event) => setAnchor(event.currentTarget)}
+            >Trò chơi <ExpandMore sx={{ fontSize: 18 }} /></button>
+            <Menu
+                anchorEl={anchor} open={Boolean(anchor)} onClose={close} onClick={close} disableScrollLock
+                slotProps={{ list: { className: 'games-menu' }, paper: { sx: { mt: 1, borderRadius: 3 } } }}
             >
-                <div className="dropdown-toggle nav-link" id="gameLink">
-                    Game
-                    <svg
-                        className={`chev ico ${dropdown ? "chev-effect" : ""}`}
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                    >
-                        <path
-                            fillRule="evenodd"
-                            d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z"
-                            clipRule="evenodd"
-                        />
-                    </svg>
-                </div>
-                <div className={`dropdown-menu ${dropdown ? "dropdown-menu-effect" : ""}`} id="gameDropdown">
-                    {
-                        links.map(({endpoint, name, icon, short}) => (
-                            <Link 
-                                key={short}
-                                to={`/${endpoint}`} 
-                                className="dropdown-item">
-                                <span style={{ fontSize: '1.8rem' }}>{icon}</span>
-                                <div>
-                                    <strong>{name}</strong>
-                                    <small>{short}</small>
-                                </div>
-                            </Link>
-                        ))
-                    }
-                </div>
-            </div>
-
-            <Link to="/leaderboard" className="nav-link">LeaderBoard</Link>
-        </div>
+                {games.map(({ path, name, short, icon }) => (
+                    <MenuItem key={path} component={Link} to={path} selected={path === page} className="games-menu__item">
+                        <span className="games-menu__icon">{icon}</span>
+                        <span><strong>{name}</strong><small>{short}</small></span>
+                    </MenuItem>
+                ))}
+                <MenuItem component={Link} to="/games" className="games-menu__all">Xem tất cả trò chơi</MenuItem>
+            </Menu>
+            <NavLink to="/leaderboard" className="nav-link">Xếp hạng</NavLink>
+            <NavLink to="/news" className="nav-link">Tin tức</NavLink>
+            <NavLink to="/chat" className="nav-link"><Badge color="error" badgeContent={unread} max={99}>Trò chuyện</Badge></NavLink>
+        </nav>
     )
 }

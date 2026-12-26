@@ -1,27 +1,14 @@
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
-import {
-    Container, Grid, IconButton
-} from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
+import { Grid } from '@mui/material';
 import LeftPart from './UserProfile/Left'
 import RightPart from './UserProfile/Right'
-
 
 const UserProfile = () => {
     const { is_me } = useSelector((state) => state.profile)
 
-    const navigate = useNavigate()
-
     return (
-        <Container maxWidth="lg" sx={{ py: 2 }}>
-            <IconButton
-                sx={{ mb: "1rem" }}
-                onClick={() => navigate(-1)}
-            >
-                <ArrowBack sx={{ fontSize: "2rem" }} />
-            </IconButton>
-            <Grid container spacing={3}>
+        <main className="app-page">
+            <Grid container spacing={2} sx={{ justifyContent: 'center' }}>
                 <Grid size={{ xs: 12, md: 4 }}>
                     <LeftPart />
                 </Grid>
@@ -30,7 +17,7 @@ const UserProfile = () => {
                     <RightPart />
                 </Grid>}
             </Grid>
-        </Container>
+        </main>
     );
 };
 

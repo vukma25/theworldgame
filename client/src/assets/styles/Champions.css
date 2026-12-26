@@ -1,0 +1,219 @@
+/* Sân khấu top 5 trên trang xếp hạng. Hình vẽ nằm trong canvas, ở đây là nền dự phòng và các bảng tên. */
+.champions {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    /* Vừa khít phần màn hình còn lại bên dưới tiêu đề */
+    height: clamp(42rem, calc(100svh - var(--bar-h) - var(--page-top) - 5.4rem), 90rem);
+    overflow: hidden;
+    color: var(--white);
+    background:
+        radial-gradient(circle at 50% 66%, rgb(var(--green-rgb) / 0.3), transparent 38%),
+        radial-gradient(circle at 50% -10%, rgb(var(--blue-rgb) / 0.7), transparent 56%),
+        linear-gradient(#020824, #010410);
+}
+
+.champions__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.champions__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.champions__plate {
+    --tone: #8FACFF;
+    position: absolute;
+    width: min(15.5cqw, 20rem);
+    /* Chưa tới lượt thì ẩn nhưng vẫn đọc được bằng trình đọc màn hình và bàn phím */
+    opacity: 0;
+    transform: translate(-50%, 2.4rem);
+}
+
+.champions__plate--in,
+.champions__plate:focus-within {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition: opacity 0.6s 0.25s, transform 0.8s 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.champions__plate--1 {
+    --tone: var(--brand-primary);
+    width: min(26cqw, 30rem);
+}
+
+.champions__plate a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: 3.2rem 0.8rem 0.9rem;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    background: linear-gradient(rgb(1 6 28 / 0.4), rgb(1 6 28 / 0.9));
+    border-bottom: 2px solid var(--tone);
+    border-radius: 0.4rem 0.4rem 1.2rem 1.2rem;
+    transition: background-color 0.2s;
+}
+
+.champions__plate a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.champions__plate a:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
+.champions__plate--me a {
+    outline: 1px solid var(--tone);
+}
+
+.champions__avatar {
+    position: absolute;
+    top: -2.6rem;
+    left: 50%;
+    width: 5.2rem;
+    height: 5.2rem;
+    font-size: var(--fs-lg);
+    transform: translateX(-50%);
+    border: 2px solid var(--tone);
+    border-radius: 50%;
+    box-shadow: 0 0 1.8rem var(--tone);
+}
+
+.champions__online {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: var(--success);
+    border: 2px solid var(--secondary-dark);
+    border-radius: 50%;
+}
+
+.champions__rank {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--tone);
+}
+
+.champions__name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.champions__plate--1 .champions__name {
+    font-size: var(--fs-xl);
+}
+
+.champions__value {
+    max-width: 100%;
+    font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    text-wrap: balance;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.champions__value b {
+    font-weight: 600;
+    color: var(--white);
+}
+
+.champions__value small {
+    display: block;
+    font-size: var(--fs-xs);
+}
+
+.champions__empty {
+    position: absolute;
+    right: 1.6rem;
+    bottom: 5%;
+    left: 1.6rem;
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 0 1px 8px #000;
+}
+
+.champions__controls {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    display: flex;
+    gap: 0.4rem;
+}
+
+.champions__controls .MuiIconButton-root {
+    width: 4.4rem;
+    height: 4.4rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.champions__controls .MuiSvgIcon-root {
+    font-size: var(--fs-xl);
+}
+
+.champions--narrow {
+    height: clamp(56rem, calc(100svh - var(--bar-h) - var(--page-top) - 11.4rem), 74rem);
+}
+
+.champions--narrow .champions__plate {
+    width: 31cqw;
+}
+
+.champions--narrow .champions__plate--1 {
+    width: 50cqw;
+}
+
+.champions--narrow .champions__plate a {
+    padding: 2.4rem 0.4rem 0.6rem;
+}
+
+.champions--narrow .champions__avatar {
+    top: -2rem;
+    width: 4.2rem;
+    height: 4.2rem;
+    font-size: var(--fs-base);
+}
+
+.champions--narrow .champions__name {
+    font-size: var(--fs-base);
+}
+
+.champions--narrow .champions__plate--1 .champions__name {
+    font-size: var(--fs-md);
+}
+
+.champions--narrow .champions__value {
+    font-size: var(--fs-sm);
+}
+
+/* Hạng 1 đứng dưới cùng, chừa chỗ cho hai nút */
+.champions--narrow .champions__controls {
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    gap: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .champions__plate,
+    .champions__plate--in {
+        transition: none;
+    }
+}

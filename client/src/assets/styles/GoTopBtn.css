@@ -14,9 +14,9 @@
 }
 .go-top-container .go-top-wrapper .go-top-ring {
   position: absolute;
-  stroke: var(--brand-600);
+  stroke: var(--brand-secondary);
   stroke-width: 0.2rem;
-  fill: var(--cl-gray);
+  fill: var(--ink-300);
   transform: rotate(-90deg);
 }
 .go-top-container .go-top-wrapper .go-top-arrow {
@@ -24,6 +24,6 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 2.5rem;
-  color: var(--cl-black-light);
+  font-size: var(--fs-2xl);
+  color: var(--ink-800);
 }/*# sourceMappingURL=GoTopBtn.css.map */

@@ -102,15 +102,15 @@ export const difficulties = {
 export const marks = [
     {
         value: 1.5,
-        label: <label className="easy-green">Easy</label>
+        label: <label className="easy-green">Dễ</label>
     },
     {
         value: 2.5,
-        label: <label className="medium-purple">Medium</label>
+        label: <label className="medium-purple">Vừa</label>
     },
     {
         value: 4,
-        label: <label className="hard-red">Hard</label>
+        label: <label className="hard-red">Khó</label>
     }
 ];
 
@@ -128,11 +128,11 @@ export function convertToMinute(seconds) {
 //     mine: 0
 // })
 
-function soundEffectOpen() {
+export function soundEffectOpen() {
     open.currentTime = 0
     open.play()
 }
-function soundEffectExplosion() {
+export function soundEffectExplosion() {
     explosion.currentTime = 0
     explosion.play()
 }
@@ -242,7 +242,7 @@ function checkWin(copyCells) {
 
     if (isWin) {
         copyCells.gameOver = true
-        copyCells.message = 'So peak! You won the game'
+        copyCells.message = 'Tuyệt vời! Bạn đã thắng'
     }
 
     return copyCells
@@ -283,11 +283,11 @@ export function handleClickCell(index, minesweeper) {
         (copy.level === 4 && !copy.isInGame)
     ) {
         if (copy.cells[index].flag) {
-            copy.logError = 'This cell had flag! You can not active it'
+            copy.logError = 'Ô này đang cắm cờ, hãy gỡ cờ trước khi mở'
             return copy
         }
         if (copy.level === 4) {
-            copy.logError = 'You have not confirm settings yet'
+            copy.logError = 'Bạn chưa xác nhận cài đặt'
             return copy
         }
 
@@ -297,7 +297,7 @@ export function handleClickCell(index, minesweeper) {
     if (copy.cells[index].isMine) {
         soundEffectExplosion()
         copy.gameOver = true
-        copy.message = 'Oh no! You accidentally clicked on the mine'
+        copy.message = 'Ôi không! Bạn giẫm phải mìn rồi'
         return copy
     }
 
@@ -359,10 +359,10 @@ export function handleToggleFlag(index, minesweeper) {
         copy.gameOver
     ) {
         if (copy.cells[index].opened) {
-            copy.logError = 'This cell was opened! You can not active it'
+            copy.logError = 'Ô này đã mở rồi'
         }
         else if (copy.flag === 0) {
-            copy.logError = 'You have reached the limit of flags'
+            copy.logError = 'Bạn đã dùng hết cờ'
         }
 
         return copy

@@ -11,25 +11,25 @@
 .error-container .error-content {
   background: white;
   padding: 3rem;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 1.6rem;
+  box-shadow: var(--shadow-card);
   text-align: center;
   max-width: 500px;
   width: 100%;
 }
 .error-container .error-content .error-icon {
-  font-size: 4rem;
+  font-size: var(--fs-4xl);
   margin-bottom: 1rem;
 }
 .error-container .error-content .error-title {
-  font-size: 2rem;
-  color: #2c3e50;
+  font-size: var(--fs-lg);
+  color: var(--ink-900);
   margin-bottom: 1rem;
   font-weight: 600;
 }
 .error-container .error-content .error-message {
-  font-size: 1.1rem;
-  color: #7f8c8d;
+  font-size: var(--fs-base);
+  color: var(--ink-600);
   margin-bottom: 2rem;
   line-height: 1.6;
 }
@@ -45,37 +45,34 @@
 .error-container .error-content .reload-button {
   padding: 12px 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: 1rem;
   text-decoration: none;
-  font-size: 1.4rem;
+  font-size: var(--fs-base);
   font-weight: 500;
   transition: all 0.3s ease;
   cursor: pointer;
   display: inline-block;
 }
 .error-container .error-content .home-button {
-  background: #3498db;
-  color: white;
+  background: var(--brand-primary);
+  color: var(--on-primary);
 }
 .error-container .error-content .back-button {
-  background: #95a5a6;
-  color: white;
+  background: var(--ink-100);
+  color: var(--ink-800);
 }
 .error-container .error-content .reload-button {
-  background: #27ae60;
-  color: white;
+  background: var(--ink-100);
+  color: var(--ink-800);
 }
 .error-container .error-content .home-button:hover {
-  background: #2980b9;
-  transform: translateY(-2px);
+  background: var(--primary-hover);
 }
 .error-container .error-content .back-button:hover {
-  background: #7f8c8d;
-  transform: translateY(-2px);
+  background: var(--ink-200);
 }
 .error-container .error-content .reload-button:hover {
-  background: #229954;
-  transform: translateY(-2px);
+  background: var(--ink-200);
 }
 
 /* Responsive Design */
@@ -85,7 +82,7 @@
     margin: 1rem;
   }
   .error-container .error-content .error-code {
-    font-size: 4rem;
+    font-size: var(--fs-4xl);
   }
   .error-container .error-content .action-buttons {
     flex-direction: column;

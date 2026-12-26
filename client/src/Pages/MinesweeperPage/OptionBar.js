@@ -1,31 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Tune, Flag } from '@mui/icons-material'
-import { Select, MenuItem, InputBase, IconButton } from '@mui/material'
-import { styled } from '@mui/material/styles';
+import { IconButton, ToggleButton, ToggleButtonGroup } from '@mui/material'
 import ClockBase from '../../Components/ClockBase/ClockBase';
 import Clock from './Clock'
 import { difficulties, toggleSettings } from '../../redux/features/minesweeper'
+import { difficulties as RANKED_LEVELS } from './Functions'
 
 
-const BootstrapInput = styled(InputBase)(() => ({
-    '& .MuiInputBase-input': {
-        borderRadius: 4,
-        position: 'relative',
-        border: '.1rem solid var(--cl-gray)',
-        padding: '1rem 2.6rem .5rem 1.2rem',
-        fontSize: '1.4rem',
-
-        '&:focus': {
-            borderColor: 'var(--cl-primary-purple)'
-        }
-    }
-}
-));
+const LEVELS = [[1, 'Dễ'], [2, 'Vừa'], [3, 'Khó'], [4, 'Tự chọn']]
 
 function OptionsBar({ setTimeFinish }) {
 
     const minesweeper = useSelector((state) => state.minesweeper)
+    const signedIn = useSelector((state) => Boolean(state.auth.user))
     const dispatch = useDispatch()
     const [semaphore, setSemaphore] = useState(false)
 
@@ -44,8 +32,10 @@ function OptionsBar({ setTimeFinish }) {
         }
     }
 
-    function setDifficulties(e) {
-        dispatch(difficulties(Number(e.target.value)))
+    function setDifficulties(event, level) {
+        if (!level) return
+        setTimeFinish(null)
+        dispatch(difficulties({ level, ranked: signedIn && level in RANKED_LEVELS }))
     }
 
     function handleToggleSettings() {
@@ -58,49 +48,25 @@ function OptionsBar({ setTimeFinish }) {
 
     return (
         <div className="minesweeper-settings flex-div">
-            <Select
-                className="minesweeper-settings-level"
-                value={minesweeper.level}
-                input={<BootstrapInput />}
-                onChange={setDifficulties}
+            <ToggleButtonGroup
+                exclusive size="small" color="primary" aria-label="Mức độ" className="minesweeper-settings-level"
+                value={minesweeper.level} onChange={setDifficulties}
             >
-
-                <MenuItem value={0} sx={{
-                    fontSize: "1.6rem",
-                    color: "var(--cl-primary-purple)"
-                }}>
-                    <em>--Level--</em>
-                </MenuItem>
-                <MenuItem value={1} sx={{
-                    fontSize: "1.6rem",
-                    color: "var(--cl-primary-purple)"
-                }}>Easy</MenuItem>
-                <MenuItem value={2} sx={{
-                    fontSize: "1.6rem",
-                    color: "var(--cl-primary-purple)"
-                }}>Medium</MenuItem>
-                <MenuItem value={3} sx={{
-                    fontSize: "1.6rem",
-                    color: "var(--cl-primary-purple)"
-                }}>Hard</MenuItem>
-                <MenuItem value={4} sx={{
-                    fontSize: "1.6rem",
-                    color: "var(--cl-primary-purple)"
-                }}>Custom</MenuItem>
-            </Select>
+                {LEVELS.map(([level, name]) => <ToggleButton key={level} value={level}>{name}</ToggleButton>)}
+            </ToggleButtonGroup>
             {
                 (minesweeper.level === 4 && minesweeper.setTime.isTime) &&
-                <IconButton onClick={handleToggleSettings}>
+                <IconButton aria-label="Cài đặt tự chọn" onClick={handleToggleSettings}>
                     <Tune sx={{
-                        fontSize: '3rem',
-                        color: 'var(--cl-primary-purple)'
+                        fontSize: '2.2rem',
+                        color: 'var(--brand-secondary)'
                     }}/>
                 </IconButton>
             }
             <div className="minesweeper-settings-flag flex-div">
                 <Flag sx={{
-                    fontSize: '3rem',
-                    color: 'var(--cl-red-flag)'
+                    fontSize: '2.2rem',
+                    color: 'var(--danger)'
                 }}/>
                 <p>{minesweeper.flag}</p>
             </div>
@@ -115,10 +81,10 @@ function OptionsBar({ setTimeFinish }) {
             </ClockBase>
             {
                 !minesweeper.setTime.isTime &&
-                <IconButton onClick={handleToggleSettings}>
+                <IconButton aria-label="Cài đặt tự chọn" onClick={handleToggleSettings}>
                     <Tune sx={{
-                        fontSize: '3rem',
-                        color: 'var(--cl-primary-purple)'
+                        fontSize: '2.2rem',
+                        color: 'var(--brand-secondary)'
                     }} />
                 </IconButton>
             }

@@ -8,10 +8,10 @@ export default function Title() {
 
     return (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Typography variant="h6">Personal information</Typography>
+            <Typography variant="h6" component="h2">Thông tin cá nhân</Typography>
             {mode === "view" && (
-                <IconButton onClick={() => setMode("edit")}>
-                    <Edit />
+                <IconButton aria-label="Sửa hồ sơ" onClick={() => setMode("edit")}>
+                    <Edit sx={{ fontSize: 18 }} />
                 </IconButton>
             )}
         </Box>

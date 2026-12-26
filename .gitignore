@@ -1,0 +1,17 @@
+# Bi mat: khong bao gio dua len git
+/.vscode
+/server/.env
+/client/.env
+.env
+.env.*
+!.env.example
+
+# File test co that trong du an
+/server/test/
+/client/src/App.test.js
+/client/src/Pages/Admin/editor/content.test.js
+/client/src/Pages/Caro/caro.test.js
+/client/src/Pages/Chess/chess.test.js
+/client/src/setupTests.js
+
+node_modules

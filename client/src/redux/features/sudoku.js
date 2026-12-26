@@ -17,7 +17,13 @@ const initialState = {
         "size": 9,
         "difficulty": SUDOKU_VARIANTS[9].difficulties[1].cellsToRemove
     },
-    "loading": false
+    "loading": false,
+    // Ván do server giữ: không có answers, chỉ biết số ô còn trống.
+    "ranked": false,
+    "gameId": null,
+    "remaining": 0,
+    "pending": [],
+    "result": null
 }
 
 const sudokuSlice = createSlice({
@@ -37,7 +43,7 @@ const sudokuSlice = createSlice({
             state.errors = action.payload.errors
         },
         newGame: (state, action) => {
-            const { puzzle, answers } = action.payload ?? { puzzle: [], answers: [] }
+            const { puzzle, answers, ranked = false, gameId = null, remaining = 0 } = action.payload ?? { puzzle: [], answers: [] }
             state.status = "waiting"
             state.puzzle = puzzle
             state.answers = answers
@@ -46,6 +52,11 @@ const sudokuSlice = createSlice({
             state.errors.times = 0
             state.errors.square = []
             state.semaphore = true
+            state.ranked = ranked
+            state.gameId = gameId
+            state.remaining = remaining
+            state.pending = []
+            state.result = null
         },
         setGameOver: (state, action) => {
             const { gameOver, isWin } = action.payload
@@ -66,6 +77,45 @@ const sudokuSlice = createSlice({
         },
         unmountSquare: (state) => {
             state.squareActivating = null
+        },
+        rankedFilled: (state, action) => {
+            const { row, col, value } = action.payload
+            const key = `${row}-${col}`
+            state.puzzle[row][col] = value
+            state.errors.square = state.errors.square.filter((square) => square !== key)
+            state.pending.push(key)
+            state.squareActivating = null
+        },
+        rankedAnswered: (state, action) => {
+            const { gameId, row, col, correct, mistakes, remaining, result } = action.payload
+            if (gameId !== state.gameId || state.gameOver) return
+            const key = `${row}-${col}`
+            state.pending = state.pending.filter((square) => square !== key)
+            if (!correct) {
+                state.errors.square.push(key)
+                if (!state.squareActivating) state.squareActivating = { row, col }
+            }
+            // Câu trả lời có thể đến không đúng thứ tự
+            state.errors.times = Math.max(state.errors.times, mistakes)
+            state.remaining = Math.min(state.remaining, remaining)
+            if (!result) return
+            state.result = result
+            state.gameOver = true
+            state.isWin = result.status === 'win'
+            state.squareActivating = null
+            state.semaphore = true
+        },
+        rankedCleared: (state, action) => {
+            const { row, col } = action.payload
+            state.puzzle[row][col] = 0
+            state.errors.square = state.errors.square.filter((square) => square !== `${row}-${col}`)
+            state.squareActivating = null
+        },
+        rankedFailed: (state, action) => {
+            const { gameId, row, col } = action.payload
+            if (gameId !== state.gameId) return
+            state.puzzle[row][col] = 0
+            state.pending = state.pending.filter((square) => square !== `${row}-${col}`)
         }
     }
 })
@@ -78,7 +128,11 @@ export const {
     setGameOver,
     selectVariant,
     loading,
-    unmountSquare
+    unmountSquare,
+    rankedFilled,
+    rankedAnswered,
+    rankedFailed,
+    rankedCleared
 } = sudokuSlice.actions
 
 export default sudokuSlice.reducer

@@ -2,19 +2,14 @@ import { useNavigate } from 'react-router'
 import { IconButton } from '@mui/material'
 import { ArrowBack } from '@mui/icons-material'
 
-export default function BackBtn(sx = {}) {
+/** Nút thoát của mọi trang: về trang trước đó, hoặc về trang chủ nếu mở thẳng từ đường dẫn. */
+export default function BackBtn() {
     const navigate = useNavigate()
 
     function prev() {
-        navigate(-1)
+        if (window.history.state?.idx > 0) navigate(-1)
+        else navigate('/', { replace: true })
     }
 
-    return (
-        <IconButton
-            onClick={prev}
-            sx={{ width: "3.5rem" }}
-        >
-            <ArrowBack sx={{ fontSize: "2rem", ...sx }} />
-        </IconButton>
-    )
+    return <IconButton className="navbar__back" onClick={prev} aria-label="Quay lại" title="Quay lại"><ArrowBack /></IconButton>
 }

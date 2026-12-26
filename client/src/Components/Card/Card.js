@@ -1,52 +1,28 @@
-import { useNavigate } from "react-router";
-import { Button } from "@mui/material"
+import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
+import { findGame } from '../Navbar/Static/Links'
+import { isClosed } from '../../redux/features/site'
+import '../../assets/styles/Site.css'
 import '../../assets/styles/Card.css'
 
-function Card({ title, tags, description, source }) {
-
-    const arrow = '>';
-    const navigate = useNavigate()
-
-    // function handleRedirect(tag) {
-    //     navigate(`/search?q=${tag.toLowerCase()}`)
-    // }
-
-    function go(path) {
-        navigate(`/${path.toLowerCase()}`)
-    }
+/** Thẻ giới thiệu một trò chơi, bấm vào đâu cũng mở trang chơi. */
+export default function Card({ title, tags = [], description, source, path }) {
+    const closed = useSelector((state) => isClosed(state, path))
+    const icon = findGame(path)?.icon
+    // Trò chơi nào cũng có logo riêng; ảnh trong dữ liệu chỉ dùng cho trò chưa có trong danh sách
+    const cover = !icon && source
 
     return (
-        <div className="card">
-            <div className="card-image" style={{ backgroundImage: `url(${source})` }}></div>
+        <Link to={path} className="card">
+            <div className="card-image" style={cover ? { backgroundImage: `url(${cover})` } : undefined}>{icon}</div>
             <div className="card-detail">
-                <div
-                    className="card-detail-logo"
-                    style={{ backgroundImage: `url(${source})` }}
-                ></div>
-                <div className="card-detail-title">{title}</div>
-                <div className="card-detail-tags flex-div">
-                    {
-                        tags.map(tag => (
-                            <Button
-                                key={tag}
-                                className={`card-detail-tag ${tag.toLowerCase()}`}
-                                size="small"
-                            >{tag}
-                            </Button>
-                        ))
-                    }
-                </div>
+                <h2 className="card-detail-title">{title}</h2>
                 <p className="card-detail-description">{description}</p>
-                <button
-                    className="card-detail-btn flex-div"
-                    onClick={() => { go(title) }}
-                >
-                    Play
-                    <span className="card-detail-btn-arrow">{arrow}</span>
-                </button>
+                <div className="card-detail-foot">
+                    <div className="card-detail-tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                    {closed ? <span className="site-closed-tag">Tạm đóng</span> : <span className="card-detail-btn">Chơi</span>}
+                </div>
             </div>
-        </div>
+        </Link>
     )
 }
-
-export default Card

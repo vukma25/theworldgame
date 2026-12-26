@@ -2,14 +2,13 @@ import { useContext } from 'react';
 import { formatTime } from './Function';
 import { UseClock } from '../../Components/ClockBase/ClockBase';
 
-export default function Clock({ display }) {
+export default function Clock() {
     const clock = useContext(UseClock)
 
     return (
-        <>
-            {display && <div className={`stat timer ${(clock.minute === 0 && clock.second <= 10) ? 'critical' : ''}`}>
-                Time: {formatTime(clock)}
-            </div>}
-        </>
+        <div>
+            <span>Còn lại</span>
+            <strong className={clock.minute === 0 && clock.second <= 10 ? 'is-low' : undefined}>{formatTime(clock)}</strong>
+        </div>
     )
 }

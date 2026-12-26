@@ -1,21 +1,19 @@
-import jwt from 'jsonwebtoken'
-import User from '../models/user.js'
+import { parseCookie } from 'cookie';
+import { authenticate, COOKIE } from '../modules/iam/index.js';
 
+/** Socket dùng chung cách xác thực với HTTP: access token và cookie phiên. */
 export const socketMiddleware = async (socket, next) => {
-    const token = socket.handshake.auth?.accessToken;
-    if (!token) return next(new Error('Authentication error'));
-
     try {
-        const decoded = jwt.verify(token, process.env.ACCESS_KEY);
-        if (!decoded) {
-            return next(new Error("Unauthorized"))
-        }
-
-        const user = await User.findById(decoded.userId).select('-password');
-        if (!user || user.isBanned) return next(new Error('You are banned!'));
+        const { user, session } = await authenticate({
+            accessToken: socket.handshake.auth?.accessToken,
+            cookieValue: parseCookie(socket.handshake.headers.cookie ?? '')[COOKIE.SESSION],
+        });
         socket.user = user;
+        socket.sessionId = String(session._id);
         next();
-    } catch (err) {
-        next(new Error('Authentication error'));
+    } catch (error) {
+        const failure = new Error('Authentication error');
+        failure.data = { code: error.code ?? 'UNAUTHENTICATED' };
+        next(failure);
     }
-}
+};
