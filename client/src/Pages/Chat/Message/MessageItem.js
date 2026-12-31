@@ -111,7 +111,7 @@ function MessageItem({ message, isMine, isBlocked, isGroup, continues, highlight
             '& .actions': { opacity: 0 }, '&:hover .actions, & .actions:focus-within': { opacity: 1 }, '@media (hover: none)': { '& .actions': { opacity: .6 } }
         }}>
             {!isMine && <Box sx={{ width: 32, flexShrink: 0 }}>
-                {!continues && <BadgeAvatar username={name} src={sender?.avatar} id={sender?._id} sx={{ width: 32, height: 32, fontSize: 'var(--fs-sm)', cursor: 'pointer' }} />}
+                {!continues && <BadgeAvatar username={name} src={sender?.avatar} frame={sender?.frame} id={sender?._id} sx={{ width: 32, height: 32, fontSize: 'var(--fs-sm)', cursor: 'pointer' }} />}
             </Box>}
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: isMine ? 'flex-end' : 'flex-start', maxWidth: 'min(75%, 560px)', minWidth: 0 }}>
                 {!continues && isGroup && !isMine && <Box sx={{ fontSize: 'var(--fs-sm)', color: 'var(--ink-500)', mb: .25 }}>{name}</Box>}

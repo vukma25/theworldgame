@@ -27,14 +27,14 @@ export const getState = async (userId) => {
     const match = matchId ? await redis.hGetAll(`mm:match:${matchId}`) : {};
     if (!match.pool) return { status: 'idle', now };
     const rivalId = match.first === id ? match.second : match.first;
-    const rival = await User.findById(rivalId).select('username avatar').lean();
+    const rival = await User.findById(rivalId).select('username avatar frame').lean();
     return {
         status: match.status === 'playing' ? 'playing' : 'matched',
         matchId,
         pool: match.pool,
         isFirst: match.first === id,
         rating: Number(match[`${id}:rating`]),
-        opponent: { _id: rivalId, username: rival?.username ?? '', avatar: rival?.avatar ?? '', rating: Number(match[`${rivalId}:rating`]) },
+        opponent: { _id: rivalId, username: rival?.username ?? '', avatar: rival?.avatar ?? '', frame: rival?.frame ?? null, rating: Number(match[`${rivalId}:rating`]) },
         deadline: Number(match.deadline),
         now,
     };

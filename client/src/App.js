@@ -1,17 +1,23 @@
 
+import createCache from '@emotion/cache'
+import { CacheProvider } from '@emotion/react'
 import { Provider } from 'react-redux'
-import { ThemeProvider } from '@mui/material/styles'
 import { store } from './redux/app/store'
 import AppContent from './AppContent';
-import { theme } from './theme'
+import { FestivalProvider } from './festival/Festival'
+
+// CSS của từng trang được tải dần vào <head>. Để style của MUI trong <body> thì nó luôn đứng sau, thứ tự ưu tiên không đổi theo trang mở trước.
+const styleCache = createCache({ key: 'css', container: document.body })
 
 function App() {
 
   return (
     <Provider store={store}>
-      <ThemeProvider theme={theme}>
-        <AppContent />
-      </ThemeProvider>
+      <CacheProvider value={styleCache}>
+        <FestivalProvider>
+          <AppContent />
+        </FestivalProvider>
+      </CacheProvider>
     </Provider>
   );
 }

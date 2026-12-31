@@ -1,0 +1,33 @@
+.avatar-frame {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+/* Hình khung rộng gấp rưỡi avatar, lỗ ở giữa vừa khít avatar */
+.avatar-frame__image {
+  position: absolute;
+  inset: -25%;
+  background: center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.avatar-frame__image--wood {
+  background-image: url(../image/frames/wood.svg);
+}
+.avatar-frame__image--earth {
+  background-image: url(../image/frames/earth.svg);
+}
+.avatar-frame__image--water {
+  background-image: url(../image/frames/water.svg);
+}
+.avatar-frame__image--metal {
+  background-image: url(../image/frames/metal.svg);
+}
+.avatar-frame__image--fire {
+  background-image: url(../image/frames/fire.svg);
+}
+.avatar-frame__image--tet {
+  background-image: url(../image/frames/tet.svg);
+}
+.avatar-frame .MuiAvatar-root {
+  border: 0 !important;
+}

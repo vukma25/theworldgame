@@ -1,6 +1,7 @@
 import GameIcon from '../../GameIcon/GameIcon'
 
-/** Mọi trang chơi. Thanh trên, menu điện thoại, trang chủ, trang Games và footer đều đọc từ đây. */
+/** Mọi trang chơi. Thanh trên, menu điện thoại, trang chủ, trang Games và footer đều đọc từ đây.
+ * Thêm trò mới thì viết cả nội dung trong src/seo (pages.json, guides.json), nếu không bản build không có trang cho công cụ tìm kiếm. */
 export const games = [
     { path: '/chess', name: 'Cờ vua', short: 'Đấu trí trên 64 ô', icon: <GameIcon name="chess" /> },
     { path: '/caro', name: 'Cờ caro', short: 'Năm quân thẳng hàng là thắng', icon: <GameIcon name="caro" /> },
@@ -17,6 +18,7 @@ export const games = [
 const titles = {
     '/games': 'Trò chơi',
     '/leaderboard': 'Bảng xếp hạng',
+    '/shop': 'Cửa hàng',
     '/news': 'Tin tức',
     '/chat': 'Trò chuyện',
     '/notification': 'Thông báo',

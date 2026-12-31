@@ -48,6 +48,6 @@ export const unblockUser = async (me, otherId) => {
 
 /** Người chặn gần nhất đứng đầu. */
 export const listBlocked = async (me) => {
-    const { blackList } = await User.findById(me._id).select('blackList').populate('blackList', '_id username avatar').lean();
+    const { blackList } = await User.findById(me._id).select('blackList').populate('blackList', '_id username avatar frame').lean();
     return (blackList ?? []).reverse();
 };

@@ -1,7 +1,8 @@
 import Announcement from '../../models/announcement.js';
 import ClosedGame from '../../models/closedGame.js';
+import SiteTheme from '../../models/siteTheme.js';
 import { clearQueues } from '../matchmaking/index.js';
-import { GAME_NAMES, broadcastSite, liveFilter } from '../site/index.js';
+import { GAME_NAMES, THEMES, broadcastSite, liveFilter } from '../site/index.js';
 import { AppError } from '../../shared/errors.js';
 import { run } from './service.js';
 
@@ -11,11 +12,14 @@ const HOUR = 60 * 60 * 1000;
 const isLive = ({ endsAt }) => !endsAt || endsAt > new Date();
 
 export const getSiteAdmin = async () => {
-    const [announcements, closed] = await Promise.all([
+    const [announcements, closed, current] = await Promise.all([
         Announcement.find().sort({ _id: -1 }).limit(HISTORY).populate('by', 'username').lean(),
         ClosedGame.find().populate('by', 'username').lean(),
+        SiteTheme.findById('current').populate('by', 'username').lean(),
     ]);
     return {
+        themes: Object.entries(THEMES).map(([theme, name]) => ({ theme, name })),
+        theme: current && { theme: current.theme, by: current.by, at: current.updatedAt },
         announcements: announcements.map((item) => ({ ...item, isLive: isLive(item) })),
         games: Object.entries(GAME_NAMES).map(([game, name]) => {
             const row = closed.find(({ _id }) => _id === game);
@@ -38,6 +42,17 @@ export const endAnnouncement = async (actor, id) => {
     if (!item) throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy thông báo');
     if (!isLive(item)) throw new AppError(409, 'CONFLICT', 'Thông báo này đã gỡ rồi');
     await run(actor, 'end_announcement', null, { reason: item.content }, () => Announcement.updateOne({ _id: id }, { endsAt: new Date() }));
+    await broadcastSite();
+};
+
+/** Bật giao diện ngày lễ cho mọi người, null là về giao diện thường. */
+export const changeTheme = async (actor, { theme }) => {
+    const before = (await SiteTheme.findById('current').lean())?.theme ?? null;
+    if (before === theme) throw new AppError(409, 'CONFLICT', theme ? 'Giao diện này đang bật rồi' : 'Trang đang dùng giao diện thường rồi');
+    const reason = theme ? `Bật giao diện ${THEMES[theme]}` : `Tắt giao diện ${THEMES[before] ?? before}`;
+    await run(actor, 'change_theme', null, { reason, before: { theme: before }, after: { theme } }, () => (theme
+        ? SiteTheme.findByIdAndUpdate('current', { theme, by: actor.user._id }, { upsert: true })
+        : SiteTheme.deleteOne({ _id: 'current' })));
     await broadcastSite();
 };
 

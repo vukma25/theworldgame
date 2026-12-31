@@ -61,9 +61,9 @@
   color: var(--ink-800);
 }
 .wordle-container .wordle-card .wordle-grid .wordle-cell.correct {
-  background-color: var(--brand-primary);
+  background-color: var(--success);
   border-color: var(--success);
-  color: var(--on-primary);
+  color: var(--on-success);
   animation: flip 0.5s ease;
 }
 .wordle-container .wordle-card .wordle-grid .wordle-cell.present {
@@ -120,8 +120,8 @@
   cursor: not-allowed;
 }
 .wordle-container .wordle-card .keyboard .keyboard-row .keyboard-key.correct {
-  background-color: var(--brand-primary);
-  color: var(--on-primary);
+  background-color: var(--success);
+  color: var(--on-success);
 }
 .wordle-container .wordle-card .keyboard .keyboard-row .keyboard-key.present {
   background-color: var(--warning);
@@ -164,7 +164,7 @@
   margin-right: 0.25rem;
 }
 .wordle-container .wordle-card .instructions .color-sample.correct {
-  background-color: var(--brand-primary);
+  background-color: var(--success);
 }
 .wordle-container .wordle-card .instructions .color-sample.present {
   background-color: var(--warning);

@@ -21,7 +21,7 @@ export default function Conversation({ conversation }) {
     const isOnline = useOnline()
     const myId = useSelector((state) => state.auth.user._id)
     const room = useSelector((state) => state.chat.rooms[id])
-    const { name, avatar, otherId } = describeConversation(conversation, myId)
+    const { name, avatar, frame, otherId } = describeConversation(conversation, myId)
     const composerRef = useRef(null)
     const listRef = useRef(null)
     const [showInfo, setShowInfo] = useState(false)
@@ -78,7 +78,7 @@ export default function Conversation({ conversation }) {
         >
             <Box component="header" sx={{ display: 'flex', alignItems: 'center', gap: 1.5, px: 2, height: 64, flexShrink: 0, borderBottom: '1px solid var(--ink-200)' }}>
                 <IconButton aria-label="Danh sách đoạn chat" onClick={() => dispatch(selectChat(null))} sx={{ display: { md: 'none' }, ml: -1 }}><ArrowBack /></IconButton>
-                <BadgeAvatar username={name} src={avatar} online={isOnline(otherId)} id={otherId} sx={{ width: 40, height: 40, fontSize: 'var(--fs-base)', cursor: otherId ? 'pointer' : 'default' }} />
+                <BadgeAvatar username={name} src={avatar} frame={frame} online={isOnline(otherId)} id={otherId} sx={{ width: 40, height: 40, fontSize: 'var(--fs-base)', cursor: otherId ? 'pointer' : 'default' }} />
                 <Box sx={{ minWidth: 0, flexGrow: 1 }}>
                     <Typography component="h2" noWrap sx={{ fontSize: 'var(--fs-md)', fontWeight: 600, lineHeight: 1.3 }}>{name}</Typography>
                     <Typography noWrap sx={{ fontSize: 'var(--fs-sm)', color: 'var(--ink-500)' }}>{subtitle}</Typography>

@@ -19,6 +19,7 @@ import { memoryRouter } from './modules/memory/index.js';
 import { minesweeperRouter } from './modules/minesweeper/index.js';
 import { reportRouter } from './modules/report/index.js';
 import { requireOpenGame, siteRouter } from './modules/site/index.js';
+import { shopRouter } from './modules/shop/index.js';
 import { snakeRouter } from './modules/snake/index.js';
 import { sudokuRouter } from './modules/sudoku/index.js';
 import { wordleRouter } from './modules/wordle/index.js';
@@ -71,6 +72,7 @@ export const configureApp = (app, express) => {
     app.use('/api/match', matchRouter);
     app.use('/api/report', reportRouter);
     app.use('/api/article', articleRouter);
+    app.use('/api/shop', shopRouter);
 
     app.get('/', (req, res) => res.json({ message: 'Game Platform API is running!' }));
     app.use('/api', () => { throw new AppError(404, 'NOT_FOUND', 'Không tìm thấy API'); });

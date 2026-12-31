@@ -112,6 +112,33 @@ function GameDialog({ game: { name, closed }, onSubmit, onClose }) {
     )
 }
 
+/** Giao diện ngày lễ: bấm một nút là cả trang đổi theo, kể cả người đang mở sẵn. */
+function Themes({ themes, current, onChange }) {
+    const { busy, error, submit } = useSubmit(onChange)
+    const options = [{ theme: null, name: 'Giao diện thường' }, ...themes]
+    return (
+        <>
+            <p className="festival-note">Bật lên là mọi người thấy ngay, kể cả khách. Mỗi lúc chỉ bật được một giao diện.</p>
+            {error && <Alert severity="error">{error}</Alert>}
+            <ul className="festival-options">
+                {options.map(({ theme, name }) => {
+                    const isOn = theme === (current?.theme ?? null)
+                    return (
+                        <li key={name} className={`festival-option${isOn ? ' festival-option--on' : ''}`}>
+                            <div className="festival-option__view" data-festival={theme ?? undefined} />
+                            <div className="festival-option__foot">
+                                <strong>{name}</strong>
+                                {isOn ? <Tag tone="green">Đang dùng</Tag> : <Button size="small" variant="contained" disabled={busy} onClick={() => submit(theme)} aria-label={`Bật ${name}`}>Bật</Button>}
+                            </div>
+                        </li>
+                    )
+                })}
+            </ul>
+            {current && <small className="festival-note">{current.by?.username ?? 'Tài khoản đã xóa'} bật lúc {formatTime(current.at)}</small>}
+        </>
+    )
+}
+
 export default function Site() {
     const { call } = useAdmin()
     const [data, setData] = useState(null)
@@ -130,6 +157,10 @@ export default function Site() {
     const act = (request) => async (body) => setData(await call(() => request(body)))
     return (
         <div className="admin-columns">
+            <section className="app-card admin-card" style={{ gridColumn: '1 / -1' }}>
+                <h3>Giao diện ngày lễ</h3>
+                <Themes themes={data.themes} current={data.theme} onChange={act(adminApi.changeTheme)} />
+            </section>
             <section className="app-card admin-card">
                 <h3>Thông báo chung</h3>
                 <Announce onSubmit={act(adminApi.announce)} />

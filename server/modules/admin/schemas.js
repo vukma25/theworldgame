@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { USER_ROLES } from '../../models/user.js';
+import { THEMES } from '../site/themes.js';
 import { objectId } from '../../shared/chatSchema.js';
 import { MAX_HOURS } from './constants.js';
 
@@ -37,6 +38,8 @@ export const schemas = Object.freeze({
         // null là hiện tới khi gỡ
         hours: hours.nullable(),
     }),
+    // null là về giao diện thường
+    theme: z.object({ theme: z.enum(Object.keys(THEMES), 'Không có giao diện này').nullable() }),
     closeGame: z.object({ message: z.string('Lời nhắn không hợp lệ').trim().max(200, 'Lời nhắn tối đa 200 ký tự').default(''), reason }),
     lift: z.object({ type: z.enum(['ban', 'mute'], 'Hình thức xử lý không hợp lệ'), reason }),
     role: z.object({ role: z.enum(USER_ROLES, 'Vai trò không hợp lệ'), reason }),

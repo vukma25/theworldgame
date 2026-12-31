@@ -26,6 +26,7 @@ export const adminApi = {
     site: () => get('/site'),
     announce: (body) => post('/site/announcements', body),
     endAnnouncement: (id) => post(`/site/announcements/${id}/end`),
+    changeTheme: (theme) => post('/site/theme', { theme }),
     closeGame: (game, body) => post(`/site/games/${game}/close`, body),
     openGame: (game, body) => post(`/site/games/${game}/open`, body),
     articles: (params) => get('/articles', params),

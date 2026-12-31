@@ -1,9 +1,12 @@
 
+import { useEffect } from 'react';
 import { useRouteError, Link } from 'react-router';
 import { Button, Stack } from '@mui/material';
+import { setSeo } from '../../seo/useSeo';
 
 function NotFound() {
     const error = useRouteError();
+    useEffect(() => { setSeo({ title: 'Không tìm thấy trang | TheWorldGame' }) }, []);
 
     return (
         <main className="app-center">

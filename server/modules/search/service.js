@@ -26,7 +26,7 @@ export const searchUsers = async (viewer, query, limit) => {
     // Ẩn cả hai chiều. Muốn bỏ chặn thì vào danh sách đã chặn trong Cài đặt.
     const hidden = { isBanned: { $ne: true }, blackList: { $ne: viewer._id }, $nor: [{ _id: { $in: viewer.blackList ?? [] } }] };
     const find = (filter) => User.find({ ...filter, ...hidden })
-        .select('_id username avatar bio +searchName').limit(limit + 1).lean();
+        .select('_id username avatar frame bio +searchName').limit(limit + 1).lean();
 
     // Mỗi mức lấy riêng và có giới hạn, để kết quả khớp tốt không bị đẩy ra ngoài khi quá nhiều người trùng.
     const found = await Promise.all([
@@ -41,7 +41,7 @@ export const searchUsers = async (viewer, query, limit) => {
         rankUser(a, text) - rankUser(b, text) || a.searchName.localeCompare(b.searchName)
     ));
     return {
-        users: users.slice(0, limit).map(({ _id, username, avatar, bio, isFriend }) => ({ _id, username, avatar, bio, isFriend })),
+        users: users.slice(0, limit).map(({ _id, username, avatar, frame, bio, isFriend }) => ({ _id, username, avatar, frame, bio, isFriend })),
         hasMore: users.length > limit,
     };
 };

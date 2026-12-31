@@ -31,13 +31,14 @@ export default function FriendList() {
 
             <Grid container spacing={2}>
                 {friends.slice(0, 6).map((friend) => {
-                    const { _id, username, avatar } = friend
+                    const { _id, username, avatar, frame } = friend
 
                     return (<Grid size={{ xs: 6, md: 4 }} key={_id}>
                         <Card variant="outlined" sx={{ textAlign: 'center', p: 2 }}>
                             <BadgeAvatar
                                 username={username}
                                 src={avatar}
+                                frame={frame}
                                 online={isOnline(_id)}
                                 id={_id}
                             />
@@ -74,7 +75,7 @@ export default function FriendList() {
                         spacing={1} sx={{ py: 1 }}
                     >
                         {friends.map((friend) => {
-                            const { _id, username, avatar } = friend
+                            const { _id, username, avatar, frame } = friend
 
                             return (
                                 <Paper
@@ -86,6 +87,7 @@ export default function FriendList() {
                                     <BadgeAvatar
                                         username={username}
                                         src={avatar}
+                                        frame={frame}
                                         online={isOnline(_id)}
                                         id={_id}
                                     />

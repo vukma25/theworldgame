@@ -17,7 +17,7 @@ export const getSummary = async (player, pool) => {
     const [trend, week, recent] = await Promise.all([
         Match.find({ ...filter, endedAt: { $gt: since } }).sort({ endedAt: -1 }).limit(TREND_LENGTH).select('players ratings').lean(),
         Match.find({ ...filter, endedAt: { $gt: new Date(Math.max(since, Date.now() - WEEK_MS)) } }).select('players ratings').lean(),
-        Match.find(filter).sort({ endedAt: -1 }).limit(RECENT_LENGTH).populate('players', 'username avatar').lean(),
+        Match.find(filter).sort({ endedAt: -1 }).limit(RECENT_LENGTH).populate('players', 'username avatar frame').lean(),
     ]);
     const mine = ({ players, ratings }) => ratings[seatOf(players, player)];
     const { startRating } = POOLS[pool];
@@ -39,11 +39,12 @@ export const getSummary = async (player, pool) => {
             return {
                 matchId: match._id,
                 seat,
-                opponent: { username: rival?.username ?? '', avatar: rival?.avatar ?? '' },
+                opponent: { username: rival?.username ?? '', avatar: rival?.avatar ?? '', frame: rival?.frame ?? null },
                 winner: match.winner,
                 reason: match.reason,
                 change: match.ratings[seat].after - match.ratings[seat].before,
                 moves: match.moves,
+                scores: match.scores,
                 endedAt: match.endedAt,
             };
         }),

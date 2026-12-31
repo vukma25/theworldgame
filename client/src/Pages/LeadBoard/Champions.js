@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Avatar, IconButton, Tooltip, useMediaQuery } from '@mui/material'
 import { Pause, PlayArrow, Replay } from '@mui/icons-material'
+import { FrameImage } from '../../Components/AvatarFrame/AvatarFrame'
 import stringAvatar from '../../lib/avatar'
 import { layoutOf } from './arena/layout'
 import '../../assets/styles/Champions.css'
@@ -114,6 +115,7 @@ export default function Champions({ entries, format, isOnline, userId }) {
                             <Link to={isMe ? '/profile' : `/profile/${player._id}`} title={player.username}>
                                 <span className="champions__avatar">
                                     <Avatar alt="" src={player.avatar || undefined} {...stringAvatar(player.username, { width: '100%', height: '100%', fontSize: 'inherit' })} />
+                                    <FrameImage frame={player.frame} />
                                     {isOnline(player._id) && <span className="champions__online" role="img" aria-label="Đang online" />}
                                 </span>
                                 <span className="champions__rank">Hạng {rank}{isMe && ' · Bạn'}</span>

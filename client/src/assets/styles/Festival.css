@@ -1,0 +1,260 @@
+/*
+ * Giao diện ngày lễ do quản trị bật cho cả trang (components: src/festival). Mỗi ngày lễ chỉ đổi biến màu của index.css
+ * và hình trang trí, mã màu cho MUI nằm ở festival/themes.js. Đúng/sai trong game vẫn giữ màu xanh, đỏ như cũ.
+ */
+:root[data-festival] {
+  --success: #00CF6A;
+  --success-soft: #E6FAF0;
+  --garland-h: 3.8rem;
+}
+:root[data-festival="christmas"],
+.festival-option__view[data-festival="christmas"] {
+  --brand-primary: #0B7D40;
+  --brand-secondary: #B4232F;
+  --brand-gradient: linear-gradient(135deg, #B4232F 0%, #0B7D40 100%);
+  --green-rgb: 11 125 64;
+  --blue-rgb: 180 35 47;
+  --on-primary: #FFFFFF;
+  --primary-hover: #096A36;
+  --primary-soft: #E4F5EB;
+  --secondary-hover: #8F1822;
+  --secondary-soft: #FDEEEF;
+  --secondary-soft-hover: #FADCDF;
+  --secondary-border: #EDB4B9;
+  --secondary-light: #D9606B;
+  --secondary-dark: #6E0F18;
+  --surface: #F4F9FD;
+  --border: #DCE6EC;
+  --sky: linear-gradient(180deg, #CFE4F7 0%, #EAF4FC 70%);
+  --garland: url(../image/festival/christmas-garland.svg);
+  --scene: url(../image/festival/christmas-scene.svg);
+  --fall: url(../image/festival/christmas-fall.svg);
+  --fall-2: url(../image/festival/christmas-fall.svg);
+  --badge: url(../image/festival/christmas-badge.svg);
+}
+:root[data-festival="tet"],
+.festival-option__view[data-festival="tet"] {
+  --brand-primary: #FFC52E;
+  --brand-secondary: #B5121B;
+  --brand-gradient: linear-gradient(135deg, #B5121B 0%, #DB5A50 100%);
+  --green-rgb: 255 197 46;
+  --blue-rgb: 181 18 27;
+  --on-primary: #5C0A0A;
+  --primary-hover: #F5B40A;
+  --primary-soft: #FFF6DC;
+  --secondary-hover: #8E0C14;
+  --secondary-soft: #FFF0EC;
+  --secondary-soft-hover: #FFDFD8;
+  --secondary-border: #F0B3A8;
+  --secondary-light: #DB5A50;
+  --secondary-dark: #650A10;
+  --surface: #FFFAF2;
+  --border: #F0E2D3;
+  --sky: linear-gradient(180deg, #FFE1CF 0%, #FFF6E6 70%);
+  --garland: url(../image/festival/tet-garland.svg);
+  --scene: url(../image/festival/tet-scene.svg);
+  --fall: url(../image/festival/tet-fall.svg);
+  --fall-2: url(../image/festival/tet-fall-2.svg);
+  --badge: url(../image/festival/tet-badge.svg);
+}
+:root[data-festival="midautumn"],
+.festival-option__view[data-festival="midautumn"] {
+  --brand-primary: #FFB330;
+  --brand-secondary: #4B2FA8;
+  --brand-gradient: linear-gradient(135deg, #4B2FA8 0%, #8468E0 100%);
+  --green-rgb: 255 179 48;
+  --blue-rgb: 75 47 168;
+  --on-primary: #2A1B66;
+  --primary-hover: #F59F0A;
+  --primary-soft: #FFF3DD;
+  --secondary-hover: #3A2388;
+  --secondary-soft: #F2EFFF;
+  --secondary-soft-hover: #E3DCFF;
+  --secondary-border: #C5B8F5;
+  --secondary-light: #8468E0;
+  --secondary-dark: #22145E;
+  --surface: #F9F8FE;
+  --border: #E4E0F2;
+  --sky: linear-gradient(180deg, #140C3D 0%, #2C1D75 75%);
+  --garland: url(../image/festival/midautumn-garland.svg);
+  --scene: url(../image/festival/midautumn-scene.svg);
+  --fall: url(../image/festival/midautumn-fall.svg);
+  --fall-2: url(../image/festival/midautumn-fall.svg);
+  --badge: url(../image/festival/midautumn-badge.svg);
+}
+
+/* Dây trang trí dưới thanh trên, chỉ ở trang không chơi game (xem Festival.js) */
+.festival-garland {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--garland-h);
+  background: var(--garland) 0 -2px / auto calc(var(--garland-h) + 2px) repeat-x;
+  pointer-events: none;
+}
+.app-shell--festive {
+  --page-top: 4.8rem;
+}
+.app-shell--festive .site-notices {
+  padding-top: var(--garland-h);
+  background: var(--white);
+}
+.app-shell--festive:has(.site-notices) {
+  --page-top: 2rem;
+}
+
+/* Món nhỏ gắn lên logo */
+:root[data-festival] .logo-badge {
+  position: relative;
+}
+:root[data-festival] .logo-badge::after {
+  content: "";
+  position: absolute;
+  top: -1.1rem;
+  right: -1.1rem;
+  width: 2.8rem;
+  height: 2.4rem;
+  background: var(--badge) center / contain no-repeat;
+}
+:root[data-festival="christmas"] .logo-badge::after {
+  top: -1.3rem;
+  right: auto;
+  left: -0.9rem;
+  transform: rotate(-14deg) scaleX(-1);
+}
+
+/* Tuyết, cánh hoa rơi hoặc đèn trời bay lên */
+.festival-fall {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  overflow: hidden;
+  pointer-events: none;
+}
+.festival-fall i {
+  position: absolute;
+  top: 0;
+  background: var(--fall) center / contain no-repeat;
+  animation: festival-fall linear infinite;
+  will-change: transform;
+}
+.festival-fall i:nth-child(even) {
+  background-image: var(--fall-2);
+}
+:root[data-festival="midautumn"] .festival-fall i {
+  animation-name: festival-rise;
+}
+@keyframes festival-fall {
+  0% { transform: translate3d(0, -4rem, 0) rotate(0deg); }
+  50% { transform: translate3d(5rem, 50vh, 0) rotate(160deg); }
+  100% { transform: translate3d(-1rem, calc(100vh + 4rem), 0) rotate(340deg); }
+}
+@keyframes festival-rise {
+  0% { transform: translate3d(0, calc(100vh + 4rem), 0) rotate(-4deg); }
+  50% { transform: translate3d(3rem, 48vh, 0) rotate(5deg); }
+  100% { transform: translate3d(-1rem, -5rem, 0) rotate(-4deg); }
+}
+
+/* Trang chủ: cảnh ngày lễ dưới đáy màn đầu */
+:root[data-festival] .hero {
+  /* Hình trang trí nằm ở lớp -1, tách riêng để không lọt xuống dưới nền */
+  isolation: isolate;
+  padding-bottom: 14rem;
+}
+:root[data-festival] .hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: clamp(16rem, 22.2vw, 40rem);
+  background: var(--scene) center bottom / max(100%, 120rem) auto no-repeat;
+}
+:root[data-festival] .hero-image::before,
+:root[data-festival] .hero-image::after {
+  display: none;
+}
+:root[data-festival] .hero-icon {
+  opacity: 0.12;
+}
+:root[data-festival="christmas"] .hero {
+  background: var(--sky);
+}
+:root[data-festival="tet"] .hero {
+  background: var(--sky);
+}
+/* Đêm rằm: trăng tròn sau bảng trò chơi, chữ phải đổi sang sáng */
+:root[data-festival="midautumn"] .hero {
+  background: radial-gradient(circle at 73% 42%, #FFF3C4 0, #FFE08A 25rem, rgb(255 214 120 / 0.28) 25.2rem, rgb(255 214 120 / 0) 46rem), var(--sky);
+}
+:root[data-festival="midautumn"] .hero h1,
+:root[data-festival="midautumn"] .hero p {
+  color: #FFFFFF;
+}
+:root[data-festival="midautumn"] .hero h1 span {
+  color: #FFC94A;
+}
+:root[data-festival="midautumn"] .hero-icon {
+  color: #FFE08A;
+}
+.hero .festival-greeting {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  padding: 0.6rem 1.6rem;
+  border-radius: 99rem;
+  background: var(--brand-secondary);
+  color: #FFFFFF;
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+@media (max-width: 899px) {
+  :root[data-festival="midautumn"] .hero {
+    background: radial-gradient(circle at 50% 68%, #FFF3C4 0, #FFE08A 18rem, rgb(255 214 120 / 0.28) 18.2rem, rgb(255 214 120 / 0) 32rem), linear-gradient(180deg, #140C3D 0%, #2C1D75 75%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festival-fall {
+    display: none;
+  }
+}
+
+/* Chọn giao diện trong trang quản trị */
+.festival-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.2rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.festival-option {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 1.2rem;
+}
+.festival-option--on {
+  border-color: var(--brand-secondary);
+  box-shadow: 0 0 0 0.2rem var(--brand-secondary);
+}
+.festival-option__view {
+  height: 11rem;
+  background: linear-gradient(135deg, #E6FAF0, #EFF3FF);
+}
+.festival-option__view[data-festival] {
+  background: var(--garland) 0 -2px / auto 2.6rem repeat-x, var(--scene) left bottom / auto 7.6rem no-repeat, var(--sky);
+}
+.festival-option__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 1.2rem;
+  font-size: var(--fs-base);
+}
+.festival-note {
+  display: block;
+  margin-top: 0.8rem;
+  color: var(--ink-500);
+  font-size: var(--fs-base);
+}

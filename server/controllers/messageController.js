@@ -27,7 +27,7 @@ const setPinned = (pinned) => async (req, res) => {
     );
     message.pinned = pinned;
     await message.save();
-    await message.populate('sender', '_id username avatar');
+    await message.populate('sender', '_id username avatar frame');
     Socs.emitToRoom(conversationId, pinned ? 'message:pin' : 'message:un:pin', {
         conversationId, messageId, ...(pinned && { message }),
     });

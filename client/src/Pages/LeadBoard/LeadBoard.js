@@ -42,7 +42,7 @@ function Row({ rank, player, stats: { value, unit, note, exact }, achievedAt, is
             <Box sx={{ width: 28, flexShrink: 0, textAlign: 'center', fontSize: 'var(--fs-md)', fontWeight: 700 }}>
                 {rank <= 3 ? <EmojiEvents titleAccess={`Hạng ${rank}`} sx={{ fontSize: 22, color: MEDALS[rank - 1] }} /> : rank}
             </Box>
-            <BadgeAvatar username={player.username} src={player.avatar} online={online} id={player._id} sx={{ width: 36, height: 36, fontSize: 'var(--fs-base)', cursor: 'pointer' }} />
+            <BadgeAvatar username={player.username} src={player.avatar} frame={player.frame} online={online} id={player._id} sx={{ width: 36, height: 36, fontSize: 'var(--fs-base)', cursor: 'pointer' }} />
             <Box sx={{ minWidth: 0, flexGrow: 1 }}>
                 <Typography noWrap sx={{ fontSize: 'var(--fs-base)', fontWeight: 600 }}>{player.username}{isMe && ' (bạn)'}</Typography>
                 <Typography noWrap sx={{ fontSize: 'var(--fs-sm)', color: 'var(--ink-500)' }}>{moment(achievedAt).format('DD/MM/YYYY')}</Typography>

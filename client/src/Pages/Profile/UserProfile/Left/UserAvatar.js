@@ -54,7 +54,7 @@ export default function UserAvatar() {
     return (
         <Box sx={{ position: 'relative', display: 'inline-block' }}>
             <Box sx={{ cursor: "pointer" }} onClick={handleOpen}>
-                <BadgeAvatar username={username} src={avatar} online={false} sx={{ width: "10rem", height: "10rem", fontSize: "2.8rem" }} />
+                <BadgeAvatar username={username} src={avatar} frame={user?.frame} online={false} sx={{ width: "10rem", height: "10rem", fontSize: "2.8rem" }} />
             </Box>
             <FileInput sx={{
                 position: 'absolute',

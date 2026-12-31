@@ -15,11 +15,13 @@ const matchSchema = new mongoose.Schema({
     winner: { type: Number, enum: [0, 1, null], default: null },
     reason: {
         type: String, required: true,
-        enum: ['resign', 'timeout', 'left', 'agreed', 'line', 'full', 'checkmate', 'stalemate', 'material', 'repetition', 'fifty'],
+        enum: ['resign', 'timeout', 'left', 'agreed', 'line', 'full', 'score', 'time', 'checkmate', 'stalemate', 'material', 'repetition', 'fifty'],
     },
     moves: [{ type: mongoose.Schema.Types.Mixed }],
     // Cờ vua: thời gian còn lại của mỗi bên (mili giây)
     left: { type: [Number], default: undefined },
+    // Đấu xe tăng: số lần hạ được đối thủ của mỗi bên
+    scores: { type: [Number], default: undefined },
     startedAt: { type: Date, required: true },
     endedAt: { type: Date, required: true },
     voided: voidedField,

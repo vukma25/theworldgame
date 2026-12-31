@@ -43,6 +43,11 @@ const userSchema = new mongoose.Schema({
 
     avatar: { type: String },
     publicId: { type: String },
+    // Xu và khung avatar, xem modules/shop
+    coins: { type: Number, default: 0, min: 0 },
+    earned: { day: { type: String }, coins: { type: Number } },
+    frames: { type: [String], default: undefined },
+    frame: { type: String },
     bio: { type: String, maxLength: 500, trim: true },
     socialLinks: {
         facebook: { type: String },

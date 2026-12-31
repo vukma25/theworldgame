@@ -9,7 +9,7 @@ import Contact from "./Contact"
 import Socials from "./Socials"
 
 export default function LeftPart() {
-    const { is_me, user_information: { _id, bio, username, avatar } } = useSelector((state) => state.profile)
+    const { is_me, user_information: { _id, bio, username, avatar, frame } } = useSelector((state) => state.profile)
     const isOnline = useOnline()
 
     return (
@@ -17,7 +17,7 @@ export default function LeftPart() {
             <CardContent sx={{ textAlign: 'center', p: 3 }}>
                 <Box sx={{ mb: 2 }}>
                     {is_me ? <UserAvatar /> :
-                        <BadgeAvatar username={username} src={avatar} online={isOnline(_id)} sx={{ width: "10rem", height: "10rem", fontSize: "2.8rem" }} />}
+                        <BadgeAvatar username={username} src={avatar} frame={frame} online={isOnline(_id)} sx={{ width: "10rem", height: "10rem", fontSize: "2.8rem" }} />}
                     {!is_me && <InteractActionBtns />}
                 </Box>
 

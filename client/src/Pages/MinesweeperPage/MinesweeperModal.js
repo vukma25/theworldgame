@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import lose_gif from '../../assets/image/lose.gif'
-import win_gif from '../../assets/image/win.gif'
+import lose_gif from '../../assets/image/lose.webp'
+import win_gif from '../../assets/image/win.webp'
 import { useDispatch, useSelector } from 'react-redux'
 import { formatDuration } from '../../lib/formatDuration'
 import { difficulties } from './Functions'

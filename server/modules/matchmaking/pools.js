@@ -12,10 +12,12 @@ const elo = ({ score, mine, theirs, games }) => {
     return Math.round((games < 30 ? 40 : 20) * (score - expected));
 };
 const CHESS = { startRating: 1200, window: { base: 150, perSec: 25, max: 600 }, points: elo };
+const WIN_OR_LOSE_10 = ({ score }) => (score - 0.5) * 20;
 export const POOLS = Object.freeze({
     'chess:blitz': { ...CHESS, minutes: 3 },
     'chess:rapid': { ...CHESS, minutes: 10 },
-    'caro:15': { startRating: 100, window: { base: 50, perSec: 10, max: 300 }, points: ({ score }) => (score - 0.5) * 20 },
+    'caro:15': { startRating: 100, window: { base: 50, perSec: 10, max: 300 }, points: WIN_OR_LOSE_10 },
+    'tank-battle:duel': { startRating: 100, window: { base: 50, perSec: 10, max: 300 }, points: WIN_OR_LOSE_10 },
 });
 export const POOL_NAMES = Object.keys(POOLS);
 

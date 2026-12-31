@@ -12,7 +12,7 @@ import { authPages, findGame, pageOf, titleOf } from './Static/Links'
 import '../../assets/styles/Navbar.css'
 
 /** Thanh trên dùng chung cho mọi trang: nút thoát, tên trang, đường dẫn và tài khoản. */
-export default function Navbar() {
+export default function Navbar({ children }) {
     const [menuOpen, setMenuOpen] = useState(false)
     const { pathname } = useLocation()
     const page = pageOf(pathname)
@@ -35,6 +35,7 @@ export default function Navbar() {
                 {!isAuth && <Auth />}
                 <IconButton className="navbar__menu" aria-label="Mở menu" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}><MenuIcon /></IconButton>
             </div>
+            {children}
             <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
         </header>
     )

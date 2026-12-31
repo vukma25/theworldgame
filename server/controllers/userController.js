@@ -17,8 +17,8 @@ const userController = {
     fetchMeDetail: async (req, res) => {
         try {
             const user = await User.findById({ _id: req.user._id })
-                .select("_id username email avatar bio role friends createdAt socialLinks")
-                .populate("friends", "_id username avatar");
+                .select("_id username email avatar frame bio role friends createdAt socialLinks")
+                .populate("friends", "_id username avatar frame");
 
             if (!user) { return res.status(404).json({ message: "Người dùng không tồn tại" }) };
 
@@ -35,7 +35,7 @@ const userController = {
             if (!id || !isValidObjectId(id)) { return res.status(400).json({ message: "Mã người dùng không hợp lệ" }) };
 
             const user = await User.findOne({ _id: new ObjectId(id), blackList: { $ne: req.user._id } })
-                .select("_id username email avatar bio role friendRequests createdAt socialLinks");
+                .select("_id username email avatar frame bio role friendRequests createdAt socialLinks");
 
             if (!user) { return res.status(404).json({ message: "Người dùng không tồn tại" }) }
 

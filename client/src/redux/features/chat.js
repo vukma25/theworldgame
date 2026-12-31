@@ -291,7 +291,7 @@ export const {
 export const describeConversation = (conversation, myId) => {
     if (conversation.type !== "private") return { name: conversation.name ?? "Nhóm", avatar: conversation.avatar, otherId: null }
     const other = conversation.members.find(({ _id }) => _id !== myId)
-    return { name: other?.username ?? "Người dùng đã xóa", avatar: other?.avatar, otherId: other?._id ?? null }
+    return { name: other?.username ?? "Người dùng đã xóa", avatar: other?.avatar, frame: other?.frame, otherId: other?._id ?? null }
 }
 
 const lastActivity = ({ lastMessage, createdAt }) => lastMessage?.sentAt ?? createdAt ?? ""

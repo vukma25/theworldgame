@@ -1,11 +1,12 @@
 import axios from 'axios';
+import { API_URL } from '../../lib/serverUrl';
 
 /**
  * Phiên đăng nhập phía trình duyệt.
  * Access token chỉ nằm trong bộ nhớ, không ghi vào localStorage hay Redux. Khi mở lại trang,
  * cookie HttpOnly đổi lấy token mới; mất cookie thì phiên kết thúc.
  */
-export const baseURL = process.env.REACT_APP_SERVER_URL_DEPLOY;
+export const baseURL = API_URL;
 
 let accessToken = null;
 let refreshing = null;

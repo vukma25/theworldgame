@@ -89,7 +89,7 @@ export default function Overview() {
                     </li>
                 ))}
             </ul>
-            <p className="admin-hint">Chỉ tính ván của người đã đăng nhập được ghi về server. Tank Battle và ván của khách không có số liệu.</p>
+            <p className="admin-hint">Chỉ tính ván của người đã đăng nhập được ghi về server. Đấu xe tăng với máy và ván của khách không có số liệu.</p>
         </section>
         <details className="app-card admin-card admin-table">
             <summary>Bảng số liệu 14 ngày</summary>

@@ -6,6 +6,8 @@ import { AppError } from '../../shared/errors.js';
 import { resumeOrCreate, updateGame } from '../../shared/liveGame.js';
 import { redisClient } from '../../shared/redisScript.js';
 import { POOLS, endMatch, getMatch, getState } from '../matchmaking/index.js';
+import { REWARDS, award } from '../shop/coins.js';
+import { onArenaEnd } from '../tank/index.js';
 import { rulesOf } from './rules.js';
 
 /** Bù độ trễ mạng: nước gửi sát giờ vẫn được nhận. */
@@ -36,16 +38,19 @@ const openGame = async (matchId) => {
     const match = await getMatch(matchId);
     if (match?.status !== 'playing') return null;
     const ids = [match.first, match.second];
-    const users = await User.find({ _id: { $in: ids } }).select('username avatar').lean();
+    const users = await User.find({ _id: { $in: ids } }).select('username avatar frame').lean();
     const players = ids.map((id) => {
         const user = users.find(({ _id }) => String(_id) === id);
-        return { _id: id, username: user?.username ?? '', avatar: user?.avatar ?? '', rating: Number(match[`${id}:rating`]) };
+        return { _id: id, username: user?.username ?? '', avatar: user?.avatar ?? '', frame: user?.frame ?? null, rating: Number(match[`${id}:rating`]) };
     });
     const now = Date.now();
-    const game = await resumeOrCreate(keyOf(matchId), GAME_TTL_SEC, (current) => (current ? null : {
+    const rules = rulesOf(match.pool);
+    const fresh = {
         id: matchId, pool: match.pool, players, moves: [], drawOffer: null, offeredAt: [null, null], leftAt: [null, null],
-        startedAt: now, version: 0, result: null, ...rulesOf(match.pool).start(match.pool, now),
-    }));
+        startedAt: now, version: 0, result: null, ...rules.start(match.pool, now),
+    };
+    const game = await resumeOrCreate(keyOf(matchId), GAME_TTL_SEC, (current) => (current ? null : fresh));
+    if (game === fresh) rules.open?.(game);
     if (!game.result) await schedule(game);
     return game;
 };
@@ -100,13 +105,16 @@ const applyPoints = async ({ id, pool, players, result }, seat) => {
  * còn trong DEADLINES, referee sẽ làm lại từ đầu mà không cộng điểm hai lần.
  */
 const settle = async (game) => {
-    const { id, pool, players, moves, left, startedAt, result: { winner, reason, endedAt } } = game;
+    const { id, pool, players, moves, left, scores, startedAt, result: { winner, reason, endedAt } } = game;
     if (reason !== 'aborted' && !await Match.exists({ _id: id })) {
         const ratings = await Promise.all(players.map((_, seat) => applyPoints(game, seat)));
-        await Match.updateOne({ _id: id }, {
-            $setOnInsert: { pool, players: players.map(({ _id }) => _id), ratings, winner, reason, moves, left, startedAt, endedAt },
+        const { upsertedCount } = await Match.updateOne({ _id: id }, {
+            $setOnInsert: { pool, players: players.map(({ _id }) => _id), ratings, winner, reason, moves, left, scores, startedAt, endedAt },
         }, { upsert: true });
+        // Referee có thể làm lại cùng trận này, chỉ lần ghi đầu tiên mới có xu
+        if (upsertedCount) await Promise.all(players.map(({ _id }, seat) => award(_id, REWARDS[outcomeOf(winner, seat)])));
     }
+    rulesOf(pool).close?.(game);
     await endMatch(id);
     await redisClient().expire(keyOf(id), FINISHED_TTL_SEC);
     await redisClient().zRem(DEADLINES, id);
@@ -118,28 +126,29 @@ const settle = async (game) => {
 const FINAL_VERSION = 1_000_000;
 
 const snapshotOf = (game) => {
-    const { id, pool, players, moves, drawOffer, startedAt, turnStartedAt, turnEndsAt, left, version, result } = game;
+    const { id, pool, players, moves, drawOffer, startedAt, turnStartedAt, turnEndsAt, left, scores, version, result } = game;
     const leaveEnds = [0, 1].map((seat) => (Number.isFinite(leaveEndsAt(game, seat)) ? leaveEndsAt(game, seat) : null));
-    return { matchId: id, pool, players, moves, drawOffer, startedAt, turnStartedAt, turnEndsAt, left, leaveEnds, version, result, now: Date.now() };
+    return { matchId: id, pool, players, moves, drawOffer, startedAt, turnStartedAt, turnEndsAt, left, scores, leaveEnds, version, result, now: Date.now() };
 };
 
-const recordToSnapshot = ({ _id, pool, players, ratings, winner, reason, moves, left, startedAt, endedAt }) => ({
+const recordToSnapshot = ({ _id, pool, players, ratings, winner, reason, moves, left, scores, startedAt, endedAt }) => ({
     matchId: _id,
     pool,
     // Tài khoản đã xóa thì populate trả null
-    players: players.map((player, seat) => ({ _id: player?._id ?? null, username: player?.username ?? '', avatar: player?.avatar ?? '', rating: ratings[seat].before })),
+    players: players.map((player, seat) => ({ _id: player?._id ?? null, username: player?.username ?? '', avatar: player?.avatar ?? '', frame: player?.frame ?? null, rating: ratings[seat].before })),
     moves,
     drawOffer: null,
     startedAt: startedAt.getTime(),
     turnEndsAt: null,
     left,
+    scores,
     leaveEnds: [null, null],
     version: FINAL_VERSION,
     result: { winner, reason, endedAt: endedAt.getTime(), ratings },
     now: Date.now(),
 });
 
-const findRecord = (matchId) => Match.findById(matchId).populate('players', 'username avatar').lean();
+const findRecord = (matchId) => Match.findById(matchId).populate('players', 'username avatar frame').lean();
 
 const snapshot = async (game) => {
     const record = game.result && await findRecord(game.id);
@@ -164,11 +173,27 @@ const publish = async (game) => {
 // --- Hành động của người chơi ---
 
 const finish = (game, winner, reason, now) => {
-    const isAborted = game.moves.length < MIN_RATED_MOVES && ['resign', 'timeout', 'left'].includes(reason);
+    const rules = rulesOf(game.pool);
+    const isAborted = rules.isAborted
+        ? rules.isAborted(game, reason, now)
+        : game.moves.length < MIN_RATED_MOVES && ['resign', 'timeout', 'left'].includes(reason);
     game.result = { winner: isAborted ? null : winner, reason: isAborted ? 'aborted' : reason, endedAt: now };
     game.drawOffer = null;
-    rulesOf(game.pool).stop?.(game, now);
+    // Trận vừa xong trên sân đã tự ghi tỉ số rồi
+    game.scores ??= rules.scoresOf?.(game);
+    rules.stop?.(game, now);
 };
+
+/** Ghi kết quả của trận chạy thời gian thực. */
+const conclude = async ({ id, winner, reason, scores }) => {
+    const { game } = await updateGame(keyOf(id), id, (state) => {
+        state.scores = scores;
+        finish(state, winner, reason, Date.now());
+        state.version += 1;
+    });
+    await publish(game);
+};
+onArenaEnd(conclude);
 
 const expireTurn = (game, now) => {
     if (now < game.turnEndsAt + GRACE_MS) return false;
@@ -261,6 +286,11 @@ export const syncGame = async (userId, matchId) => {
     const record = !game && await findRecord(matchId);
     const state = game ? await snapshot(game) : record && recordToSnapshot(record);
     if (!state || seatOf(state.players, userId) < 0) throw notFound();
+    // Server vừa khởi động lại nên sân đã mất: hủy ngay để hai người không phải ngồi đợi
+    if (game && !game.result && rulesOf(game.pool).isLost?.(game, Date.now())) {
+        await conclude({ id: matchId, winner: null, reason: 'timeout' });
+        return;
+    }
     Socs.emitToUser(String(userId), 'game:state', state);
 };
 

@@ -37,9 +37,9 @@ export default function FriendPicker({ selected, onChange, exclude = [] }) {
                 inputProps={{ 'aria-label': 'Tìm bạn bè' }} sx={{ fontSize: 'var(--fs-base)', height: 38, px: 1.5, bgcolor: 'var(--ink-100)', borderRadius: 5 }}
             />
             <List sx={{ maxHeight: 280, overflowY: 'auto' }}>
-                {available.filter(({ username }) => username.toLowerCase().includes(text)).map(({ _id, username, avatar }) => (
+                {available.filter(({ username }) => username.toLowerCase().includes(text)).map(({ _id, username, avatar, frame }) => (
                     <ListItemButton key={_id} onClick={() => toggle(_id)} sx={{ gap: 1.5, px: 1, py: .5, borderRadius: 2 }}>
-                        <BadgeAvatar username={username} src={avatar} sx={{ width: 36, height: 36, fontSize: 'var(--fs-base)' }} />
+                        <BadgeAvatar username={username} src={avatar} frame={frame} sx={{ width: 36, height: 36, fontSize: 'var(--fs-base)' }} />
                         <Typography noWrap sx={{ flexGrow: 1, fontSize: 'var(--fs-base)' }}>{username}</Typography>
                         <Checkbox checked={selected.includes(_id)} tabIndex={-1} disableRipple slotProps={{ input: { 'aria-label': username } }} />
                     </ListItemButton>

@@ -1,73 +1,300 @@
-.tank-battle-container {
+.tank-page {
+  /* Sân 1200 × 750, chừa chỗ cho thanh số liệu ở trên và phím bấm ở dưới */
+  --stage: min(100vw - 3.2rem, (var(--view-h) - 14.5rem) * 1.6, 140rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.6rem;
-  padding: var(--page-top) 1.6rem 4.8rem;
+  gap: 1rem;
+  min-height: var(--view-h);
+  padding: 1rem 1.6rem 1.6rem;
+  box-sizing: border-box;
   color: var(--ink-800);
 }
-.tank-battle-game {
-  padding: 1.2rem;
-  border-radius: 1.6rem;
-  background: var(--white);
-  box-shadow: var(--shadow-card);
-}
-.tank-battle-canvas {
-  display: block;
-  max-width: min(100%, (var(--view-h) - 7rem) * 4 / 3);
-  height: auto;
-  border-radius: 1rem;
-  background: var(--ink-100);
-}
-.tank-battle-instructions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.6rem;
-  width: 100%;
-  max-width: 82.4rem;
-}
-.instructions-col {
-  padding: 1.6rem;
-  border-radius: 1.6rem;
-  background: var(--white);
-  box-shadow: var(--shadow-card);
-}
-.instructions-col h3 {
-  margin-bottom: 1.2rem;
-  font-size: var(--fs-md);
-}
-.instructions-col ul {
-  list-style: none;
-}
-.instructions-col li {
+
+.tank-hud {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
-  font-size: var(--fs-base);
+  gap: 2.4rem;
+  width: var(--stage);
+  min-height: 5.6rem;
 }
-.instructions-col kbd {
-  min-width: 2.8rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 0.6rem;
-  background: var(--secondary-soft);
-  color: var(--brand-secondary);
+.tank-hud__stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 4.4rem;
+}
+.tank-hud__stat span {
   font-size: var(--fs-sm);
-  font-weight: 600;
-  text-align: center;
+  color: var(--ink-500);
+  white-space: nowrap;
 }
-.tank-battle-touch-note {
-  display: none;
-  font-size: var(--fs-base);
+.tank-hud__stat strong {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
-@media not all and (any-pointer: fine) {
-  .tank-battle-touch-note {
-    display: block;
+.tank-hud__actions {
+  display: flex;
+  margin-left: auto;
+}
+.tank-hud__actions .MuiIconButton-root {
+  width: 4.8rem;
+  height: 4.8rem;
+}
+
+.tank-meter {
+  --tone: var(--danger);
+  flex: 1 1 14rem;
+  max-width: 26rem;
+}
+.tank-meter--rage {
+  --tone: var(--warning);
+}
+.tank-meter--ready,
+.tank-meter--fury {
+  --tone: #ea580c;
+}
+.tank-meter__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+.tank-meter__label b {
+  color: var(--ink-800);
+  font-variant-numeric: tabular-nums;
+}
+.tank-meter__track {
+  position: relative;
+  height: 1.2rem;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: var(--ink-200);
+}
+.tank-meter__track span,
+.tank-meter__track i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  background: var(--tone);
+}
+/* Giáp ảo chồng lên nửa dưới của thanh máu */
+.tank-meter__track i {
+  height: 45%;
+  background: #0284c7;
+}
+.tank-meter--ready .tank-meter__track {
+  animation: tank-pulse 0.8s ease-in-out infinite alternate;
+}
+.tank-meter--ready b {
+  color: #c2410c;
+}
+@keyframes tank-pulse {
+  to {
+    box-shadow: 0 0 0 0.4rem rgb(234 88 12 / 0.3);
   }
 }
-@media (max-width: 640px) {
-  .tank-battle-instructions {
-    grid-template-columns: 1fr;
+
+.tank-stage {
+  position: relative;
+  width: var(--stage);
+  aspect-ratio: 1200 / 750;
+  flex-shrink: 0;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  background: var(--ink-100);
+  box-shadow: 0 0.8rem 2.4rem rgb(var(--ink-rgb) / 0.14);
+}
+.tank-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tank-banner {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  padding: 0.8rem 2.4rem;
+  border-radius: 1.2rem;
+  background: rgb(var(--ink-rgb) / 0.72);
+  color: var(--white);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: tank-fade 0.2s ease;
+}
+.tank-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  background: rgb(var(--ink-rgb) / 0.42);
+  animation: tank-fade 0.2s ease;
+}
+.tank-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(38rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 2rem;
+  box-sizing: border-box;
+  border-radius: 1.6rem;
+  background: var(--white);
+  text-align: center;
+}
+.tank-card h1,
+.tank-card h2 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+}
+.tank-card p {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+.tank-card__score {
+  font-size: var(--fs-4xl);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--success-text);
+  font-variant-numeric: tabular-nums;
+}
+.tank-card .MuiButton-root {
+  min-height: 4.8rem;
+  flex-shrink: 0;
+  border-radius: 1.2rem;
+  font-size: var(--fs-md);
+  text-transform: none;
+}
+@keyframes tank-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.tank-help {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 2rem;
+  max-width: var(--stage);
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+}
+.tank-help span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.tank-help kbd {
+  min-width: 2.2rem;
+  padding: 0.2rem 0.5rem;
+  box-sizing: border-box;
+  border-radius: 0.5rem;
+  background: var(--ink-200);
+  color: var(--ink-800);
+  font: inherit;
+  text-align: center;
+}
+
+.tank-history {
+  width: var(--stage);
+  max-width: 64rem;
+  padding: 1.6rem;
+  box-sizing: border-box;
+  border-radius: 1.6rem;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+.tank-history h2 {
+  margin: 0 0 1.2rem;
+  font-size: var(--fs-lg);
+}
+.tank-score {
+  min-width: 5.6rem;
+  padding: 0.8rem 0;
+  border-radius: 1rem;
+  background: var(--ink-100);
+  font-size: var(--fs-lg);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Trận 1vs1 */
+.tank-duel__score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 8rem;
+}
+.tank-duel__score strong {
+  font-size: var(--fs-3xl);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.tank-duel__score span {
+  font-size: var(--fs-sm);
+  color: var(--ink-500);
+  font-variant-numeric: tabular-nums;
+}
+.tank-duel__score span.is-low {
+  color: var(--danger-text);
+  font-weight: 700;
+}
+.tank-hud__actions .MuiButton-root {
+  min-height: 4.8rem;
+  border-radius: 1.2rem;
+  font-size: var(--fs-base);
+  text-transform: none;
+  white-space: nowrap;
+}
+.tank-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  font-size: 12rem;
+  font-weight: 800;
+  text-shadow: 0 0.4rem 1.6rem rgb(var(--ink-rgb) / 0.6);
+  pointer-events: none;
+}
+.tank-legend {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.3rem;
+  background: #4a7c3f;
+}
+.tank-legend--rival {
+  background: #2f5fb3;
+}
+
+@media (max-width: 900px) {
+  .tank-page {
+    --stage: calc(100vw - 2rem);
+    padding: 1rem;
+  }
+  .tank-hud {
+    flex-wrap: wrap;
+    gap: 0.8rem 1.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tank-banner,
+  .tank-overlay,
+  .tank-meter--ready .tank-meter__track {
+    animation: none;
   }
 }

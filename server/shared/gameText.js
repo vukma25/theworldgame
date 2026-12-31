@@ -11,7 +11,7 @@ const TEXTS = {
     memory: ['Lật thẻ', 'Nhớ vị trí và ghép hết các cặp giống nhau.', 'Trí nhớ'],
     fastfinger: ['Gõ nhanh', 'Thử tốc độ và độ chính xác khi gõ bàn phím.', 'Kỹ năng'],
     snake: ['Rắn săn mồi', 'Ăn mồi để dài ra, đừng đâm vào tường hay chính mình.', 'Giải trí'],
-    'tank-battle': ['Đấu xe tăng', 'Lái xe tăng, né đạn và bắn hạ đối thủ.', 'Hành động'],
+    'tank-battle': ['Đấu xe tăng', 'Lái xe tăng, né đạn và bắn hạ đối thủ. Chơi với máy hoặc đấu 1vs1 trực tuyến.', 'Hành động'],
 };
 
 /** `route` trong database viết không thống nhất: "/Chess", "memory game", "Tank Battle". */

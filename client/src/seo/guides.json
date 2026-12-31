@@ -1,0 +1,333 @@
+{
+  "/chess": {
+    "heading": "Chơi cờ vua online miễn phí",
+    "intro": "Cờ vua là cuộc đấu trí giữa hai bên trên bàn 64 ô. Ở đây bạn chơi được ngay trên trình duyệt: đấu với máy, chơi hai người trên cùng một máy hoặc tìm đối thủ trực tuyến.",
+    "sections": [
+      {
+        "title": "Luật chơi cơ bản",
+        "items": [
+          "Quân trắng đi trước, hai bên lần lượt mỗi người một nước.",
+          "Tốt đi thẳng nhưng ăn chéo; mã đi hình chữ L và nhảy qua được quân khác; tượng đi chéo; xe đi ngang, dọc; hậu đi được mọi hướng; vua đi một ô mỗi lần.",
+          "Chiếu hết vua đối phương là thắng. Hết nước đi mà vua không bị chiếu thì hòa.",
+          "Tốt đi tới hàng cuối được phong thành hậu, xe, tượng hoặc mã."
+        ]
+      },
+      {
+        "title": "Các chế độ chơi",
+        "items": [
+          "Với máy: 43 đối thủ xếp theo Elo, từ 800 cho người mới tới 2700 cho người muốn thử sức với động cơ Stockfish.",
+          "2 người: hai người thay phiên nhau trên cùng một máy, có thể đặt giờ từ 1 tới 30 phút mỗi bên.",
+          "Trực tuyến: ván 3 phút hoặc 10 phút với người chơi khác, thắng thua tính vào Elo và bảng xếp hạng."
+        ]
+      },
+      {
+        "title": "Mẹo cho người mới",
+        "items": [
+          "Đưa tốt ra chiếm trung tâm, rồi phát triển mã và tượng trước khi đưa hậu ra.",
+          "Nhập thành sớm để vua an toàn và xe được vào cuộc.",
+          "Trước mỗi nước, xem quân nào của mình đang bị tấn công mà chưa ai bảo vệ.",
+          "Chơi xong hãy dùng phần phân tích để xem mình đi sai ở đâu."
+        ]
+      }
+    ],
+    "faq": [
+      ["Có cần tài khoản để chơi cờ vua không?", "Không. Chơi với máy và chơi 2 người không cần đăng nhập. Bạn chỉ cần tài khoản khi đấu trực tuyến tính Elo."],
+      ["Người mới nên chọn đối thủ máy nào?", "Hãy bắt đầu với nhóm Mới chơi, Elo từ 800 tới 1050, rồi tăng dần khi bạn thắng đều."]
+    ],
+    "related": ["/caro", "/sudoku", "/tank-battle"]
+  },
+  "/caro": {
+    "heading": "Chơi cờ caro online miễn phí",
+    "intro": "Cờ caro, còn gọi là gomoku hay cờ năm quân, là trò đấu trí quen thuộc trên giấy kẻ ô. Luật rất dễ học nhưng muốn thắng đều thì phải biết tính trước vài nước.",
+    "sections": [
+      {
+        "title": "Luật chơi",
+        "items": [
+          "Hai bên thay phiên đánh X và O vào ô trống, X luôn đi trước.",
+          "Trên bàn 15 × 15 và 25 × 25, ai có năm quân thẳng hàng ngang, dọc hoặc chéo trước thì thắng.",
+          "Trên bàn 3 × 3 chỉ cần ba quân thẳng hàng.",
+          "Bàn kín mà chưa ai thắng thì hòa."
+        ]
+      },
+      {
+        "title": "Các chế độ chơi",
+        "items": [
+          "Với máy: ba mức dễ, vừa, khó; chọn được đi trước hoặc đi sau.",
+          "2 người: chơi cùng bạn trên một máy, có đi lại và gợi ý.",
+          "Trực tuyến: bàn 15 × 15, mỗi nước 30 giây, kết quả tính vào điểm xếp hạng."
+        ]
+      },
+      {
+        "title": "Mẹo để thắng cờ caro",
+        "items": [
+          "Đánh gần giữa bàn để quân có nhiều hướng phát triển.",
+          "Thấy đối thủ có ba quân liền nhau mà hai đầu còn trống thì chặn ngay.",
+          "Tạo hai đường tấn công cùng lúc: đối thủ chỉ chặn được một.",
+          "Ưu tiên những nước vừa chặn đối thủ vừa nối dài hàng của mình."
+        ]
+      }
+    ],
+    "faq": [
+      ["Cờ caro và gomoku có khác nhau không?", "Về cơ bản là một: ai có năm quân thẳng hàng trước thì thắng. Mỗi nơi có thể thêm luật riêng về chặn hai đầu, còn ở đây năm quân thẳng hàng là thắng."],
+      ["Chơi cờ caro với người khác qua mạng được không?", "Được. Bạn chọn Trực tuyến để được ghép với một đối thủ có điểm gần với mình; chế độ này cần tài khoản."]
+    ],
+    "related": ["/chess", "/minesweeper", "/memory"]
+  },
+  "/minesweeper": {
+    "heading": "Chơi dò mìn online miễn phí",
+    "intro": "Dò mìn (Minesweeper) là trò giải đố kinh điển từng có sẵn trên Windows. Nhiệm vụ của bạn là mở hết các ô an toàn mà không mở trúng quả mìn nào.",
+    "sections": [
+      {
+        "title": "Cách chơi",
+        "items": [
+          "Chọn mức độ rồi mở một ô bất kỳ. Ô đầu tiên và các ô quanh nó luôn an toàn.",
+          "Con số trên ô cho biết có bao nhiêu quả mìn trong tám ô xung quanh.",
+          "Cắm cờ vào ô bạn chắc chắn có mìn để không mở nhầm.",
+          "Mở hết ô không có mìn trước khi hết giờ là thắng."
+        ]
+      },
+      {
+        "title": "Các mức độ",
+        "items": [
+          "Dễ: bàn 10 × 10 với 15 quả mìn, thời gian 5 phút.",
+          "Vừa: bàn 15 × 15 với 37 quả mìn, thời gian 7 phút.",
+          "Khó: bàn 25 × 25 với 100 quả mìn, thời gian 10 phút.",
+          "Tự chọn: bạn đặt số hàng, số cột, số mìn và thời gian theo ý mình."
+        ]
+      },
+      {
+        "title": "Mẹo giải dò mìn",
+        "items": [
+          "Số trên ô bằng đúng số ô chưa mở quanh nó thì tất cả các ô đó đều có mìn.",
+          "Khi đã cắm đủ cờ quanh một con số, những ô còn lại quanh nó đều an toàn.",
+          "Bắt đầu từ góc và cạnh vì ở đó có ít ô phải xét hơn.",
+          "Khi buộc phải đoán, hãy chọn vùng còn nhiều ô chưa mở và ít mìn."
+        ]
+      }
+    ],
+    "faq": [
+      ["Mở ô đầu tiên có trúng mìn không?", "Không. Mìn chỉ được đặt sau lần mở đầu tiên nên ô đó luôn an toàn."],
+      ["Ván nào được tính vào bảng xếp hạng?", "Ba mức dễ, vừa và khó được xếp hạng theo thời gian khi bạn đã đăng nhập. Bàn tự chọn thì không."]
+    ],
+    "related": ["/sudoku", "/memory", "/snake"]
+  },
+  "/sudoku": {
+    "heading": "Giải Sudoku online miễn phí",
+    "intro": "Sudoku là trò điền số chỉ cần suy luận, không cần tính toán. Bạn chọn cỡ bảng, độ khó rồi bấm bắt đầu là có đề để giải.",
+    "sections": [
+      {
+        "title": "Luật chơi",
+        "items": [
+          "Điền số vào ô trống sao cho mỗi hàng, mỗi cột và mỗi khối không có số nào lặp lại.",
+          "Bảng 9 × 9 dùng số 1 tới 9 và khối 3 × 3; bảng 4 × 4 dùng số 1 tới 4 và khối 2 × 2.",
+          "Các số cho sẵn không đổi được. Điền sai sẽ bị báo lỗi ngay.",
+          "Ở ván xếp hạng, sai ba lần là thua."
+        ]
+      },
+      {
+        "title": "Cỡ bảng và độ khó",
+        "items": [
+          "4 × 4: nhỏ và nhanh, hợp với trẻ em và người mới làm quen.",
+          "9 × 9: Sudoku chuẩn, có bốn mức từ dễ tới rất khó.",
+          "16 × 16: bảng lớn cho người thích thử thách dài hơi."
+        ]
+      },
+      {
+        "title": "Mẹo giải Sudoku",
+        "items": [
+          "Bắt đầu từ hàng, cột hoặc khối đã có nhiều số nhất.",
+          "Với từng con số, tìm xem trong mỗi khối nó còn đặt được vào ô nào; chỉ còn một ô thì điền ngay.",
+          "Với ô khó, liệt kê các số còn dùng được rồi loại dần.",
+          "Đừng đoán vội: một ô điền sai kéo theo nhiều ô sai khác."
+        ]
+      }
+    ],
+    "faq": [
+      ["Sudoku mức nào phù hợp cho người mới?", "Hãy thử bảng 4 × 4 để quen luật, sau đó chuyển sang 9 × 9 mức Dễ."],
+      ["Có chơi Sudoku trên điện thoại được không?", "Được. Bảng tự thu nhỏ cho vừa màn hình và có sẵn hàng nút số để bấm."]
+    ],
+    "related": ["/minesweeper", "/wordle", "/chess"]
+  },
+  "/wordle": {
+    "heading": "Chơi Wordle online không giới hạn",
+    "intro": "Wordle là trò đoán từ tiếng Anh bí ẩn trong sáu lượt. Khác với bản gốc mỗi ngày một từ, ở đây bạn chơi bao nhiêu ván cũng được và chọn được độ dài của từ.",
+    "sections": [
+      {
+        "title": "Cách chơi",
+        "items": [
+          "Gõ một từ tiếng Anh đủ số chữ cái rồi bấm Enter.",
+          "Chữ được tô xanh: đúng chữ, đúng vị trí.",
+          "Chữ được tô vàng: có trong từ nhưng sai vị trí.",
+          "Chữ được tô xám: không có trong từ. Bạn có sáu lượt để tìm ra đáp án."
+        ]
+      },
+      {
+        "title": "Chọn độ dài từ",
+        "items": [
+          "4 chữ cái cho ván nhanh, 5 chữ cái như bản Wordle gốc.",
+          "6, 7 và 8 chữ cái cho người có vốn từ vựng rộng.",
+          "Mỗi độ dài có bảng xếp hạng riêng, tính theo chuỗi thắng dài nhất."
+        ]
+      },
+      {
+        "title": "Mẹo đoán Wordle",
+        "items": [
+          "Mở đầu bằng từ có nhiều nguyên âm và chữ hay gặp, ví dụ CRANE, SLATE hoặc AUDIO.",
+          "Lượt thứ hai nên thử các chữ hoàn toàn mới để loại được nhiều hơn.",
+          "Nhớ rằng một chữ có thể xuất hiện hai lần trong từ.",
+          "Để ý các đuôi quen thuộc như -ER, -LY, -ING."
+        ]
+      }
+    ],
+    "faq": [
+      ["Mỗi ngày chơi được mấy ván Wordle?", "Không giới hạn. Xong một ván bạn bấm chơi tiếp là có từ mới."],
+      ["Wordle có giúp học tiếng Anh không?", "Trò chơi giúp bạn nhớ mặt chữ và cách ghép vần của các từ thông dụng, phù hợp để ôn từ vựng mỗi ngày vài phút."]
+    ],
+    "related": ["/fastfinger", "/sudoku", "/memory"]
+  },
+  "/memory": {
+    "heading": "Game lật thẻ luyện trí nhớ",
+    "intro": "Lật thẻ là trò tìm cặp giống nhau: nhớ vị trí những thẻ đã xem và ghép hết các cặp trong ít lượt nhất. Mỗi ván chỉ vài phút, chơi được trên cả máy tính và điện thoại.",
+    "sections": [
+      {
+        "title": "Cách chơi",
+        "items": [
+          "Mỗi lượt bạn lật hai thẻ. Giống nhau thì hai thẻ được giữ nguyên, khác nhau thì úp lại.",
+          "Tìm hết các cặp là hoàn thành ván.",
+          "Càng ít lượt lật thì kết quả càng tốt; bằng lượt thì ai nhanh hơn xếp trên."
+        ]
+      },
+      {
+        "title": "Chọn bàn và thời gian",
+        "items": [
+          "Sáu cỡ bàn: 12, 16, 20, 24, 30 và 36 thẻ.",
+          "Có thể tắt giới hạn giờ hoặc đặt từ 1 tới 3 phút.",
+          "Bàn từ 16 thẻ trở lên được tính vào bảng xếp hạng khi đã đăng nhập."
+        ]
+      },
+      {
+        "title": "Mẹo nhớ thẻ tốt hơn",
+        "items": [
+          "Lật theo thứ tự từng hàng thay vì bấm ngẫu nhiên.",
+          "Đọc nhẩm hình kèm vị trí, chẳng hạn hàng hai, cột ba.",
+          "Lật thẻ chưa biết trước, rồi mới lật thẻ bạn nhớ là cặp của nó."
+        ]
+      }
+    ],
+    "faq": [
+      ["Trò lật thẻ có hợp với trẻ em không?", "Có. Bàn 12 thẻ, không giới hạn giờ, là mức dễ để trẻ làm quen."],
+      ["Có cần tải ứng dụng không?", "Không. Trò chơi chạy thẳng trên trình duyệt."]
+    ],
+    "related": ["/minesweeper", "/wordle", "/caro"]
+  },
+  "/fastfinger": {
+    "heading": "Kiểm tra tốc độ gõ phím online",
+    "intro": "Bài kiểm tra này đo xem bạn gõ được bao nhiêu từ mỗi phút (WPM) và chính xác tới đâu. Chọn thời gian, gõ theo đoạn chữ hiện ra và xem kết quả ngay khi hết giờ.",
+    "sections": [
+      {
+        "title": "Cách làm bài kiểm tra",
+        "items": [
+          "Chọn thời gian 15, 30, 60 hoặc 120 giây.",
+          "Bật thêm chữ hoa hoặc dấu câu nếu muốn khó hơn.",
+          "Gõ lại từng từ của đoạn văn tiếng Anh, bấm phím cách để sang từ tiếp theo.",
+          "Hết giờ, bạn sẽ thấy tốc độ WPM và độ chính xác."
+        ]
+      },
+      {
+        "title": "WPM được tính thế nào",
+        "items": [
+          "WPM là số từ gõ được trong một phút, quy ước năm ký tự đúng tính là một từ.",
+          "Độ chính xác là tỉ lệ ký tự gõ đúng trên tổng số ký tự đã gõ.",
+          "Bảng xếp hạng xét WPM trước, bằng nhau thì xét độ chính xác."
+        ]
+      },
+      {
+        "title": "Mẹo gõ nhanh hơn",
+        "items": [
+          "Đặt hai ngón trỏ lên phím F và J, mỗi ngón phụ trách một cột phím.",
+          "Nhìn màn hình thay vì nhìn bàn phím.",
+          "Gõ chậm mà đúng trước, tốc độ sẽ tăng theo khi tay đã quen.",
+          "Luyện mỗi ngày 10 phút hiệu quả hơn luyện dồn một buổi."
+        ]
+      }
+    ],
+    "faq": [
+      ["Gõ bao nhiêu WPM là nhanh?", "Nhiều người gõ khoảng 40 WPM. Trên 60 WPM là khá nhanh, trên 80 WPM là mức của người gõ thành thạo."],
+      ["Bài gõ có tiếng Việt không?", "Hiện tại đoạn văn dùng từ tiếng Anh. Bạn nên tắt bộ gõ tiếng Việt trước khi bắt đầu."]
+    ],
+    "related": ["/wordle", "/memory", "/snake"]
+  },
+  "/snake": {
+    "heading": "Chơi rắn săn mồi online miễn phí",
+    "intro": "Rắn săn mồi là tuổi thơ của nhiều người từng dùng điện thoại Nokia. Bản này giữ luật quen thuộc, thêm nhiều bản đồ và chơi được bằng cả bàn phím lẫn vuốt trên màn hình.",
+    "sections": [
+      {
+        "title": "Cách chơi",
+        "items": [
+          "Dùng phím mũi tên hoặc W A S D để rẽ; trên điện thoại thì vuốt hoặc bấm bảng điều hướng.",
+          "Ăn mồi để dài ra và ghi điểm.",
+          "Đâm vào tường hoặc vào thân mình là hết ván.",
+          "Cứ 20 mồi, rắn nhanh hơn một chút và xuất hiện một ngôi sao 200 điểm."
+        ]
+      },
+      {
+        "title": "Tám chế độ",
+        "items": [
+          "Không viền: đi ra cạnh này sẽ hiện lại ở cạnh đối diện.",
+          "Có viền: chạm viền là thua, đúng kiểu cổ điển.",
+          "Sáu bản đồ có vật cản: Khu vườn, Mê cung, Chữ thập, Quần đảo, Xoắn ốc và Kênh rạch.",
+          "Chọn được ba cỡ bàn và ba tốc độ."
+        ]
+      },
+      {
+        "title": "Mẹo để rắn dài hơn",
+        "items": [
+          "Đi men theo cạnh và gấp khúc đều đặn để thân rắn xếp gọn.",
+          "Luôn chừa một lối thoát trước khi vào chỗ hẹp.",
+          "Khi rắn đã dài, đi theo đuôi của chính mình là cách an toàn để chờ.",
+          "Đừng vội lao tới mồi nếu ăn xong không còn đường ra."
+        ]
+      }
+    ],
+    "faq": [
+      ["Chơi rắn săn mồi trên điện thoại được không?", "Được. Bạn vuốt trên bàn chơi hoặc dùng bảng điều hướng ở dưới."],
+      ["Ván nào được xếp hạng?", "Ván trên bàn Lớn với tốc độ Thường, khi bạn đã đăng nhập. Mỗi chế độ có bảng xếp hạng riêng."]
+    ],
+    "related": ["/tank-battle", "/minesweeper", "/fastfinger"]
+  },
+  "/tank-battle": {
+    "heading": "Chơi đấu xe tăng online miễn phí",
+    "intro": "Lái xe tăng trong sân đấu nhìn từ trên xuống, nấp sau vật cản và bắn hạ đối thủ. Bạn có thể chống lại từng đợt xe của máy hoặc đấu 1vs1 với người chơi khác.",
+    "sections": [
+      {
+        "title": "Cách điều khiển",
+        "items": [
+          "W và S để tiến, lùi; A và D để xoay xe.",
+          "Q và E để đi ngang sang trái, sang phải.",
+          "Giữ phím cách để bắn liên tục.",
+          "Bấm F để bật cuồng nộ khi thanh nộ đã đầy."
+        ]
+      },
+      {
+        "title": "Các chế độ chơi",
+        "items": [
+          "Với máy: xe địch tràn vào theo từng đợt, qua mỗi đợt bạn được hồi 25% máu.",
+          "Đấu 1vs1 trực tuyến: ai hạ được đối thủ đủ 3 lần trước thì thắng, có tính điểm xếp hạng."
+        ]
+      },
+      {
+        "title": "Mẹo chiến đấu",
+        "items": [
+          "Nấp sau vật cản nhưng đừng áp quá sát, vì đạn nổ ở mặt bên kia vẫn làm bạn mất máu.",
+          "Đi ngang trong lúc bắn để khó bị trúng đạn.",
+          "Để dành cuồng nộ cho lúc bị vây hoặc khi đối thủ sắp hết máu."
+        ]
+      }
+    ],
+    "faq": [
+      ["Có chơi đấu xe tăng trên điện thoại được không?", "Chưa. Trò chơi này cần bàn phím để điều khiển nên chỉ chơi được trên máy tính."],
+      ["Đấu 1vs1 có cần tài khoản không?", "Có, để tính điểm xếp hạng. Chơi với máy thì không cần."]
+    ],
+    "related": ["/snake", "/chess", "/caro"]
+  }
+}

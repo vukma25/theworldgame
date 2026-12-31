@@ -105,9 +105,9 @@ export default function GroupInfo({ conversation, onClose }) {
                         <Typography sx={{ flexGrow: 1, fontWeight: 600, fontSize: 'var(--fs-base)' }}>Thành viên ({members.length})</Typography>
                         <Button startIcon={<PersonAdd />} onClick={() => { setAdding(true); setError(null) }}>Thêm</Button>
                     </Box>
-                    {members.map(({ _id, username, avatar: photo }) => (
+                    {members.map(({ _id, username, avatar: photo, frame }) => (
                         <Box key={_id} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: .75 }}>
-                            <BadgeAvatar username={username} src={photo} online={isOnline(_id)} sx={{ width: 36, height: 36, fontSize: 'var(--fs-base)' }} />
+                            <BadgeAvatar username={username} src={photo} frame={frame} online={isOnline(_id)} sx={{ width: 36, height: 36, fontSize: 'var(--fs-base)' }} />
                             <Typography noWrap sx={{ fontSize: 'var(--fs-base)' }}>{username}{_id === myId && ' (bạn)'}</Typography>
                             {_id === owner && <Chip label="Chủ nhóm" size="small" />}
                             {owner === myId && _id !== myId && <Tooltip title="Mời ra khỏi nhóm">

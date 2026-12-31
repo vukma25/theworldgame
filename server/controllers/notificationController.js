@@ -18,7 +18,7 @@ function modifyNotifications(notifications) {
         const { type, _id, unread } = no;
         const content = translated(no.content);
         if (type === "system") return { title: "Thông báo từ quản trị viên", content, reveal: { id: _id, content, type, unread } };
-        const { username, avatar, _id: id } = no.fromUser;
+        const { username, avatar, frame, _id: id } = no.fromUser;
         if (type === "friend") {
             return {
                 title: "Lời mời kết bạn",
@@ -29,7 +29,8 @@ function modifyNotifications(notifications) {
                     type,
                     unread,
                     username,
-                    avatar
+                    avatar,
+                    frame
                 }
             };
         } else {
@@ -116,7 +117,7 @@ export const notificationController = {
                 .find({userId: new ObjectId(id)})
                 .sort({ createdAt: -1 })
                 .limit(100)
-                .populate("fromUser", "username avatar _id")
+                .populate("fromUser", "username avatar frame _id")
                 .lean();
 
             if (!notifications) {

@@ -4,9 +4,11 @@ import {
     SportsEsports, Casino, Extension, Headphones,
     EmojiEvents, Star, Mouse, Flag, Keyboard
 } from '@mui/icons-material'
+import { useFestival } from '../../festival/Festival'
 import { games } from '../../Components/Navbar/Static/Links'
 
 export default function Hero() {
+    const festival = useFestival()
     const icons = useRef([
         <SportsEsports />, <Casino />, <Extension />, <Headphones />,
         <EmojiEvents />, <Star />, <Mouse />, <Flag />, <Keyboard />
@@ -36,6 +38,7 @@ export default function Hero() {
             <div className="homepage-container">
                 <div className="hero-content">
                     <div className="hero-text">
+                        {festival && <span className="festival-greeting">{festival.greeting}</span>}
                         <h1>Khám phá thế giới <span>trò chơi</span></h1>
                         <p>The World Game có đủ trò chơi hấp dẫn, từ cổ điển tới hiện đại. Vào chơi ngay thôi!</p>
                         <div className="hero-buttons">

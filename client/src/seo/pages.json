@@ -1,0 +1,86 @@
+{
+  "site": {
+    "url": "https://theworldgame.vercel.app",
+    "name": "TheWorldGame",
+    "shortName": "TWG",
+    "description": "Trang chơi game online miễn phí bằng tiếng Việt: cờ vua, cờ caro, sudoku, dò mìn, rắn săn mồi và nhiều trò khác."
+  },
+  "pages": {
+    "/": {
+      "title": "TheWorldGame - Chơi cờ vua, caro, sudoku online miễn phí",
+      "description": "Chơi cờ vua, cờ caro, sudoku, dò mìn, wordle, rắn săn mồi và đấu xe tăng ngay trên trình duyệt. Miễn phí, không cần cài đặt, có đấu online và xếp hạng.",
+      "heading": "Khám phá thế giới trò chơi",
+      "intro": "The World Game có đủ trò chơi hấp dẫn, từ cổ điển tới hiện đại. Vào chơi ngay thôi!"
+    },
+    "/games": {
+      "title": "Tất cả trò chơi online miễn phí | TheWorldGame",
+      "description": "Danh sách trò chơi miễn phí trên TheWorldGame: cờ vua, cờ caro, dò mìn, sudoku, wordle, lật thẻ, gõ nhanh, rắn săn mồi và đấu xe tăng. Bấm là chơi ngay.",
+      "heading": "Tất cả trò chơi",
+      "intro": "Chọn một trò và chơi ngay trên trình duyệt, không cần cài đặt."
+    },
+    "/news": {
+      "title": "Tin tức và bài viết về trò chơi | TheWorldGame",
+      "description": "Tin mới, sự kiện và bài viết về các trò chơi trên TheWorldGame.",
+      "heading": "Tin tức",
+      "intro": "Tin mới, sự kiện và bài viết về các trò chơi trên TheWorldGame."
+    },
+    "/chess": {
+      "title": "Chơi cờ vua online miễn phí, đấu với máy | TheWorldGame",
+      "description": "Chơi cờ vua với 43 đối thủ máy từ Elo 800 tới 2700, chơi hai người trên cùng máy hoặc đấu online tính Elo. Có gợi ý và phân tích ván. Miễn phí.",
+      "name": "Cờ vua",
+      "genre": "Chiến thuật",
+      "isOnline": true
+    },
+    "/caro": {
+      "title": "Chơi cờ caro online miễn phí, 2 người hoặc với máy | TWG",
+      "description": "Chơi cờ caro (gomoku) trên bàn 3 × 3, 15 × 15 và 25 × 25. Đấu với máy ba mức độ, chơi hai người trên cùng máy hoặc đấu online xếp hạng, miễn phí.",
+      "name": "Cờ caro",
+      "genre": "Chiến thuật",
+      "isOnline": true
+    },
+    "/minesweeper": {
+      "title": "Dò mìn online - Chơi Minesweeper miễn phí | TheWorldGame",
+      "description": "Chơi dò mìn (Minesweeper) ngay trên trình duyệt với ba mức dễ, vừa, khó hoặc tự chọn số ô và số mìn. Ô mở đầu tiên luôn an toàn. Miễn phí.",
+      "name": "Dò mìn",
+      "genre": "Giải đố"
+    },
+    "/sudoku": {
+      "title": "Chơi Sudoku online miễn phí: 4x4, 9x9, 16x16 | TheWorldGame",
+      "description": "Giải Sudoku online miễn phí với ba cỡ bảng 4 × 4, 9 × 9 và 16 × 16, từ dễ tới rất khó. Báo lỗi ngay khi điền sai, có tính giờ và bảng xếp hạng.",
+      "name": "Sudoku",
+      "genre": "Giải đố"
+    },
+    "/wordle": {
+      "title": "Chơi Wordle online không giới hạn, 4 đến 8 chữ | TheWorldGame",
+      "description": "Chơi Wordle miễn phí, không giới hạn số ván mỗi ngày. Đoán từ tiếng Anh dài 4 đến 8 chữ cái trong sáu lượt, vừa chơi vừa ôn từ vựng.",
+      "name": "Wordle",
+      "genre": "Từ vựng"
+    },
+    "/memory": {
+      "title": "Game lật thẻ luyện trí nhớ online miễn phí | TheWorldGame",
+      "description": "Chơi lật thẻ tìm cặp giống nhau, bàn từ 12 tới 36 thẻ, có giới hạn giờ tùy chọn. Trò chơi luyện trí nhớ miễn phí cho cả trẻ em và người lớn.",
+      "name": "Lật thẻ",
+      "genre": "Trí nhớ"
+    },
+    "/fastfinger": {
+      "title": "Kiểm tra tốc độ gõ phím online (WPM) | TheWorldGame",
+      "description": "Đo tốc độ gõ phím WPM và độ chính xác trong 15, 30, 60 hoặc 120 giây. Bài gõ tiếng Anh, thêm được chữ hoa và dấu câu. Miễn phí, có bảng xếp hạng.",
+      "name": "Gõ nhanh",
+      "genre": "Kỹ năng"
+    },
+    "/snake": {
+      "title": "Rắn săn mồi - Chơi game Snake online miễn phí | TheWorldGame",
+      "description": "Chơi rắn săn mồi miễn phí trên máy tính và điện thoại với tám chế độ: không viền, có viền, mê cung, xoắn ốc và nhiều bản đồ khác.",
+      "name": "Rắn săn mồi",
+      "genre": "Giải trí"
+    },
+    "/tank-battle": {
+      "title": "Đấu xe tăng online 1vs1, bắn tăng với máy | TheWorldGame",
+      "description": "Lái xe tăng né đạn, nấp sau vật cản và bắn hạ từng đợt xe địch, hoặc đấu 1vs1 online. Chơi miễn phí trên trình duyệt máy tính.",
+      "name": "Đấu xe tăng",
+      "genre": "Hành động",
+      "operatingSystem": "Windows, macOS, Linux",
+      "isOnline": true
+    }
+  }
+}

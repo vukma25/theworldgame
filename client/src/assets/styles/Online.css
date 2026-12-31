@@ -120,7 +120,8 @@
   padding: 0;
   list-style: none;
 }
-.online-summary li button {
+.online-summary li button,
+.online-summary li > div {
   display: flex;
   align-items: center;
   gap: 1.2rem;
@@ -132,6 +133,8 @@
   font: inherit;
   color: inherit;
   text-align: left;
+}
+.online-summary li button {
   cursor: pointer;
 }
 .online-summary li button:hover,

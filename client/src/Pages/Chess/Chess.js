@@ -237,7 +237,7 @@ function ChessTable({ match, online }) {
         clearBoard()
         setIsFlipped(false)
         match.review({
-            side, players: { [side]: { name: user.username, avatar: user.avatar }, [opponentOf(side)]: { name: rival.username || 'Người chơi', avatar: rival.avatar } }
+            side, players: { [side]: { name: user.username, avatar: user.avatar, frame: user.frame }, [opponentOf(side)]: { name: rival.username || 'Người chơi', avatar: rival.avatar, frame: rival.frame } }
         }, moves, readResult({ winner, reason }))
     }
     const undoSide = isBot ? config.side : opponentOf(turn)
@@ -306,7 +306,7 @@ function ChessTable({ match, online }) {
     const lastMove = index >= 0 ? plies[index] : null
     const checkSquare = lastMove?.isCheck ? Object.keys(real).find((square) => real[square] === `${opponentOf(lastMove.color)}k`) : null
 
-    const me = { name: user?.username || 'Người chơi 1', avatar: user?.avatar }
+    const me = { name: user?.username || 'Người chơi 1', avatar: user?.avatar, frame: user?.frame }
     const opponent = isBot ? { name: config.bot.name, elo: config.bot.elo, avatar: avatarOf(config.bot.name) } : { name: 'Người chơi 2' }
     const mySide = config?.side ?? 'w'
     const players = config?.players ?? { [mySide]: me, [opponentOf(mySide)]: opponent }

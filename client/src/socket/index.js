@@ -4,7 +4,7 @@ import {
     conversationAdded, conversationRemoved, conversationUpdated, loadConversations, loadLatest, messageDeleted, messageEdited,
     messageReceived, messagesRead, pinChanged, previewAttached, unreadChanged
 } from '../redux/features/chat'
-import { fetchUser, updateAvatar, updateFriendList, updateFriendRequest_auth } from '../redux/features/auth';
+import { fetchUser, updateAvatar, updateFriendList, updateFriendRequest_auth, walletChanged } from '../redux/features/auth';
 import { setAvatar, updateFriendRequest } from '../redux/features/profile'
 import { matchStateLost, matchStateReceived } from '../redux/features/matchmaking';
 import { gameClosed, gameReceived } from '../redux/features/onlineGame';
@@ -26,6 +26,7 @@ export const initSocket = () => {
         // Bù thông báo đã lỡ trong lúc mất mạng
         store.dispatch(loadSite())
     })
+    socket.on("wallet:changed", (data) => { store.dispatch(walletChanged(data)) })
     socket.on("site:changed", (data) => { store.dispatch(siteReceived(data)) })
 
     // Token hết hạn hoặc phiên bị thu hồi: hỏi lại server, còn phiên thì kết nối lại đúng một lần

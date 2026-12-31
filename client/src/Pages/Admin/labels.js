@@ -16,6 +16,7 @@ export const ACTIONS = {
     reset_rating: 'Đặt lại điểm',
     announce: 'Đăng thông báo',
     end_announcement: 'Gỡ thông báo',
+    change_theme: 'Đổi giao diện ngày lễ',
     close_game: 'Tạm đóng game',
     open_game: 'Mở lại game',
     publish_article: 'Đăng bài',
@@ -24,7 +25,7 @@ export const ACTIONS = {
     delete_article: 'Xóa bài',
 }
 /** Thao tác trên cả trang, không nhắm vào người nào */
-export const SITE_ACTIONS = ['announce', 'end_announcement', 'close_game', 'open_game', 'publish_article', 'edit_article', 'unpublish_article', 'delete_article']
+export const SITE_ACTIONS = ['announce', 'end_announcement', 'change_theme', 'close_game', 'open_game', 'publish_article', 'edit_article', 'unpublish_article', 'delete_article']
 
 export const OUTCOMES = { violation: 'Có vi phạm', dismissed: 'Không vi phạm' }
 export const REPORT_KINDS = { message: 'Tin nhắn', user: 'Hồ sơ' }

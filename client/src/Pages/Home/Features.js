@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { DoneAll } from '@mui/icons-material'
-import friendly from '../../assets/image/f_user_friendly.jpeg'
-import variety from '../../assets/image/f_varity_game.jpeg'
-import highComplete from '../../assets/image/hero-page-gif-bg.gif'
+import friendly from '../../assets/image/f_user_friendly.webp'
+import variety from '../../assets/image/f_varity_game.webp'
+import highComplete from '../../assets/image/hero-page-gif-bg.webp'
 
 export default function Features() {
     const tick = <DoneAll sx={
@@ -41,7 +41,7 @@ export default function Features() {
             <div className="homepage-container">
                 <div className="feature-item">
                     <div className="feature-image">
-                        <img src={variety} alt="Nhiều thể loại trò chơi" />
+                        <img src={variety} alt="Nhiều thể loại trò chơi" width="800" height="651" loading="lazy" />
                     </div>
                     <div className="feature-text">
                         <h2>Đủ thể loại trò chơi</h2>
@@ -57,7 +57,7 @@ export default function Features() {
 
                 <div className="feature-item">
                     <div className="feature-image">
-                        <img src={friendly} alt="Giao diện dễ dùng"/>
+                        <img src={friendly} alt="Giao diện dễ dùng" width="800" height="649" loading="lazy" />
                     </div>
                     <div className="feature-text">
                         <h2>Giao diện thân thiện, dễ dùng</h2>
@@ -73,7 +73,7 @@ export default function Features() {
 
                 <div className="feature-item">
                     <div className="feature-image">
-                        <img src={highComplete} alt="Những trận đấu hấp dẫn"/>
+                        <img src={highComplete} alt="Những trận đấu hấp dẫn" width="480" height="200" loading="lazy" />
                     </div>
                     <div className="feature-text">
                         <h2>Trận đấu hấp dẫn, kịch tính</h2>

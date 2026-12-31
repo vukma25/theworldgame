@@ -29,10 +29,13 @@ const authSlice = createSlice({
         user: null,
         // loading: chưa biết đã đăng nhập hay chưa; anonymous; authenticated
         status: 'loading',
+        // Số xu vừa kiếm được, để hiện lên màn hình
+        gain: null,
     },
     reducers: {
         sessionChanged: (state, action) => {
             state.user = action.payload;
+            if (!action.payload) state.gain = null;
             state.status = action.payload ? 'authenticated' : 'anonymous';
         },
         updateFriendRequest_auth: (state, action) => {
@@ -40,6 +43,11 @@ const authSlice = createSlice({
         },
         updateFriendList: (state, action) => {
             state.user.friends = action.payload;
+        },
+        walletChanged: (state, { payload: { gained, isFull, ...wallet } }) => {
+            if (!state.user) return;
+            Object.assign(state.user, wallet);
+            if (gained) state.gain = { gained, isFull, at: (state.gain?.at ?? 0) + 1 };
         },
         updateAvatar: (state, action) => {
             state.user.avatar = action.payload;
@@ -57,5 +65,5 @@ const authSlice = createSlice({
     },
 });
 
-export const { sessionChanged, updateFriendRequest_auth, updateFriendList, updateAvatar } = authSlice.actions;
+export const { sessionChanged, updateFriendRequest_auth, updateFriendList, updateAvatar, walletChanged } = authSlice.actions;
 export default authSlice.reducer;

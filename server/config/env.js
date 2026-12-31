@@ -25,10 +25,14 @@ const secret = (name) => {
 const optional = (name, fallback = '') => process.env[name]?.trim() || fallback;
 
 const port = Number(optional('PORT', '4000'));
-const clientOrigin = new URL(required('CLIENT_URL')).origin;
-const serverUrl = (optional('SERVER_URL') || optional('BACKEND_URL') || required('SERVER_URL')).replace(/\/$/, '');
+// Địa chỉ mặc định theo môi trường, khớp với client/src/lib/serverUrl.js. CLIENT_URL và SERVER_URL có giá trị thì được ưu tiên.
+const DEFAULT_URLS = isProd
+    ? { client: 'https://theworldgame.vercel.app', server: 'https://theworldgame-server.onrender.com' }
+    : { client: 'http://localhost:3000', server: `http://localhost:${port}` };
+const clientOrigin = new URL(optional('CLIENT_URL', DEFAULT_URLS.client)).origin;
+const serverUrl = (optional('SERVER_URL') || optional('BACKEND_URL', DEFAULT_URLS.server)).replace(/\/$/, '');
 
-// Nếu quên khai báo SERVER_URL khi deploy, client https vẫn buộc cookie phải Secure.
+// Nếu quên đặt NODE_ENV khi deploy, địa chỉ https vẫn buộc cookie phải Secure.
 const secureCookies = clientOrigin.startsWith('https:') || serverUrl.startsWith('https:') || isProd;
 
 export const env = Object.freeze({

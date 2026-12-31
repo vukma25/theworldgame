@@ -1,5 +1,6 @@
 import User from '../../../models/user.js';
 import { emailTaken } from '../errors.js';
+import { walletOf } from '../../shop/coins.js';
 
 const toUsername = (name) => {
     const clean = String(name ?? '').replace(/[\p{C}<>]/gu, '').trim();
@@ -47,6 +48,7 @@ export const toSelf = (user) => ({
     email: user.email ?? null,
     role: user.role,
     avatar: user.avatar,
+    ...walletOf(user),
     bio: user.bio,
     socialLinks: user.socialLinks,
     friends: user.friends,

@@ -136,6 +136,8 @@ const Wordle = () => {
             if (gameStatus !== 'playing' || confirming || e.ctrlKey || e.metaKey || e.altKey) return;
             // Đang mở danh sách chọn độ dài từ
             if (e.target.closest?.('[role="listbox"], [role="combobox"]')) return;
+            // Enter trên một liên kết là để mở liên kết đó
+            if (e.key === 'Enter' && e.target.closest?.('a')) return;
 
             const key = e.key === 'Backspace' ? 'DELETE' : e.key.toUpperCase();
             if (key !== 'ENTER' && key !== 'DELETE' && !/^[A-Z]$/.test(key)) return;

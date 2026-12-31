@@ -10,7 +10,7 @@ import { isValidObjectId } from '../utils/validateId.js';
 import mediaService, { inBackground } from './mediaService.js';
 import Socs from './socketService.js';
 
-const PERSON = '_id username avatar';
+const PERSON = '_id username avatar frame';
 const MESSAGE_FIELDS = '_id conversationId sender sentAt content contentType media preview readBy edited pinned clientId';
 const PREVIEW_LIMIT = { name: 'link-preview', limit: 20, windowSec: 60 };
 

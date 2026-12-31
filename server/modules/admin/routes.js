@@ -15,7 +15,7 @@ import { getOverview } from './overview.js';
 import { closeReport, countOpen, getReport, listReports } from './reports.js';
 import { listBoards, listResults, resetRating, restoreResults, voidResults } from './scores.js';
 import { changeRole, lift, revokeSessions, sanction } from './service.js';
-import { announce, closeGame, endAnnouncement, getSiteAdmin, openGame } from './site.js';
+import { announce, changeTheme, closeGame, endAnnouncement, getSiteAdmin, openGame } from './site.js';
 import { lock, requireUnlocked, unlock, unlockedFor } from './unlock.js';
 import { getUser, listUsers } from './users.js';
 
@@ -104,6 +104,7 @@ router.use('/site', requireRole('admin'));
 router.get('/site', async (req, res) => { res.json(await getSiteAdmin()); });
 router.post('/site/announcements', validate(schemas.announce), actOnSite((req) => announce(actorOf(req), req.body)));
 router.post('/site/announcements/:id/end', actOnSite((req) => endAnnouncement(actorOf(req), req.params.id)));
+router.post('/site/theme', validate(schemas.theme), actOnSite((req) => changeTheme(actorOf(req), req.body)));
 router.post('/site/games/:game/close', validate(schemas.closeGame), actOnSite((req) => closeGame(actorOf(req), req.params.game, req.body)));
 router.post('/site/games/:game/open', validate(schemas.reason), actOnSite((req) => openGame(actorOf(req), req.params.game, req.body)));
 

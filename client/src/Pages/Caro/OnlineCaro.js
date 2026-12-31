@@ -4,6 +4,7 @@ import { Avatar, Button, IconButton } from '@mui/material'
 import {
     ChevronLeftRounded, ChevronRightRounded, CloseRounded, FlagRounded, HandshakeOutlined, LooksOneOutlined, VolumeOffRounded, VolumeUpRounded
 } from '@mui/icons-material'
+import AvatarFrame from '../../Components/AvatarFrame/AvatarFrame'
 import stringAvatar from '../../lib/avatar'
 import Board from './Board'
 import { findLine, sideAt, stonesOf } from './game'
@@ -110,7 +111,7 @@ export default function OnlineCaro({ online }) {
                     {players.map((player, seat) => (
                         <div key={player._id ?? seat} className={!result && count % 2 === seat ? 'is-turn' : undefined}>
                             <Mark side={sideAt(seat)} />
-                            <Avatar {...stringAvatar(player.username || '?', { width: 28, height: 28, fontSize: 'var(--fs-sm)' })} src={player.avatar || undefined} alt="" />
+                            <AvatarFrame frame={player.frame}><Avatar {...stringAvatar(player.username || '?', { width: 28, height: 28, fontSize: 'var(--fs-sm)' })} src={player.avatar || undefined} alt="" /></AvatarFrame>
                             <span>{player.username}<small>{result?.ratings?.[seat].after ?? player.rating}</small></span>
                             {!result && count % 2 === seat && pending === null && <TurnClock endsAt={game.turnEndsAt} clockOffset={clockOffset} />}
                         </div>

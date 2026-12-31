@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "create-react-app",
+  "installCommand": "npm install",
+  "buildCommand": "CI=false npm run build",
+  "outputDirectory": "build",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/news", "destination": "/api/news" },
+    { "source": "/news/:slug", "destination": "/api/news?slug=:slug" },
+    { "source": "/sitemap-news.xml", "destination": "/api/sitemap" },
+    { "source": "/:page(leaderboard|shop|chat|notification|profile|settings|search|login|register|forgot-password|admin)", "destination": "/app.html" },
+    { "source": "/auth/callback", "destination": "/app.html" },
+    { "source": "/profile/:id", "destination": "/app.html" },
+    { "source": "/admin/:path*", "destination": "/app.html" },
+    { "source": "/(.*)", "destination": "/api/not-found" }
+  ],
+  "headers": [
+    { "source": "/static/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/stockfish/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/og/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
+  ]
+}

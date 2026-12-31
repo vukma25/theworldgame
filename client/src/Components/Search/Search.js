@@ -121,7 +121,7 @@ export function Search() {
                     ref={index === active ? (node) => node?.scrollIntoView({ block: 'nearest' }) : undefined}
                 >
                     {user && <>
-                        <BadgeAvatar username={user.username} src={user.avatar} />
+                        <BadgeAvatar username={user.username} src={user.avatar} frame={user.frame} />
                         <div className="result-item__text">
                             <div className="result-item__title"><Highlight text={user.username} query={query} /></div>
                             {(user.isFriend || user.bio) && <div className="result-item__subtitle">{user.isFriend ? 'Bạn bè' : user.bio}</div>}

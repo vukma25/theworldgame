@@ -6,8 +6,12 @@ import ArticleCard from '../../Components/Article/ArticleCard'
 import ArticleHead from '../../Components/Article/ArticleHead'
 import { errorMessage } from '../../features/auth/authApi'
 import api from '../../lib/api'
-import { articleId } from '../../lib/article'
+import { articleId, articlePath } from '../../lib/article'
+import { articleTitle, setSeo } from '../../seo/useSeo'
 import NotFoundPage from '../NotFound/NotFound'
+
+/** Bài không có tóm tắt thì lấy phần đầu bài làm mô tả. */
+const firstText = (blocks) => blocks.find(({ type }) => type === 'p')?.spans.map(({ text }) => text).join('').slice(0, 200) || undefined
 
 function Reader({ id }) {
     const [article, setArticle] = useState(null)
@@ -29,9 +33,7 @@ function Reader({ id }) {
     }, [id])
     useEffect(() => {
         if (!article) return
-        const before = document.title
-        document.title = `${article.title} - TWG`
-        return () => { document.title = before }
+        setSeo({ title: articleTitle(article.title), description: article.summary || firstText(article.blocks), path: articlePath(article) })
     }, [article])
 
     if (error?.response?.status === 404) return <NotFoundPage />

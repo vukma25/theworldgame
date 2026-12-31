@@ -1,26 +1,24 @@
 import { alpha, createTheme } from '@mui/material/styles'
 
 // MUI phải tính toán trên màu nên không đọc được biến CSS: đây là bản sao của các biến cùng tên trong index.css.
-const GREEN = '#00CF6A'
-const GREEN_HOVER = '#00BD61'
-const ON_GREEN = '#00205C'
-const BLUE = '#0033C9'
-const BORDER = '#E2E8F0'
+export const DEFAULT_COLORS = {
+    primary: '#00CF6A', primaryHover: '#00BD61', primarySoft: '#E6FAF0', onPrimary: '#00205C',
+    secondary: '#0033C9', secondaryHover: '#0029A3', secondaryLight: '#5B82F5', border: '#E2E8F0', surface: '#F8FAFC'
+}
 
 // `primary` của MUI tô cả chữ, tab, mục đang chọn và viền focus nên là xanh dương;
 // riêng nút đặc và các phần báo tiến độ, đang bật thì đổi sang xanh lá.
-const green = { color: GREEN }
-export const theme = createTheme({
+export const buildTheme = (colors) => createTheme({
     palette: {
-        primary: { main: BLUE, dark: '#0029A3', light: '#5B82F5', contrastText: '#FFFFFF' },
-        secondary: { main: GREEN, dark: GREEN_HOVER, light: '#E6FAF0', contrastText: ON_GREEN },
-        success: { main: '#007A3E', light: GREEN, contrastText: '#FFFFFF' },
+        primary: { main: colors.secondary, dark: colors.secondaryHover, light: colors.secondaryLight, contrastText: '#FFFFFF' },
+        secondary: { main: colors.primary, dark: colors.primaryHover, light: colors.primarySoft, contrastText: colors.onPrimary },
+        success: { main: '#007A3E', light: '#00CF6A', contrastText: '#FFFFFF' },
         error: { main: '#DC2626' },
         warning: { main: '#92400E', light: '#F59E0B' },
-        info: { main: BLUE },
+        info: { main: colors.secondary },
         text: { primary: '#172033', secondary: '#64748B' },
-        background: { default: '#F8FAFC' },
-        divider: BORDER
+        background: { default: colors.surface },
+        divider: colors.border
     },
     // index.css đặt html ở 62.5% nên phải báo cho MUI, nếu không chữ mặc định chỉ còn 10px.
     typography: {
@@ -38,19 +36,19 @@ export const theme = createTheme({
                 root: {
                     variants: [{
                         props: { variant: 'contained', color: 'primary' },
-                        style: { backgroundColor: GREEN, color: ON_GREEN, '&:hover': { backgroundColor: GREEN_HOVER } }
+                        style: { backgroundColor: colors.primary, color: colors.onPrimary, '&:hover': { backgroundColor: colors.primaryHover } }
                     }]
                 }
             }
         },
-        MuiToggleButton: { styleOverrides: { root: { borderColor: BORDER, fontWeight: 500, textTransform: 'none' } } },
+        MuiToggleButton: { styleOverrides: { root: { borderColor: colors.border, fontWeight: 500, textTransform: 'none' } } },
         MuiOutlinedInput: { styleOverrides: { notchedOutline: { borderColor: '#CBD5E1' } } },
-        MuiCircularProgress: { styleOverrides: { colorPrimary: green } },
-        MuiLinearProgress: { styleOverrides: { colorPrimary: { backgroundColor: alpha(GREEN, .2) }, bar: { backgroundColor: GREEN } } },
-        MuiSlider: { styleOverrides: { root: green } },
-        MuiCheckbox: { styleOverrides: { root: { '&.Mui-checked': green } } },
-        MuiRadio: { styleOverrides: { root: { '&.Mui-checked': green } } },
-        MuiSwitch: { styleOverrides: { switchBase: { '&.Mui-checked': { ...green, '& + .MuiSwitch-track': { backgroundColor: GREEN } } } } },
+        MuiCircularProgress: { styleOverrides: { colorPrimary: { color: colors.primary } } },
+        MuiLinearProgress: { styleOverrides: { colorPrimary: { backgroundColor: alpha(colors.primary, .2) }, bar: { backgroundColor: colors.primary } } },
+        MuiSlider: { styleOverrides: { root: { color: colors.primary } } },
+        MuiCheckbox: { styleOverrides: { root: { '&.Mui-checked': { color: colors.primary } } } },
+        MuiRadio: { styleOverrides: { root: { '&.Mui-checked': { color: colors.primary } } } },
+        MuiSwitch: { styleOverrides: { switchBase: { '&.Mui-checked': { color: colors.primary, '& + .MuiSwitch-track': { backgroundColor: colors.primary } } } } },
         MuiTooltip: { styleOverrides: { tooltip: { backgroundColor: '#172033', fontSize: 12, fontWeight: 500 } } }
     }
 })

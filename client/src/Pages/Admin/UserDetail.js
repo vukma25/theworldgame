@@ -20,7 +20,7 @@ const SEND = {
 }
 const DANGER = ['ban', 'mute']
 const PROVIDERS = { google: 'Google', facebook: 'Facebook' }
-const POOLS = { 'chess:blitz': 'Cờ chớp', 'chess:rapid': 'Cờ nhanh', 'caro:15': 'Cờ caro' }
+const POOLS = { 'chess:blitz': 'Cờ chớp', 'chess:rapid': 'Cờ nhanh', 'caro:15': 'Cờ caro', 'tank-battle:duel': 'Đấu xe tăng' }
 
 const sanctionState = ({ type, expiresAt, liftedAt }) => {
     if (type === 'warn') return null

@@ -30,7 +30,7 @@ const shortTime = (date) => {
 
 function ConversationItem({ conversation, myId, selected, isOnline }) {
     const dispatch = useDispatch()
-    const { name, avatar, otherId } = describeConversation(conversation, myId)
+    const { name, avatar, frame, otherId } = describeConversation(conversation, myId)
     const blackList = useSelector((state) => state.auth.user?.blackList)
     const { unreadCount, lastMessage } = conversation
 
@@ -39,7 +39,7 @@ function ConversationItem({ conversation, myId, selected, isOnline }) {
             selected={selected} onClick={() => dispatch(selectChat(conversation._id))}
             sx={{ gap: 1.5, mx: 1, my: .25, px: 1.5, py: 1, borderRadius: 2, '&.Mui-selected': { bgcolor: 'var(--secondary-soft)' } }}
         >
-            <BadgeAvatar username={name} src={avatar} online={isOnline(otherId)} sx={{ width: 44, height: 44, fontSize: 'var(--fs-md)' }} />
+            <BadgeAvatar username={name} src={avatar} frame={frame} online={isOnline(otherId)} sx={{ width: 44, height: 44, fontSize: 'var(--fs-md)' }} />
             <Box sx={{ minWidth: 0, flexGrow: 1 }}>
                 <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
                     <Typography noWrap sx={{ flexGrow: 1, fontSize: 'var(--fs-base)', fontWeight: unreadCount ? 700 : 500 }}>{name}</Typography>

@@ -3,6 +3,7 @@ import Leaderboard from '../../models/leaderboard.js';
 import Rating from '../../models/rating.js';
 import User from '../../models/user.js';
 import { VALID } from '../../shared/voidedField.js';
+import { award, rewardOf } from '../shop/coins.js';
 import { findBoard } from './boards.js';
 
 const isDuplicate = (error) => error.code === 11000;
@@ -31,6 +32,8 @@ export const recordResult = async ({ board, player, status, stats, gameId, playe
     if (!findBoard(board)?.rank) throw new Error(`Bảng xếp hạng không tồn tại: ${board}`);
     try {
         await GameResult.create({ board, player, status, stats, gameId, playedAt });
+        // Chỉ lần ghi đầu tiên mới tới được đây
+        await award(player, rewardOf({ board, status, stats }));
     } catch (error) {
         if (!isDuplicate(error)) throw error;
         // Tải lại màn hình kết quả sẽ ghi lại ván cũ, ván đã bị hủy thì không được lên bảng lần nữa
@@ -63,7 +66,7 @@ const getTopRated = async (pool, limit) => {
     // Vừa bị đặt lại điểm hoặc hủy hết trận thì coi như chưa chơi
     const filter = { pool, games: { $gt: 0 }, player: { $nin: await bannedIds() } };
     const [rows, total] = await Promise.all([
-        Rating.find(filter).sort({ rating: -1, ratedAt: 1 }).limit(limit).populate('player', '_id username avatar').lean(),
+        Rating.find(filter).sort({ rating: -1, ratedAt: 1 }).limit(limit).populate('player', '_id username avatar frame').lean(),
         Rating.countDocuments(filter),
     ]);
     return {
@@ -84,7 +87,7 @@ export const getTop = async (board, limit) => {
     const filter = { board, player: { $nin: await bannedIds() } };
     const [entries, total] = await Promise.all([
         Leaderboard.find(filter).sort({ score: -1, tiebreak: -1, achievedAt: 1 }).limit(limit)
-            .populate('player', '_id username avatar').lean(),
+            .populate('player', '_id username avatar frame').lean(),
         Leaderboard.countDocuments(filter),
     ]);
     return {

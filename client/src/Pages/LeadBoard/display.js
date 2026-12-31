@@ -22,4 +22,5 @@ export const DISPLAY = {
     snake: { order: 'Điểm cao nhất đứng đầu.', stats: ({ score, length }) => ({ value: score, unit: 'điểm', note: `dài ${length} ô` }) },
     chess: rated,
     caro: rated,
+    'tank-battle': rated,
 }

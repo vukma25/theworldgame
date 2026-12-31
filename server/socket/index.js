@@ -6,6 +6,7 @@ import { socketMiddleware } from '../middleware/socket.js'
 import Conversation from '../models/conversation.js'
 import { attachMatchmaking } from '../modules/matchmaking/index.js'
 import { attachMatch } from '../modules/match/index.js'
+import { attachArena } from '../modules/tank/index.js'
 
 const app = express();
 const server = http.createServer(app);
@@ -44,6 +45,7 @@ io.on('connection', async (socket) => {
 
     attachMatchmaking(io, socket)
     attachMatch(socket)
+    attachArena(socket)
 
     try {
         const conversations = await Conversation.find({ members: socket.user._id }).select('_id').lean();

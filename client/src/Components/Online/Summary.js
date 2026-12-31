@@ -54,7 +54,7 @@ function Result({ value }) {
 
 const resultOf = ({ winner, seat }) => (winner === null && 'D') || (winner === seat ? 'W' : 'L')
 
-/** Điểm, tỉ lệ thắng và các ván gần đây của người chơi ở một hàng đợi. Mỗi game tự vẽ hình thu nhỏ và tự mở ván ra xem. Thiếu phần này vẫn chơi được nên lỗi tải thì chỉ báo nhẹ. */
+/** Điểm, tỉ lệ thắng và các ván gần đây của người chơi ở một hàng đợi. Mỗi game tự vẽ hình thu nhỏ và tự mở ván ra xem (không có `onOpen` thì chỉ hiện danh sách). Thiếu phần này vẫn chơi được nên lỗi tải thì chỉ báo nhẹ. */
 export default function Summary({ pool, Thumbnail, onOpen, emptyNote }) {
     const [data, setData] = useState(null)
     const [hasFailed, setHasFailed] = useState(false)
@@ -83,17 +83,22 @@ export default function Summary({ pool, Thumbnail, onOpen, emptyNote }) {
             {trend.length > 1 && <Trend points={trend} />}
             {recent.length > 0 ? (
                 <ul>
-                    {recent.map((match) => (
-                        <li key={match.matchId}>
-                            <button type="button" onClick={() => onOpen(match)} aria-label={`Xem lại: ${RESULTS[resultOf(match)][2]} trước ${match.opponent.username}`}>
-                                <Thumbnail match={match} />
-                                <span>
-                                    <strong><Result value={resultOf(match)} /> {signed(match.change)}</strong>
-                                    <small>{match.opponent.username} · {moment(match.endedAt).fromNow()}</small>
-                                </span>
-                            </button>
-                        </li>
-                    ))}
+                    {recent.map((match) => {
+                        const content = <>
+                            <Thumbnail match={match} />
+                            <span>
+                                <strong><Result value={resultOf(match)} /> {signed(match.change)}</strong>
+                                <small>{match.opponent.username} · {moment(match.endedAt).fromNow()}</small>
+                            </span>
+                        </>
+                        return (
+                            <li key={match.matchId}>
+                                {onOpen ? (
+                                    <button type="button" onClick={() => onOpen(match)} aria-label={`Xem lại: ${RESULTS[resultOf(match)][2]} trước ${match.opponent.username}`}>{content}</button>
+                                ) : <div>{content}</div>}
+                            </li>
+                        )
+                    })}
                 </ul>
             ) : <p>Bạn chưa chơi ván trực tuyến nào. Ai cũng bắt đầu từ {rating} điểm. {emptyNote}</p>}
         </section>

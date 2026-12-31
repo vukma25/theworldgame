@@ -36,7 +36,7 @@ export default function useOnlineChess({ game, send }) {
     const side = COLORS[Math.max(players.findIndex(({ _id }) => _id === userId), 0)]
     const config = useMemo(() => ({
         type: 'online', side, players: Object.fromEntries(players.map((player, seat) => [COLORS[seat], {
-            name: player.username || 'Người chơi', avatar: player.avatar, elo: ended?.ratings?.[seat].after ?? player.rating
+            name: player.username || 'Người chơi', avatar: player.avatar, frame: player.frame, elo: ended?.ratings?.[seat].after ?? player.rating
         }]))
     }), [side, players, ended])
     const result = useMemo(() => ended && readResult(ended), [ended])

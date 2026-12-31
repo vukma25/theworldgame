@@ -43,6 +43,7 @@
 
   /* Trạng thái */
   --success: var(--brand-primary);
+  --on-success: #00205C;
   --success-soft: var(--primary-soft);
   --success-text: #007A3E;
   --danger: #DC2626;

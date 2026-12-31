@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Avatar, CircularProgress } from '@mui/material'
+import AvatarFrame from '../../Components/AvatarFrame/AvatarFrame'
 import stringAvatar from '../../lib/avatar'
 import images from './pieceImages'
 import { opponentOf, remainingOf } from './rules'
@@ -28,9 +29,9 @@ export default function PlayerBar({ player, color, taken, lead, clock, isThinkin
     const { sx, children } = stringAvatar(player.name) ?? {}
     return (
         <div className="chess-player">
-            {player.avatar
+            <AvatarFrame frame={player.frame}>{player.avatar
                 ? <Avatar src={player.avatar} alt="" sx={{ width: 40, height: 40, bgcolor: 'var(--white)' }} />
-                : <Avatar sx={{ ...sx, width: 40, height: 40, fontSize: 'var(--fs-md)' }}>{children}</Avatar>}
+                : <Avatar sx={{ ...sx, width: 40, height: 40, fontSize: 'var(--fs-md)' }}>{children}</Avatar>}</AvatarFrame>
             <div className="chess-player__info">
                 <div className="chess-player__name">
                     <strong title={player.name}>{player.name}</strong>{player.elo && <span>({player.elo})</span>}

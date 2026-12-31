@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import { styled } from '@mui/material/styles';
 import { Badge, Avatar, Box } from '@mui/material';
 import stringAvatar from '../../lib/avatar';
+import AvatarFrame from '../AvatarFrame/AvatarFrame';
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
     '& .MuiBadge-badge': {
@@ -34,13 +35,13 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
     },
 }));
 
-export default function BadgeAvatar({ username, src, online, id = null, sx = { width: 40, height: 40, border: ".1rem solid black" } }) {
+export default function BadgeAvatar({ username, src, frame, online, id = null, sx = { width: 40, height: 40, border: ".1rem solid black" } }) {
     const auth = useSelector((state) => state.auth)
     const navigate = useNavigate()
 
-    const avatar = src ?
-        <Avatar alt="" src={src} sx={sx} /> :
-        <Avatar alt="" src={src} {...stringAvatar(username, sx)} />
+    const avatar = <AvatarFrame frame={frame}>
+        {src ? <Avatar alt="" src={src} sx={sx} /> : <Avatar alt="" {...stringAvatar(username, sx)} />}
+    </AvatarFrame>
 
     function seeProfile() {
         if (!id) return

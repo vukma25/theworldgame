@@ -45,6 +45,7 @@ export const GAMES = Object.freeze({
     // Game đối kháng xếp theo điểm hiện tại (có lên có xuống) trong `ratings`, không phải kỷ lục cao nhất
     chess: { name: 'Cờ vua', boards: { blitz: 'Cờ chớp · 3 phút', rapid: 'Cờ nhanh · 10 phút' }, isRated: true },
     caro: { name: 'Cờ caro', boards: { 15: '15 × 15' }, isRated: true },
+    'tank-battle': { name: 'Đấu xe tăng', boards: { duel: 'Đấu 1vs1' }, isRated: true },
 });
 
 export const findBoard = (board) => {

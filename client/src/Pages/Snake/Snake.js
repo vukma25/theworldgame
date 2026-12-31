@@ -246,7 +246,7 @@ export default function Snake() {
                         <div className="snake-overlay">
                             <div className="snake-card">
                                 {phase === 'ready' && <>
-                                    <h1>Rắn săn mồi</h1>
+                                    <h2>Rắn săn mồi</h2>
                                     <p>{modeName(config.mode)} · {isTouch ? 'Vuốt trên bàn hoặc dùng bảng điều hướng' : 'Dùng phím mũi tên hoặc WASD'}</p>
                                     <Button variant="contained" startIcon={<PlayArrowRounded />} onClick={() => start()}>Chơi</Button>
                                 </>}

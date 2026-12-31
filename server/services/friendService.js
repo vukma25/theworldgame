@@ -46,7 +46,7 @@ export const sendRequest = async (me, otherId) => {
     const notification = await Notification.create({ userId: other._id, type: 'friend', fromUser: me._id });
     Socs.emitToUser(String(other._id), 'notification:new:friend:request', {
         id: notification._id, user: me._id, type: notification.type, unread: notification.unread,
-        username: me.username, avatar: me.avatar,
+        username: me.username, avatar: me.avatar, frame: me.frame,
     });
     Socs.emitToUser(String(me._id), 'sent:new:friend:request', { to: other._id });
     return other;

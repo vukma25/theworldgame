@@ -5,10 +5,12 @@ import { ChatBubbleOutline, NotificationsNone } from '@mui/icons-material'
 import { saveReturnTo } from '../../../features/auth/returnTo'
 import { useUnreadChats } from '../../../hook/useUnreadChats'
 import { useUnreadNotifications } from '../../../hook/useUnreadNotifications'
+import Coin, { formatCoins } from '../../Coin/Coin'
 import AccountMenu from './AccountMenu'
+import '../../../assets/styles/Shop.css'
 
 export default function Auth() {
-    const { status } = useSelector((state) => state.auth)
+    const { status, user } = useSelector((state) => state.auth)
     const location = useLocation()
     const chats = useUnreadChats()
     const notifications = useUnreadNotifications()
@@ -18,6 +20,7 @@ export default function Auth() {
 
     if (status === 'authenticated') return (
         <div className="navbar__account">
+            <Link to="/shop" className="coin-pill navbar__desktop-only" aria-label={`${formatCoins(user.coins)} xu, mở cửa hàng`} title="Mở cửa hàng"><Coin />{formatCoins(user.coins)}</Link>
             <IconButton component={Link} to="/chat" aria-label="Trò chuyện" className="navbar__mobile-only">
                 <Badge color="error" badgeContent={chats} max={99}><ChatBubbleOutline /></Badge>
             </IconButton>

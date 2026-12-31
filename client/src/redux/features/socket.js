@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { io } from 'socket.io-client'
 import { getAccessToken } from '../../features/auth/session'
+import { SERVER_URL } from '../../lib/serverUrl'
 
 
 const initialState = {
@@ -13,7 +14,7 @@ const socketSlice = createSlice({
     reducers: {
         connectSocket: (state) => {
             if (state.socket) return
-            const socket = io(process.env.REACT_APP_SOCKET_URL_DEPLOY, {
+            const socket = io(SERVER_URL, {
                 // Gọi lại ở mỗi lần kết nối để luôn dùng token mới nhất
                 auth: (send) => send({ accessToken: getAccessToken() }),
                 withCredentials: true

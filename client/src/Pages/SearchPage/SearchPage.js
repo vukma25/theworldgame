@@ -30,9 +30,9 @@ function Search() {
                 {users.length > 0 && <section>
                     <h2 className="search-results__label">Người chơi</h2>
                     <div className="search-results__users">
-                        {users.map(({ _id, username, avatar, bio, isFriend }) => (
+                        {users.map(({ _id, username, avatar, frame, bio, isFriend }) => (
                             <Link key={_id} to={`/profile/${_id}`} className="search-results__user">
-                                <BadgeAvatar username={username} src={avatar} sx={{ width: 48, height: 48, fontSize: 18 }} />
+                                <BadgeAvatar username={username} src={avatar} frame={frame} sx={{ width: 48, height: 48, fontSize: 18 }} />
                                 <div className="result-item__text">
                                     <div className="result-item__title"><Highlight text={username} query={query} /></div>
                                     {(isFriend || bio) && <div className="result-item__subtitle">{isFriend ? 'Bạn bè' : bio}</div>}

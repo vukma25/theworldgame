@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Alert, Avatar, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material'
+import AvatarFrame from '../../Components/AvatarFrame/AvatarFrame'
 import { errorMessage } from '../../features/auth/authApi'
 import api from '../../lib/api'
 import { setBlocked } from '../../redux/features/user'
@@ -31,9 +32,9 @@ export default function BlockedPeople({ onClose }) {
                 {error && <Alert severity="error" sx={{ mb: 1 }}>{error}</Alert>}
                 {!people && !error && <Box sx={{ textAlign: 'center', py: 3 }}><CircularProgress aria-label="Đang tải" /></Box>}
                 {people?.length === 0 && <p style={{ color: 'var(--ink-500)' }}>Bạn chưa chặn ai.</p>}
-                {people?.map(({ _id, username, avatar }) => (
+                {people?.map(({ _id, username, avatar, frame }) => (
                     <Box key={_id} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: 1 }}>
-                        <Avatar src={avatar} alt="">{username[0]}</Avatar>
+                        <AvatarFrame frame={frame}><Avatar src={avatar} alt="">{username[0]}</Avatar></AvatarFrame>
                         <Box sx={{ flexGrow: 1, minWidth: 0, overflowWrap: 'anywhere', fontWeight: 600 }}>{username}</Box>
                         <Button variant="outlined" size="small" sx={{ flexShrink: 0 }} disabled={busyId === _id} onClick={() => unblock(_id)}>Bỏ chặn</Button>
                     </Box>

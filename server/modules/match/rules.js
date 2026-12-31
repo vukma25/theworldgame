@@ -1,6 +1,7 @@
 import { AppError } from '../../shared/errors.js';
 import { reducer } from './caro.js';
 import chess from './chess.js';
+import tank from './tank.js';
 
 /** Caro: mỗi nước phải đi trong khoảng này. */
 export const TURN_MS = 30_000;
@@ -26,6 +27,11 @@ const caro = {
  *   timeoutWinner(game, seat)    ai thắng khi `seat` hết giờ, null là hòa
  *   stop?(game, now)             chốt đồng hồ khi ván dừng
  *   leaveMs?                     mất kết nối quá chừng này thì thua
+ *   isAborted?(game, reason, now)  bỏ trận kiểu này thì chỉ hủy, không tính điểm. Mặc định: chưa đủ hai nước
+ * Riêng game chạy thời gian thực (sân nằm trong bộ nhớ):
+ *   open(game), close(game)      mở và dọn sân
+ *   scoresOf(game)               tỉ số lúc này
+ *   isLost(game, now)            sân đã mất, ví dụ vì server khởi động lại
  */
-const RULES = { caro, chess };
+const RULES = { caro, chess, 'tank-battle': tank };
 export const rulesOf = (pool) => RULES[pool.split(':')[0]];
